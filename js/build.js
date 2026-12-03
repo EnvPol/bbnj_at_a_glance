@@ -21,6 +21,9 @@ window.glRect = function (el) {
   'use strict';
 
   var D = window.GLANCE_DATA;
+  // words, numbers and dates in the page language (js/i18n.js; English when it is missing)
+  var G = window.GLT || { t: function (s, v) { return s.replace(/\{(\w+)\}/g, function (m, k) { return v && v[k] !== undefined ? v[k] : m; }); },
+    lang: 'en' };
   if (!D || !D.meta) {
     var b = document.querySelector('.gl-banner-data');
     if (b) b.hidden = false;
@@ -69,13 +72,11 @@ window.glRect = function (el) {
     nongov: { col: '#3fae7d', name: 'NGO, business or scientific institution' }
   };
   var ROOM_JOIN = { un: 'un', igo: 'igo', ngo: 'nongov', sci: 'nongov', bus: 'nongov' };
-  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
-                'August', 'September', 'October', 'November', 'December'];
 
   // ---- Small helpers ------------------------------------------------------------
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-  function fmt(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmt(n) { return G.fmt ? G.fmt(n) : Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function esc(s) {
     return String(s === null || s === undefined ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -95,7 +96,9 @@ window.glRect = function (el) {
   // Down to the nearest 5 below n, for "more than" and "over": 126 to 125, 125 to 120
   function below5(n) { return n > 5 ? Math.floor((n - 1) / 5) * 5 : n; }
   function isoDays(s) { var p = s.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5; }
-  function longDate(s) { var p = s.split('-'); return (+p[2]) + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0]; }
+  function longDate(s) { return G.date(s); }
+  // a country's name in the page language (UN short names), by its ISO code
+  function cname(r) { return G.country(r.iso2, r.name); }
   function part(name, f) {
     try { f(); } catch (e) { if (window.console) console.error('build.js: ' + name + ' failed', e); }
   }
@@ -129,26 +132,27 @@ window.glRect = function (el) {
       if (v !== undefined) e.textContent = typeof v === 'number' ? fmt(v) : v;
     });
     var ln = $('#gl-lit-n');
-    if (ln && M.n_papers) ln.textContent = fmt(M.n_papers) + ' papers';
+    if (ln && M.n_papers) ln.textContent = G.p('papers', M.n_papers);
   });
 
   // ---- Ratification sentence --------------------------------------------------------
   part('ratification', function () {
     var R = D.ratification, p = $('#gl-rat-text');
     if (!R || !p) return;
-    function who(n, eu) { return fmt(n) + (n === 1 ? ' state' : ' states') + (eu ? ' and the EU' : ''); }
-    p.textContent = 'To date, ' + who(R.states_signed, R.eu_signed) + ' have signed the Agreement, and ' +
-      who(R.states_ratified, R.eu_ratified) + ' have ratified it.';
+    function who(n, eu) { return G.p(eu ? 'states_eu' : 'states', n); }
+    p.textContent = G.t('To date, {signed} have signed the Agreement, and {ratified} have ratified it.',
+      { signed: who(R.states_signed, R.eu_signed), ratified: who(R.states_ratified, R.eu_ratified) });
     var u = $('#gl-rat-updated');                         // when the list was last checked
     if (u) {
       if (R.as_of) {
-        u.textContent = 'Signatures and ratifications last updated: ' + R.as_of + ' (';
+        var ut = G.t('Signatures and ratifications last updated: {date} ({link}). ', { date: G.enDate(R.as_of) }).split('{link}');
+        u.textContent = ut[0];
         var a = document.createElement('a');              // link so readers can check the current list
         a.href = 'https://highseasalliance.org/treaty-ratification/';
         a.target = '_blank'; a.rel = 'noopener';
         a.textContent = 'High Seas Alliance';
         u.appendChild(a);
-        u.appendChild(document.createTextNode('). '));
+        u.appendChild(document.createTextNode(ut[1] || ''));
       } else u.hidden = true;
     }
   });
@@ -171,10 +175,14 @@ window.glRect = function (el) {
     agr.href = 'https://www.un.org/bbnjagreement/en/bbnj-agreement/text-bbnj-agreement';
     agr.target = '_blank';
     agr.rel = 'noopener';
-    agr.innerHTML = '<span class="gl-mo-cover"><span class="gl-mo-cover-k">Agreement</span>' +
-      '<span class="gl-mo-cover-t">under the United Nations Convention on the Law of the Sea on the Conservation ' +
-      'and Sustainable Use of Marine Biological Diversity of Areas beyond National Jurisdiction</span>' +
-      '<span class="gl-mo-cover-d">Adopted 19 June 2023</span></span>';
+    // the cover word is one long uppercase word with wide letter spacing: a longer word in a
+    // translation (German "Übereinkommen") gets a smaller size so it stays inside the cover
+    var coverK = G.t('Agreement'), coverLen = coverK.length;
+    var coverFs = coverLen > 9 ? ' style="font-size:' + Math.max(15, Math.floor(24 * 9 / coverLen)) + 'px"' : '';
+    agr.innerHTML = '<span class="gl-mo-cover"><span class="gl-mo-cover-k"' + coverFs + '>' + esc(coverK) + '</span>' +
+      '<span class="gl-mo-cover-t">' + esc(G.t('under the United Nations Convention on the Law of the Sea on the Conservation ' +
+      'and Sustainable Use of Marine Biological Diversity of Areas beyond National Jurisdiction')) + '</span>' +
+      '<span class="gl-mo-cover-d">' + esc(G.t('Adopted {date}', { date: G.date('2023-06-19') })) + '</span></span>';
     (stage.closest('.gl-mo') || stage).appendChild(agr);   // outside the stage: it travels between the two parts
 
     // Earth Negotiations Bulletin (ENB, IISD) summary report of each official
@@ -197,11 +205,11 @@ window.glRect = function (el) {
       var box = el(url ? 'a' : 'div', 'gl-meet is-hid' + (outline ? ' gl-meet-next' : '') + (url ? ' gl-meet-link' : ''));
       if (url) {
         box.href = url; box.target = '_blank'; box.rel = 'noopener';
-        box.setAttribute('aria-label', m.label + ': Earth Negotiations Bulletin summary report');
-        box.setAttribute('data-tip2', 'Click for the ENB summary report');
+        box.setAttribute('aria-label', G.t('{label}: Earth Negotiations Bulletin summary report', { label: m.label }));
+        box.setAttribute('data-tip2', G.t('Click for the ENB summary report'));
       }
       box.setAttribute('data-pos', pos);
-      box.setAttribute('data-tip', m.tip);
+      box.setAttribute('data-tip', G.enTip(m.tip));
       var sq = el('div', 'gl-meet-sq');
       if (!outline) sq.style.background = PAL[m.cls] || PAL.cop;
       box.appendChild(sq);
@@ -212,7 +220,8 @@ window.glRect = function (el) {
     off.forEach(function (m) { square(m, m.ord); });
     // COP-1 as an outline, last, until it is in the data
     if (!mt.has_cop) {
-      square({ cls: 'cop', label: 'CoP-1', years: 'January 2027', tip: 'CoP-1: January 2027, New York' },
+      square({ cls: 'cop', label: 'CoP-1', years: G.monthYear('2027-01-01'),
+               tip: G.t('CoP-1: {date}, New York', { date: G.monthYear('2027-01-01') }) },
              off.length, true);
     }
     stage.appendChild(el('div', 'gl-mo-tip'));
@@ -227,7 +236,7 @@ window.glRect = function (el) {
         var next = c === 'cop' && !mt.has_cop;
         leg.appendChild(el('span', 'gl-chart-key gl-mo-key',
           '<span class="gl-legend-sw' + (next ? ' gl-legend-next' : '') + '" style="background:' +
-          (next ? '#ffffff' : PAL[c]) + '"></span>' + esc(next ? 'CoP (next)' : CLASS_LABELS[c])));
+          (next ? '#ffffff' : PAL[c]) + '"></span>' + esc(G.t(next ? 'CoP (next)' : CLASS_LABELS[c]))));
       });
     }
   });
@@ -330,7 +339,7 @@ window.glRect = function (el) {
       outer.forEach(function (o) { keys.push(o.key); });
       keys.forEach(function (kk) {
         leg.appendChild(el('span', 'gl-chart-key',
-          '<span class="gl-room-sw" style="background:' + ROOM[kk].col + '"></span>' + esc(ROOM[kk].name)));
+          '<span class="gl-room-sw" style="background:' + ROOM[kk].col + '"></span>' + esc(G.t(ROOM[kk].name))));
       });
     }
   });
@@ -372,9 +381,29 @@ window.glRect = function (el) {
     var NS = 'http://www.w3.org/2000/svg', W = 1036, H = 480, m = { l: 64, r: 24, t: 14, b: 46 };
     var NAMES = { 'United Kingdom of Great Britain and Northern Ireland': 'United Kingdom',
                   'United States of America': 'United States', 'Russian Federation': 'Russia' };
-    function name(t) { return NAMES[t.name] || t.name; }
+    // English short name (used for the hand-placed labels below)
+    function enName(t) { return NAMES[t.name] || t.name; }
+    // states by ISO code, so their names come in the page language
+    var ISO = {};
+    (D.countries || []).forEach(function (c) { ISO[c.name] = c.iso2; });
+    function name(t) {
+      if (G.lang === 'en') return enName(t);
+      var iso = ISO[t.name];
+      if (iso) { var sh = G.name('short:' + iso); return sh !== 'short:' + iso ? sh : G.country(iso, t.name); }
+      return G.name(t.name);
+    }
     // full name for hover and screen readers (non-state actors show an acronym on the chart)
-    function full(t) { return t.full || name(t); }
+    function full(t) { return t.full ? G.name(t.full) : (ISO[t.name] ? G.country(ISO[t.name], t.name) : name(t)); }
+    // label width: measured in the page font for the translations (the English
+    // page keeps its old estimate, so its layout does not change)
+    var mctx = null;
+    function textW(s) {
+      if (G.lang === 'en') return s.length * 7.6;
+      if (!mctx) { try { mctx = document.createElement('canvas').getContext('2d'); } catch (e) { mctx = null; } }
+      if (!mctx) return s.length * 7.6;
+      mctx.font = '500 13px Inter, "Noto Sans Arabic", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
+      return mctx.measureText(s).width * 1.06 + 2;
+    }
     function S(tag, at, par) {
       var e = document.createElementNS(NS, tag);
       for (var k in at) e.setAttribute(k, at[k]);
@@ -414,12 +443,12 @@ window.glRect = function (el) {
       Object.keys(KINDS).forEach(function (kk) {
         if (!have[kk]) return;
         keyBox.appendChild(el('span', 'gl-chart-key',
-          '<span class="gl-active-sw" style="background:' + KINDS[kk].col + '"></span>' + esc(KINDS[kk].name)));
+          '<span class="gl-active-sw" style="background:' + KINDS[kk].col + '"></span>' + esc(G.t(KINDS[kk].name))));
       });
       if (euNote) euNote.style.display = k === 'state' ? '' : 'none';
       // the cutoff: how many actors this tab shows, and what was counted
       var cut = $('#gl-active-cut');
-      if (cut) cut.textContent = 'Top ' + T.length + ' at the IGCs and PrepComs.';
+      if (cut) cut.textContent = G.p('top_n', T.length);
       if (nsNote) nsNote.style.display = k === 'state' ? 'none' : '';
       if (!T.length) { B = []; return; }
 
@@ -437,11 +466,11 @@ window.glRect = function (el) {
       for (v = Math.ceil(x0 / xs) * xs; v <= x1 + 1e-9; v += xs) XT.push(v);
       for (v = Math.ceil(y0 / ys) * ys; v <= y1 + 1e-9; v += ys) YT.push(v);
       var svg = S('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img',
-        'aria-label': 'Bubble chart of the ' + T.length + ' ' + SETS[k].what + ' with the most speaking time: ' +
-          T.map(function (t) { return full(t) + ' ' + t.hours + ' hours, ' + t.n + ' statements'; }).join('; ') });
+        'aria-label': G.t('Bubble chart of the {n} {what} with the most speaking time: ', { n: T.length, what: G.t(SETS[k].what) }) +
+          T.map(function (t) { return G.t('{name} {h} hours, {n} statements', { name: full(t), h: G.dec ? G.dec(t.hours) : t.hours, n: fmt(t.n) }); }).join('; ') });
       box.insertBefore(svg, tip);
       // hours that are not whole numbers keep one decimal (2.5 h, 0.5 h)
-      function fh(v) { return (Math.abs(v - Math.round(v)) > 1e-9 ? v.toFixed(1) : fmt(v)) + ' h'; }
+      function fh(v) { return G.t('{v} h', { v: Math.abs(v - Math.round(v)) > 1e-9 ? (G.dec ? G.dec(v) : v.toFixed(1)) : fmt(v) }); }
       XT.forEach(function (v) {
         S('line', { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, 'class': 'gl-act-grid' }, svg);
         S('text', { x: X(v), y: H - m.b + 18, 'class': 'ax', 'text-anchor': 'middle' }, svg).textContent = fmt(v);
@@ -450,8 +479,8 @@ window.glRect = function (el) {
         S('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), 'class': 'gl-act-grid' }, svg);
         S('text', { x: m.l - 10, y: Y(v) + 4, 'class': 'ax', 'text-anchor': 'end' }, svg).textContent = fh(v);
       });
-      S('text', { x: W - m.r, y: H - 8, 'class': 'axt', 'text-anchor': 'end' }, svg).textContent = 'Total statements';
-      S('text', { x: 14, y: H / 2, 'class': 'axt', 'text-anchor': 'middle', transform: 'rotate(-90 14 ' + H / 2 + ')' }, svg).textContent = 'Total hours of speaking time';
+      S('text', { x: W - m.r, y: H - 8, 'class': 'axt', 'text-anchor': 'end' }, svg).textContent = G.t('Total statements');
+      S('text', { x: 14, y: H / 2, 'class': 'axt', 'text-anchor': 'middle', transform: 'rotate(-90 14 ' + H / 2 + ')' }, svg).textContent = G.t('Total hours of speaking time');
 
       // radius = kr * sqrt(hours); the biggest bubble is about as big in every tab
       var kr = 2.8 * Math.sqrt(62.8 / Math.max(hMax, 1));
@@ -486,7 +515,7 @@ window.glRect = function (el) {
         return bad;
       }
       B.slice().sort(function (a, b) { return b.r - a.r; }).forEach(function (b) {
-        var w = name(b.t).length * 7.6, h = 16, g = 5, d = b.r * 0.72;
+        var w = textW(name(b.t)), h = 16, g = 5, d = b.r * 0.72;
         var spots = [
           { x: b.x + b.r + g, y: b.y - h / 2, a: 'start' }, { x: b.x - b.r - g - w, y: b.y - h / 2, a: 'end' },
           { x: b.x - w / 2, y: b.y - b.r - g - h, a: 'middle' }, { x: b.x - w / 2, y: b.y + b.r + g, a: 'middle' },
@@ -499,7 +528,7 @@ window.glRect = function (el) {
         var s = spots[0], best = Infinity;
         // hand-placed where the automatic choice reads wrong in the current data
         // (by name; ignored when the name is not in the chart)
-        var fixed = { 'Norway': 6, 'Singapore': 2, 'Iceland': 6, 'New Zealand': 3 }[name(b.t)];
+        var fixed = { 'Norway': 6, 'Singapore': 2, 'Iceland': 6, 'New Zealand': 3 }[enName(b.t)];
         if (fixed !== undefined) best = -1, s = spots[fixed];
         for (var i = 0; i < spots.length && best >= 0; i++) {
           var bx = { x: spots[i].x, y: spots[i].y, w: w, h: h };
@@ -527,8 +556,9 @@ window.glRect = function (el) {
         b.l.textContent = name(b.t);
         g.addEventListener('mousemove', function (ev) {
           var r = glRect(box), t = b.t;
-          tip.innerHTML = '<b>' + esc(full(t)) + '</b><br>' + t.hours.toFixed(1) + ' hours of speaking time<br>' +
-            fmt(t.n) + (t.n === 1 ? ' statement' : ' statements');
+          tip.innerHTML = '<b>' + esc(full(t)) + '</b><br>' +
+            esc(G.p('hours_speaking', t.hours, { n: G.dec ? G.dec(t.hours) : t.hours.toFixed(1) })) + '<br>' +
+            esc(G.p('statements', t.n));
           var x = ev.clientX / r.z - r.left + 16, y = ev.clientY / r.z - r.top + 16, tw = tip.offsetWidth || 240;
           if (x + tw > r.width) x = Math.max(0, ev.clientX / r.z - r.left - tw - 16);   // flip left by its real width (long names)
           tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.style.opacity = 1;
@@ -608,9 +638,9 @@ window.glRect = function (el) {
       it.n.forEach(function (v) { if (v > mx) mx = v; });
       it.n.forEach(function (v, j) { if (top < 0 && v === mx) top = j; });   // highlighted: the IGC with the most
       var h = '<div class="gl-pkg-igc" data-k="' + it.key + '" style="--pk:' + (PKG_COLS[it.key] || '') + '">' +
-        '<div class="gl-pkg-igc-t">Statements at each IGC</div><div class="gl-pkg-igc-cols">';
+        '<div class="gl-pkg-igc-t">' + esc(G.t('Statements at each IGC')) + '</div><div class="gl-pkg-igc-cols">';
       it.n.forEach(function (v, j) {
-        h += '<div class="gl-pkg-igc-col' + (j === top ? ' is-top' : '') + '" aria-label="' + esc(P.igcs[j]) + ': ' + fmt(v) + ' statements">' +
+        h += '<div class="gl-pkg-igc-col' + (j === top ? ' is-top' : '') + '" aria-label="' + esc(P.igcs[j]) + ': ' + esc(G.p('statements', v)) + '">' +
           '<span class="gl-pkg-igc-v">' + fmt(v) + '</span>' +
           '<span class="gl-pkg-igc-bar" style="height:' + Math.round(v / mx * 96) + 'px"></span>' +
           '<span class="gl-pkg-igc-lbl">' + esc(P.igcs[j]) + '</span></div>';
@@ -628,14 +658,14 @@ window.glRect = function (el) {
     pi.items.forEach(function (it, i) {
       var r = el('div', 'gl-bar-row');
       r.style.setProperty('--i', i);
-      r.innerHTML = '<div class="gl-bar-lbl">' + esc(it.label) + '</div>' +
+      r.innerHTML = '<div class="gl-bar-lbl">' + esc(G.name(it.label)) + '</div>' +
         '<div class="gl-bar"><div class="gl-bar-fill" style="width:' + Math.round(it.n / mx * 100) + '%"></div></div>' +
         '<div class="gl-bar-n">' + fmt(it.n) + '</div>';
       box.appendChild(r);
     });
     var note = $('#gl-prep-note');
     if (note) {
-      note.textContent = 'Agenda items with more than 100 statements across the three PrepComs';
+      note.textContent = G.t('Agenda items with more than 100 statements across the three PrepComs');
       note.hidden = false;
     }
   });
@@ -707,7 +737,6 @@ window.glRect = function (el) {
     box.insertBefore(chart, box.firstChild);
 
     // hover: date and statements so far
-    var SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     var tip = $('.gl-gr-tip', plot), vline = $('.gl-gr-hover-line', plot);
     var dayNums = g.days.map(function (d) { return isoDays(d[0]); });
     function move(clientX, clientY) {
@@ -716,8 +745,7 @@ window.glRect = function (el) {
       var dn = t0 + (x / r.width) * (t1 - t0), cum = 0;
       for (var i = 0; i < dayNums.length; i++) { if (dayNums[i] <= dn) cum = g.days[i][2]; else break; }
       var dt = new Date(dn * 864e5);
-      tip.innerHTML = dt.getUTCDate() + ' ' + SHORT[dt.getUTCMonth()] + ' ' + dt.getUTCFullYear() +
-        ': <b>' + fmt(cum) + '</b> statements';
+      tip.innerHTML = G.p('statements_so_far', cum, { date: G.shortDate(dt.getUTCDate(), dt.getUTCMonth() + 1, dt.getUTCFullYear()) });
       tip.style.display = 'block';
       vline.style.display = 'block';
       vline.style.left = x + 'px';
@@ -738,7 +766,7 @@ window.glRect = function (el) {
   //   n:   total statements, one light to dark ramp (log scale), on all topics.
   // glance.js uses GLANCE.statCol and GLANCE.pkgCols, so legend and globe match.
   var NOPKG_COL = '#6f747a';                           // darker grey: a light one is mistaken for ABMT or CB&TMT by colour blind readers
-  var PKG_SHORT = { mgr: 'MGR', abmt: 'ABMT', eia: 'EIA', cb: 'CB&TMT' };
+  var PKG_SHORT = { mgr: G.name('MGR'), abmt: G.name('ABMT'), eia: G.name('EIA'), cb: G.name('CB&TMT') };
   // view 'rat': ratified navy, signed (not yet ratified) a lighter blue of the same
   // ramp, the rest in the no-data grey (both blues clearly darker than the ocean)
   var RAT_COLS = { rat: '#1d3f6e', sig: '#7d9fc6' };   // one blue ramp: signed is a step before ratified (Emil, 2026-11-20)
@@ -758,7 +786,7 @@ window.glRect = function (el) {
     var rv = el('div', 'gl-g-leg gl-g-leg-rat');
     var rk = el('div', 'gl-g-keys');
     [[RAT_COLS.rat, 'Ratified'], [RAT_COLS.sig, 'Signed, not yet ratified'], ['#eef1f4', 'Not signed']].forEach(function (x) {
-      rk.appendChild(el('span', 'gl-chart-key', '<span class="gl-g-sw' + (x[1] === 'Not signed' ? ' gl-g-sw-line' : '') + '" style="background:' + x[0] + '"></span>' + esc(x[1])));
+      rk.appendChild(el('span', 'gl-chart-key', '<span class="gl-g-sw' + (x[1] === 'Not signed' ? ' gl-g-sw-line' : '') + '" style="background:' + x[0] + '"></span>' + esc(G.t(x[1]))));
     });
     rv.appendChild(rk);
     leg.appendChild(rv);
@@ -774,36 +802,36 @@ window.glRect = function (el) {
       var full = pkgNames[p.key] || p.key;
       keys.appendChild(key(PKG_COLS[p.key], PKG_SHORT[p.key] || full, full));
     });
-    keys.appendChild(key(NOPKG_COL, 'None', 'No package statements'));
+    keys.appendChild(key(NOPKG_COL, G.t('None'), G.t('No package statements')));
     pk.appendChild(keys);
-    pk.appendChild(el('div', 'gl-g-legend-note', 'The package element a country spoke on most (cross-cutting issues excluded).'));
+    pk.appendChild(el('div', 'gl-g-legend-note', esc(G.t('The package element a country spoke on most (cross-cutting issues excluded).'))));
     leg.appendChild(pk);
     // view 'n': one ramp
     var nv = el('div', 'gl-g-leg gl-g-leg-n');
     var stops = [0, 0.33, 0.67, 1].map(function (t) { return statCol(t); }).join(',');
-    nv.appendChild(el('div', 'gl-g-keys', '<span class="gl-g-ramp-lbl">Fewer</span><span class="gl-g-ramp gl-g-ramp-wide" style="background:linear-gradient(90deg,' +
-      stops + ')"></span><span class="gl-g-ramp-lbl">More</span>'));
-    nv.appendChild(el('div', 'gl-g-legend-note', 'Total statements, on all topics. Darker: more statements.'));
+    nv.appendChild(el('div', 'gl-g-keys', '<span class="gl-g-ramp-lbl">' + esc(G.t('Fewer')) + '</span><span class="gl-g-ramp gl-g-ramp-wide" style="background:linear-gradient(90deg,' +
+      stops + ')"></span><span class="gl-g-ramp-lbl">' + esc(G.t('More')) + '</span>'));
+    nv.appendChild(el('div', 'gl-g-legend-note', esc(G.t('Total statements, on all topics. Darker: more statements.'))));
     leg.appendChild(nv);
   });
 
   function topList(t, title) {
-    var h = '<div class="gl-card-top"><div class="gl-card-lbl">' + title + '</div>';
+    var h = '<div class="gl-card-top"><div class="gl-card-lbl">' + esc(G.t(title)) + '</div>';
     if (!t || !t.length) {
-      h += '<div class="gl-card-none">No statements</div>';
+      h += '<div class="gl-card-none">' + esc(G.t('No statements')) + '</div>';
     } else {
       h += '<ol>' + t.map(function (x) {
-        return '<li><span class="gl-card-item">' + esc(x[0]) + '</span><span class="gl-card-k">' + fmt(x[1]) + '</span></li>';
+        return '<li><span class="gl-card-item">' + esc(G.name(x[0])) + '</span><span class="gl-card-k">' + fmt(x[1]) + '</span></li>';
       }).join('') + '</ol>';
     }
     return h + '</div>';
   }
 
   function ratLine(r) {
-    if (r.rat) return '<span class="gl-card-rat">Ratified ' + longDate(r.rat) + '</span>' +
-      (r.sig ? '<span class="gl-card-sig">Signed ' + longDate(r.sig) + '</span>' : '');
-    if (r.sig) return '<span class="gl-card-rat">Signed ' + longDate(r.sig) + '</span><span class="gl-card-sig">Not ratified yet</span>';
-    return '<span class="gl-card-rat">Not signed</span>';
+    if (r.rat) return '<span class="gl-card-rat">' + esc(G.t('Ratified {date}', { date: longDate(r.rat) })) + '</span>' +
+      (r.sig ? '<span class="gl-card-sig">' + esc(G.t('Signed {date}', { date: longDate(r.sig) })) + '</span>' : '');
+    if (r.sig) return '<span class="gl-card-rat">' + esc(G.t('Signed {date}', { date: longDate(r.sig) })) + '</span><span class="gl-card-sig">' + esc(G.t('Not ratified yet')) + '</span>';
+    return '<span class="gl-card-rat">' + esc(G.t('Not signed')) + '</span>';
   }
 
   // Called by glance.js when a country is clicked (r: one entry of D.countries,
@@ -811,13 +839,13 @@ window.glRect = function (el) {
   function renderCard(r) {
     var box = $('#gl-card');
     if (!box) return;
-    if (!r) { box.innerHTML = '<div class="gl-card-empty">Click a country on the globe to see its ratification status, how many statements it made during the negotiations, and on which topics it was most active. Toggle country blocs off to see only statements made in a national capacity.</div>'; return; }
+    if (!r) { box.innerHTML = '<div class="gl-card-empty">' + esc(G.t('Click a country on the globe to see its ratification status, how many statements it made during the negotiations, and on which topics it was most active. Toggle country blocs off to see only statements made in a national capacity.')) + '</div>'; return; }
     var head = '<div class="gl-card-head">' +
       (r.flag && r.iso2 ? '<img class="gl-card-flag" src="flags/' + esc(r.iso2) + '.svg" alt="">' : '') +
-      '<div class="gl-card-name">' + esc(r.name) + '</div></div>' +
+      '<div class="gl-card-name">' + esc(cname(r)) + '</div></div>' +
       '<div class="gl-card-meta">' + ratLine(r) + '</div>';
     if (r.none) {                                        // a state with no statements in the data
-      box.innerHTML = head + '<div class="gl-card-nostat">No statements recorded in our field notes.</div>';
+      box.innerHTML = head + '<div class="gl-card-nostat">' + esc(G.t('No statements recorded in our field notes.')) + '</div>';
       return;
     }
     var grp = window.GLANCE && window.GLANCE.scope === 'grp';
@@ -826,17 +854,17 @@ window.glRect = function (el) {
     // groups: [name, statements, member from, member until]; dates only for countries
     // that joined or left during the negotiations (group_members.csv)
     var via = gs.map(function (g) {
-      var d = g[2] && g[3] ? ' (member from ' + longDate(g[2]) + ' to ' + longDate(g[3]) + ')'
-            : g[3] ? ' (member until ' + longDate(g[3]) + ')'
-            : g[2] ? ' (member since ' + longDate(g[2]) + ')' : '';
-      return esc(g[0]) + d;
-    }).join(', ');
+      var d = g[2] && g[3] ? G.t(' (member from {a} to {b})', { a: longDate(g[2]), b: longDate(g[3]) })
+            : g[3] ? G.t(' (member until {b})', { b: longDate(g[3]) })
+            : g[2] ? G.t(' (member since {a})', { a: longDate(g[2]) }) : '';
+      return esc(G.name(g[0]) + d);
+    }).join(G.t(', '));
     box.innerHTML = head +
       '<div class="gl-card-stats"><div class="gl-card-stat"><span class="gl-card-num">' + fmt(r.n || 0) + '</span>' +
-        '<span class="gl-card-lbl">in national capacity</span></div>' +
+        '<span class="gl-card-lbl">' + esc(G.t('in national capacity')) + '</span></div>' +
       (grp
         ? '<div class="gl-card-stat"><span class="gl-card-num">' + fmt(nVia) + '</span>' +
-          '<span class="gl-card-lbl">' + (gs.length ? 'by ' + (gs.length === 1 ? 'a bloc' : 'blocs') + ' it belongs to: ' + via : 'by blocs it belongs to') + '</span></div>'
+          '<span class="gl-card-lbl">' + (gs.length ? esc(G.t(gs.length === 1 ? 'by a bloc it belongs to: {list}' : 'by blocs it belongs to: {list}', { list: '\u0001' })).replace('\u0001', via) : esc(G.t('by blocs it belongs to'))) + '</span></div>'
         : '') + '</div>' +
       '<div class="gl-card-tops">' + topList(grp ? r.top_igc_g : r.top_igc, 'Most discussed at the IGCs') +
       topList(grp ? r.top_prepcom_g : r.top_prepcom, 'Most discussed at the PrepComs') + '</div>';

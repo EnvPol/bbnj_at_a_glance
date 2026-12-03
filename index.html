@@ -9,6 +9,14 @@
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon/favicon-192.png">
 <link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
 <link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<!-- language versions (written by i18n/build_i18n.py from this page) -->
+<link rel="alternate" hreflang="ar" href="index.ar.html">
+<link rel="alternate" hreflang="zh-Hans" href="index.zh.html">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="fr" href="index.fr.html">
+<link rel="alternate" hreflang="ru" href="index.ru.html">
+<link rel="alternate" hreflang="es" href="index.es.html">
+<link rel="alternate" hreflang="de" href="index.de.html">
 <meta name="description" content="An overview of the BBNJ Agreement negotiations from 2018 to today, based on the field notes of the MARIPOLDATA and TwinPolitics projects.">
 <!--
   BBNJ Negotiations at a Glance. A static page: no server, nothing loaded from
@@ -25,26 +33,37 @@
 
 <main class="gl-shell">
 
-  <!-- Menu: a fixed button top right; the panel lists the main sections and links to
-       the literature page (glance.js, menu block) -->
-  <nav class="gl-menu" aria-label="Page sections">
-    <button type="button" class="gl-menu-btn" aria-expanded="false" aria-controls="gl-menu-panel">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="gl-menu-i1" d="M4 7h16"/><path class="gl-menu-i2" d="M4 12h16"/><path class="gl-menu-i3" d="M4 17h16"/></svg>
-      <span>Menu</span>
-    </button>
-    <div class="gl-menu-panel" id="gl-menu-panel" hidden>
-      <ol class="gl-menu-list">
-        <li><a href="#gl-top">Welcome</a></li>
-        <li><a href="#gl-agreement">The BBNJ Agreement</a></li>
-        <li><a href="#gl-mo">The negotiation process</a></li>
-        <li><a href="#gl-room-sec">Who took part in the negotiations?</a></li>
-        <li><a href="#gl-next">What happens next?</a></li>
-        <li><a href="#gl-literature">Literature</a></li>
-        <li><a href="#gl-who">Who are we?</a></li>
-      </ol>
-      <a class="gl-menu-lit" href="literature.html">BBNJ literature collection<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <!-- Top bar, fixed top right: language menu and the page menu -->
+  <div class="gl-topbar">
+    <!-- language menu: a globe button beside the menu (js/langmenu.js); the list is the same block
+         on every language version (i18n/build_i18n.py), each language in its own script -->
+    <div class="gl-langmenu">
+      <button type="button" class="gl-langmenu-btn" aria-expanded="false" aria-controls="gl-lang-panel" aria-label="Language" title="Language"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9s1.2-6.5 3.6-9z"/></svg></button>
+      <div class="gl-langmenu-panel" id="gl-lang-panel" hidden>
+        <div class="gl-lang"><a class="gl-lang-a" href="index.ar.html" hreflang="ar" lang="ar">العربية</a><a class="gl-lang-a" href="index.zh.html" hreflang="zh-Hans" lang="zh-Hans">中文</a><a class="gl-lang-a" href="index.html" hreflang="en-GB" lang="en-GB" aria-current="true">English</a><a class="gl-lang-a" href="index.fr.html" hreflang="fr" lang="fr">Français</a><a class="gl-lang-a" href="index.ru.html" hreflang="ru" lang="ru">Русский</a><a class="gl-lang-a" href="index.es.html" hreflang="es" lang="es">Español</a><a class="gl-lang-a" href="index.de.html" hreflang="de" lang="de">Deutsch</a></div>
+      </div>
     </div>
-  </nav>
+    <!-- Menu: the button at the right end of the top bar; the panel lists the main sections and links to
+         the literature page (glance.js, menu block) -->
+    <nav class="gl-menu" aria-label="Page sections">
+      <button type="button" class="gl-menu-btn" aria-expanded="false" aria-controls="gl-menu-panel">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="gl-menu-i1" d="M4 7h16"/><path class="gl-menu-i2" d="M4 12h16"/><path class="gl-menu-i3" d="M4 17h16"/></svg>
+        <span>Menu</span>
+      </button>
+      <div class="gl-menu-panel" id="gl-menu-panel" hidden>
+        <ol class="gl-menu-list">
+          <li><a href="#gl-top">Welcome</a></li>
+          <li><a href="#gl-agreement">The BBNJ Agreement</a></li>
+          <li><a href="#gl-mo">The negotiation process</a></li>
+          <li><a href="#gl-room-sec">Who took part in the negotiations?</a></li>
+          <li><a href="#gl-next">What happens next?</a></li>
+          <li><a href="#gl-literature">Literature</a></li>
+          <li><a href="#gl-who">Who are we?</a></li>
+        </ol>
+        <a class="gl-menu-lit" href="literature.html">BBNJ literature collection<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </nav>
+  </div>
 
   <!-- Credit line with small logos, top left, on the same row as the menu button -->
   <header class="gl-credit-top">
@@ -68,7 +87,7 @@
       <h1 class="gl-title gl-reveal">BBNJ Negotiations at a Glance</h1>
       <p class="gl-sub gl-stand gl-reveal">The BBNJ Agreement process is complex, and keeping tabs on everything can be a challenge.</p>
       <p class="gl-sub gl-reveal">Here, we have created an overview based on our own <span class="gl-pop gl-pop-hover"><button type="button" class="gl-pop-btn" aria-expanded="false">field note data</button><span class="gl-pop-box" role="note">Learn more about the TwinPolitics and MARIPOLDATA projects and how we collect our data <a href="#gl-who">at the bottom of this page</a>.</span></span>, giving you a bird&rsquo;s-eye view of the whole process from its first Intergovernmental Conference (IGC) in 2018 to the last Preparatory Commission (PrepCom) in 2026.</p>
-      <p class="gl-sub gl-reveal">Scroll your way downwards, click around to learn more about specific issues and actors, or use the menu to quickly navigate around.</p>
+      <p class="gl-sub gl-reveal">Scroll your way downwards, click around to learn more about specific issues and actors, or use the menu to quickly navigate around. For research on the BBNJ Agreement and its negotiations, see our <a href="literature.html">BBNJ literature collection</a>.</p>
     </div>
     <!-- globe legend and drag hint, at the bottom of the section -->
     <div class="gl-hero-globe-note gl-reveal">
@@ -489,7 +508,27 @@
   <footer class="gl-foot-wrap"><div class="gl-foot-inner">
     <details class="gl-sources gl-ack">
       <summary>Acknowledgements</summary>
-      <p>[Acknowledgements: ...]</p>
+      <p>We would like to thank the following contributors:</p>
+      <ul>
+        <li>Alice B. M. Vadrot: Principal investigator and TwinPolitics project lead</li>
+        <li>Arne Langlet-Uranüs: MARIPOLDATA and TwinPolitics data collection system and data cleaning pipeline, data access and methodology for IFB section</li>
+        <li>Wenwen Lyu: Domain expertise</li>
+        <li>Sierra Christodoulou: Manual coding of literature collection</li>
+        <li>Fieldnote-takers:
+          <ul class="gl-ack-names">
+            <li>Paul Dunshirn</li>
+            <li>Simon Joel Fellinger</li>
+            <li>Arne Langlet-Uranüs</li>
+            <li>Sérgio Luz</li>
+            <li>Wenwen Lyu</li>
+            <li>Silvia Ruiz-Rodríguez</li>
+            <li>Hristina Talkova</li>
+            <li>Ina Tessnow-von Wysocki</li>
+            <li>Alice B. M. Vadrot</li>
+          </ul>
+        </li>
+        <li>The full TwinPolitics team: Feedback and suggestions</li>
+      </ul>
     </details>
     <details class="gl-sources" id="gl-sources">
       <summary>Sources</summary>
@@ -521,7 +560,7 @@
            For now TwinPolitics as group author (Emil, 2026-11-27). Options kept for later:
            (a) Hildebrand, E. W., &amp; Vadrot, A. B. M. (2026). <i>The BBNJ negotiations at a glance</i> [Interactive web page]. TwinPolitics, University of Vienna. Retrieved [Month Day, Year], from [URL]
            (b) TwinPolitics, University of Vienna. (2026). <i>The BBNJ negotiations at a glance</i> [Interactive web page]. Retrieved [Month Day, Year], from [URL] -->
-      <p>TwinPolitics. (2026). <i>The BBNJ negotiations at a glance</i> [Interactive web page]. University of Vienna. Retrieved [Month Day, Year], from [URL]</p>
+      <p lang="en-GB" dir="ltr">TwinPolitics. (2026). <i>The BBNJ negotiations at a glance</i> [Interactive web page]. University of Vienna. Retrieved [Month Day, Year], from [URL]</p>
     </details>
     <p class="gl-contact">For questions, email <a href="mailto:alice.vadrot@univie.ac.at">alice.vadrot@univie.ac.at</a> or <a href="mailto:env.powi@univie.ac.at">env.powi@univie.ac.at</a>.</p>
     <p class="gl-fund gl-fund-first">The TwinPolitics and MARIPOLDATA projects have received funding from the European Research Council (ERC) under the European Union&rsquo;s Horizon Europe and Horizon 2020 research and innovation programmes (grant agreements No 101124903 &ndash; TwinPolitics &ndash; ERC-2023-CoG and No 804599 &ndash; MARIPOLDATA &ndash; ERC-2018-STG; grant holder: Alice B. M. Vadrot).</p>
@@ -542,6 +581,7 @@
 <script src="geo/highseas-low.js"></script>
 <script src="geo/land-low.js"></script>
 <script src="geo/countries-low.js"></script>
+<script src="js/i18n.js"></script>
 <script src="data/glance_data.js"></script>
 <script src="js/build.js"></script>
 <script src="vendor/graphology-fa2.min.js"></script>
@@ -549,6 +589,7 @@
 <script src="data/io_data.js"></script>
 <script src="js/io_network.js"></script>
 <script src="js/glance.js"></script>
+<script src="js/langmenu.js"></script>
 <!-- Visit counts (GoatCounter, no cookies). Dashboard: https://bbnj.goatcounter.com -->
 <script data-goatcounter="https://bbnj.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>

@@ -1,0 +1,149 @@
+/* Right-to-left layout for the Arabic pages (index.ar.html, literature.ar.html;
+   linked by i18n/build_i18n.py, never by the English page).
+
+   html[dir="rtl"] already flips the text, the grids and the flex rows. This file
+   mirrors what glance.css places by hand (text alignment, left borders and
+   paddings, the hero globe, the hover boxes) and keeps the charts, globes and the
+   meeting row left to right: their axes and time run left to right in Arabic
+   publications too. Text inside them (labels, hover boxes) is still Arabic. */
+
+/* ---- text alignment ---------------------------------------------------------- */
+[dir="rtl"] .gl-shell .gl-hero-text,
+[dir="rtl"] .gl-shell .gl-split-text,
+[dir="rtl"] .gl-shell .gl-split .gl-note,
+[dir="rtl"] .gl-shell .gl-pop-box,
+[dir="rtl"] .gl-shell .gl-wide,
+[dir="rtl"] .gl-shell .gl-lit-info,
+[dir="rtl"] .gl-shell .gl-inner.gl-left,
+[dir="rtl"] .gl-shell .gl-pkg-sec.is-open .gl-pkg-panel,
+[dir="rtl"] .gl-shell .gl-pkg,
+[dir="rtl"] .gl-shell .gl-bar-row,
+[dir="rtl"] .gl-shell .gl-card,
+[dir="rtl"] .gl-shell .gl-mo-part .gl-inner,
+[dir="rtl"] .gl-shell .gl-cop-node,
+[dir="rtl"] .gl-shell .gl-io-note,
+[dir="rtl"] .gl-shell .gl-cl { text-align: right; }
+
+/* ---- hero: text on the right, the globe on the left, cut off at the left edge -- */
+[dir="rtl"] .gl-shell .gl-hero { padding: 0 max(24px, calc((100% - 1100px) / 2)) 0 0; }
+[dir="rtl"] .gl-shell .gl-hero-globe { left: auto; right: clamp(32px, 5vw, 80px); }
+[dir="rtl"] .gl-shell .gl-hero-globe-note { left: auto; right: max(24px, calc((100% - 1100px) / 2)); }
+[dir="rtl"] .gl-shell .gl-globe-arrow { transform: scaleX(-1); }   /* points to the globe */
+@media (max-width: 760px) {
+  [dir="rtl"] .gl-shell .gl-hero { padding: 0 24px; }
+  [dir="rtl"] .gl-shell .gl-hero-text { padding-left: 0; }
+}
+[dir="rtl"] .gl-shell .gl-credit-top { padding: 18px 32px 0 150px; }
+@media (max-width: 760px) {
+  [dir="rtl"] .gl-shell .gl-credit-top { padding: 14px 24px 0 110px; }
+}
+/* the Menu button and its panel move to the left, the start of a line in Arabic */
+[dir="rtl"] .gl-shell .gl-topbar { right: auto; left: 16px; }
+[dir="rtl"] .gl-shell .gl-menu-panel { right: auto; left: 0; }
+@media (max-width: 760px) { [dir="rtl"] .gl-shell .gl-topbar { right: auto; left: 10px; } }
+[dir="rtl"] .gl-shell .gl-menu-list a { border-left: 0; border-right: 3px solid transparent; }
+[dir="rtl"] .gl-shell .gl-menu-list a.is-current { border-right-color: #2f6fae; }
+[dir="rtl"] .gl-shell .gl-langmenu-panel { right: auto; left: 0; }
+[dir="rtl"] .gl-shell .gl-lang-a { border-left: 0; border-right: 3px solid transparent; }
+[dir="rtl"] .gl-shell .gl-lang-a[aria-current="true"] { border-right-color: #2f6fae; }
+
+/* ---- charts, globes, the meeting row and the map stay left to right ------------ */
+[dir="rtl"] .gl-shell .gl-gr,
+[dir="rtl"] .gl-shell .gl-mo-stage,
+[dir="rtl"] .gl-shell .gl-mo-agr,
+[dir="rtl"] .gl-shell .gl-room,
+[dir="rtl"] .gl-shell .gl-active-chart,
+[dir="rtl"] .gl-shell .gl-g-wrap,
+[dir="rtl"] .gl-shell .gl-io-wrap,
+[dir="rtl"] .gl-shell .gl-pkg-igc-cols,
+[dir="rtl"] .gl-shell .gl-surf-bar,
+[dir="rtl"] .gl-shell .gl-map { direction: ltr; }
+/* ...with Arabic text inside them */
+[dir="rtl"] .gl-shell .gl-gr-legend,
+[dir="rtl"] .gl-shell .gl-gr-tip,
+[dir="rtl"] .gl-shell .gl-mo-cover,
+[dir="rtl"] .gl-shell .gl-mo-tip,
+[dir="rtl"] .gl-shell .gl-act-tip,
+[dir="rtl"] .gl-shell .gl-g-tip,
+[dir="rtl"] .gl-shell .gl-io-tip,
+[dir="rtl"] .gl-shell .gl-map-lbl { direction: rtl; text-align: right; }
+[dir="rtl"] .gl-shell .gl-mo-cover { text-align: center; }
+[dir="rtl"] .gl-shell .gl-gr-legend { justify-content: flex-start; }
+/* the surface bar keeps its order (high seas first, like the globe); labels follow it */
+[dir="rtl"] .gl-shell .gl-surf-lbls { direction: ltr; }
+[dir="rtl"] .gl-shell .gl-surf-lbls > span { direction: rtl; text-align: left; padding-right: 8px; }
+[dir="rtl"] .gl-shell .gl-surf-lbls b,
+[dir="rtl"] .gl-shell .gl-who-v { direction: ltr; unicode-bidi: isolate; }
+
+/* ---- borders and paddings on the start side -------------------------------- */
+[dir="rtl"] .gl-shell .gl-pkg-sec.is-open .gl-pkg-panel { border-left: 0; border-right: 3px solid var(--pk, #5cc79a); padding: 6px 24px 6px 0; }
+[dir="rtl"] .gl-shell .gl-pkg { border-left: 1px solid #e8eaec; border-right: 4px solid var(--pk, #5cc79a); }
+[dir="rtl"] .gl-shell .gl-pkg:hover, [dir="rtl"] .gl-shell .gl-pkg.is-active { border-color: var(--pk, #5cc79a); }
+[dir="rtl"] .gl-shell .gl-cop-node { border-left: 1px solid #e1e6ec; border-right: 3px solid var(--c); padding: 9px 14px 9px 12px; justify-content: flex-start; }
+[dir="rtl"] .gl-shell .gl-cop-info { border-left: 0; border-right: 3px solid var(--c); padding: 6px 24px 6px 0; }
+[dir="rtl"] .gl-shell .gl-cl-item { border-left: 0; border-right: 3px solid var(--pk); padding: 12px 14px 12px 0; }
+[dir="rtl"] .gl-shell .gl-cl-item li span { margin-left: 0; margin-right: 6px; }
+[dir="rtl"] .gl-shell .gl-who-n + .gl-who-n { border-left: 0; border-right: 1px solid #e1e6eb; }
+[dir="rtl"] .gl-shell .gl-lit-shot { border-right: 0; border-left: 1px solid #b8c4d0; }
+@media (max-width: 900px) { [dir="rtl"] .gl-shell .gl-lit-shot { border-left: 0; } }
+[dir="rtl"] .gl-shell .gl-lit-two .gl-lit-shot { border-left: 0; }
+[dir="rtl"] .gl-shell .gl-sources ul { padding-left: 0; padding-right: 18px; }
+[dir="rtl"] .gl-shell .gl-prep-list { padding-left: 0; padding-right: 1.6em; }
+[dir="rtl"] .gl-shell .gl-prep-list li { padding-left: 0; padding-right: 0.3em; }
+[dir="rtl"] .gl-shell .gl-photo-credit::before { margin-right: 0; margin-left: 6px; }
+[dir="rtl"] .gl-shell .gl-g-lens-lbl { margin-right: 0; margin-left: 10px; }
+[dir="rtl"] .gl-shell .gl-pop-box { left: auto; right: 0; }
+
+/* button groups: the joined edge is now on the left of each button */
+[dir="rtl"] .gl-shell .gl-g-scope button + button,
+[dir="rtl"] .gl-shell .gl-g-view button + button { border-left: 1px solid #dfe4ea; border-right: 0; }
+[dir="rtl"] .gl-shell .gl-g-scope button:first-of-type,
+[dir="rtl"] .gl-shell .gl-g-view button:first-of-type { border-radius: 0 3px 3px 0; }
+[dir="rtl"] .gl-shell .gl-g-scope button:last-of-type,
+[dir="rtl"] .gl-shell .gl-g-view button:last-of-type { border-radius: 3px 0 0 3px; }
+[dir="rtl"] .gl-shell .gl-g-scope button.is-active,
+[dir="rtl"] .gl-shell .gl-g-view button.is-active { border-color: #002F62; }
+
+/* secretariat timeline: read from right to left, the line drawn the same way */
+[dir="rtl"] .gl-shell .gl-sec-tl::before { left: calc(100% / var(--n, 4) - 12px); right: 12px; transform-origin: right center; }
+[dir="rtl"] .gl-shell .gl-sec-tl li { padding-right: 0; padding-left: 16px; }
+@media (max-width: 900px) {
+  [dir="rtl"] .gl-shell .gl-sec-tl { padding-left: 0; padding-right: 40px; }
+  [dir="rtl"] .gl-shell .gl-sec-tl::before { left: auto; right: 11px; }
+  [dir="rtl"] .gl-shell .gl-sec-tl li { padding-left: 0; }
+  [dir="rtl"] .gl-shell .gl-sec-mk { left: auto; right: -40px; }
+}
+
+/* CoP diagram as a list on phones */
+@media (max-width: 560px) {
+  [dir="rtl"] .gl-shell .gl-cop-node, [dir="rtl"] .gl-shell .gl-cop-node.gl-cop-centre { padding: 13px 14px 13px 40px; text-align: right; }
+  [dir="rtl"] .gl-shell .gl-cop-node::after { right: auto; left: 14px; }
+}
+@media (min-width: 1400px) {
+  [dir="rtl"] .gl-shell .gl-cop-hub { margin-left: 0; margin-right: -120px; }
+}
+
+/* our publications: titles and journals are in English */
+[dir="rtl"] .gl-shell .gl-pub { direction: ltr; text-align: left; }
+[dir="rtl"] .gl-shell .gl-pub-yr { direction: rtl; }
+
+/* literature page */
+[dir="rtl"] .lit-shell { text-align: right; }
+[dir="rtl"] .lit-shell .lit-query summary::before { margin-right: 0; margin-left: 2px; transform: rotate(135deg); }
+[dir="rtl"] .lit-shell .lit-query[open] summary::before { transform: rotate(45deg); }
+[dir="rtl"] .lit-shell .lit-query-box { padding: 14px 16px 14px 76px; border-left: 0; border-right: 2px solid #cfd7df; border-radius: 3px 0 0 3px; }
+[dir="rtl"] .lit-shell .lit-query-box code { direction: ltr; text-align: left; display: block; }
+[dir="rtl"] .lit-shell .lit-copy { right: auto; left: 10px; }
+[dir="rtl"] .lit-shell .lit-ms-btn { padding: 0 10px 0 30px; text-align: right; }
+[dir="rtl"] .lit-shell .lit-ms-btn::after { right: auto; left: 12px; }
+[dir="rtl"] .lit-shell .lit-abstract { padding-left: 0; padding-right: 17px; border-left: 0; border-right: 2px solid #e3e7eb; }
+[dir="rtl"] .lit-shell .lit-updated { margin-left: 0; padding-left: 0; border-left: 0; margin-right: 14px; padding-right: 14px; border-right: 1px solid #cfd7df; }
+[dir="rtl"] .lit-shell .lit-more svg { transform: scaleX(-1); }
+[dir="rtl"] .lit-shell .lit-more[aria-expanded="true"] svg { transform: rotate(90deg); }
+/* paper titles, authors and abstracts are in their original language, mostly English */
+[dir="rtl"] .lit-shell .lit-list > li { direction: ltr; text-align: left; }
+
+/* arrows that point forward (to the next page or section) point left in Arabic */
+[dir="rtl"] .gl-shell .gl-menu-lit svg,
+[dir="rtl"] .gl-shell .gl-cue svg { transform: none; }
+[dir="rtl"] .gl-shell .gl-menu-lit svg { transform: scaleX(-1); }

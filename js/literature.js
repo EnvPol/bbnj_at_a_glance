@@ -7,6 +7,9 @@
 (function () {
   'use strict';
   var L = window.LIT_DATA;
+  // words, numbers and names in the page language (js/i18n.js)
+  var LT = window.GLT || { t: function (s, v) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return v && v[k] !== undefined ? v[k] : m; }); },
+    p: function (k, n) { return String(n); }, name: function (s) { return s; }, enDate: function (s) { return s; }, lang: 'en' };
   var list = document.getElementById('lit-list');
   if (!list) return;
   if (!L || !L.papers) {
@@ -17,12 +20,12 @@
   // under the explainer: when the Scopus search was last run (LIT_DATA.search_date,
   // LIT_SEARCH_DATE in data_cleaning.R)
   var upd = document.getElementById('lit-updated');
-  if (upd && L && L.search_date) { upd.textContent = 'Last run ' + L.search_date; upd.hidden = false; }
+  if (upd && L && L.search_date) { upd.textContent = LT.t('Last run {date}', { date: LT.enDate(L.search_date) }); upd.hidden = false; }
   // Copy button for the search string under the explainer
   var cp = document.querySelector('.lit-copy');
   if (cp) cp.addEventListener('click', function () {
     var t = document.getElementById(cp.getAttribute('data-copy')).textContent;
-    function done(ok) { cp.textContent = ok ? 'Copied' : 'Select and copy'; setTimeout(function () { cp.textContent = 'Copy'; }, 1800); }
+    function done(ok) { cp.textContent = LT.t(ok ? 'Copied' : 'Select and copy'); setTimeout(function () { cp.textContent = LT.t('Copy'); }, 1800); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); });
     } else {
@@ -43,7 +46,7 @@
     return String(s === null || s === undefined ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmt(n) { return LT.fmt ? LT.fmt(n) : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   // lower case without accents, for searching and sorting
   function norm(s) {
     s = String(s || '').toLowerCase();
@@ -64,7 +67,7 @@
     vals.forEach(function (v) { if (v) c[v] = (c[v] || 0) + 1; });
     var ks = Object.keys(c).sort(order || function (a, b) { return a < b ? -1 : 1; });
     box.querySelector('.lit-ms-pop').innerHTML = ks.map(function (k) {
-      return '<label class="lit-ms-opt"><input type="checkbox" value="' + esc(k) + '"><span>' + esc(k) +
+      return '<label class="lit-ms-opt"><input type="checkbox" value="' + esc(k) + '"><span>' + esc(LT.name(k)) +
         ' <span class="lit-ms-n">(' + fmt(c[k]) + ')</span></span></label>';
     }).join('');
   }
@@ -73,7 +76,7 @@
   }
   function msLabel(box) {
     var v = picked(box), out = box.querySelector('.lit-ms-v');
-    out.textContent = !v.length ? 'All' : v.length === 1 ? v[0] : v.length + ' selected';
+    out.textContent = !v.length ? LT.t('All') : v.length === 1 ? LT.name(v[0]) : LT.p('selected', v.length);
     box.classList.toggle('is-on', v.length > 0);
   }
   // packages first (in the order of the dashboard), then the rest A to Z, General and Other last
@@ -134,27 +137,27 @@
 
   // ---- one entry
   function entry(p, n) {
-    var t = p.title ? mark(p.title) : '(no title)';
+    var t = p.title ? mark(p.title) : esc(LT.t('(no title)'));
     var title = p.doi ? '<a href="' + esc(p.doi) + '" target="_blank" rel="noopener">' + t + '</a>' : t;
     var ref = [];
     if (p.source) ref.push('<i>' + mark(p.source) + '</i>');
     if (p.year) ref.push(String(p.year));
-    if (p.pages) ref.push('pp. ' + esc(p.pages));
-    if (p.type) ref.push(esc(p.type));
+    if (p.pages) ref.push(esc(LT.t('pp. {p}', { p: p.pages })));
+    if (p.type) ref.push(esc(LT.name(p.type)));
     var h = '<li class="lit-item">' +
       '<div class="lit-title">' + title + '</div>';
     if (p.authors) h += '<div class="lit-authors">' + mark(p.authors) + '</div>';
     h += '<div class="lit-ref">' + ref.join('<span class="lit-sep" aria-hidden="true">&middot;</span>') + '</div>';
     var meta = [];
-    if (p.themes) meta.push('<span class="lit-k">Package or theme:</span> ' + esc(p.themes.join('; ')));
-    if (p.region) meta.push('<span class="lit-k">Region of first author:</span> ' + esc(p.region));
+    if (p.themes) meta.push('<span class="lit-k">' + esc(LT.t('Package or theme:')) + '</span> ' + esc(p.themes.map(LT.name).join(LT.t('; '))));
+    if (p.region) meta.push('<span class="lit-k">' + esc(LT.t('Region of first author:')) + '</span> ' + esc(LT.name(p.region)));
     if (meta.length) h += '<div class="lit-meta">' + meta.join('<span class="lit-sep" aria-hidden="true">&middot;</span>') + '</div>';
     if (p.abstract) {
       var open = hit(p.abstract) || hit(p.keywords), id = 'lit-a' + n;
       h += '<button type="button" class="lit-more" aria-expanded="' + open + '" aria-controls="' + id + '">' +
-        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>Abstract</button>' +
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>' + esc(LT.t('Abstract')) + '</button>' +
         '<div class="lit-abstract" id="' + id + '"' + (open ? '' : ' hidden') + '><p>' + mark(p.abstract) + '</p>' +
-        (p.keywords ? '<p class="lit-kw"><span class="lit-k">Keywords:</span> ' + mark(p.keywords) + '</p>' : '') + '</div>';
+        (p.keywords ? '<p class="lit-kw"><span class="lit-k">' + esc(LT.t('Keywords:')) + '</span> ' + mark(p.keywords) + '</p>' : '') + '</div>';
     }
     return h + '</li>';
   }
@@ -187,13 +190,13 @@
     list.setAttribute('start', from + 1);
     list.innerHTML = shown.slice(from, to).map(function (p, i) { return entry(p, from + i); }).join('');
     $('lit-none').hidden = shown.length > 0;
-    var c = shown.length === all.length ? fmt(all.length) + ' publications'
-      : fmt(shown.length) + ' of ' + fmt(all.length) + ' publications';
-    if (pages > 1) c += ', showing ' + fmt(from + 1) + ' to ' + fmt(to);
+    var c = shown.length === all.length ? LT.p('publications', all.length)
+      : LT.p('of_pubs', all.length, { k: fmt(shown.length) });
+    if (pages > 1) c += LT.t(', showing {a} to {b}', { a: fmt(from + 1), b: fmt(to) });
     $('lit-count').textContent = c;
     var nav = $('lit-pages'), h = [];
     if (pages > 1) {
-      h.push('<button type="button" data-p="' + (page - 1) + '"' + (page === 0 ? ' disabled' : '') + '>Previous</button>');
+      h.push('<button type="button" data-p="' + (page - 1) + '"' + (page === 0 ? ' disabled' : '') + '>' + esc(LT.t('Previous')) + '</button>');
       for (var i = 0; i < pages; i++) {
         if (i === 0 || i === pages - 1 || Math.abs(i - page) <= 2) {
           h.push('<button type="button" data-p="' + i + '"' + (i === page ? ' class="is-active" aria-current="page"' : '') + '>' + (i + 1) + '</button>');
@@ -201,7 +204,7 @@
           h.push('<span class="lit-gap">...</span>');
         }
       }
-      h.push('<button type="button" data-p="' + (page + 1) + '"' + (page === pages - 1 ? ' disabled' : '') + '>Next</button>');
+      h.push('<button type="button" data-p="' + (page + 1) + '"' + (page === pages - 1 ? ' disabled' : '') + '>' + esc(LT.t('Next')) + '</button>');
     }
     nav.innerHTML = h.join('');
   }

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подборка литературы по БРПНЮ</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/favicon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<!-- language versions (written by i18n/build_i18n.py from this page) -->
+<link rel="alternate" hreflang="ar" href="literature.ar.html">
+<link rel="alternate" hreflang="zh-Hans" href="literature.zh.html">
+<link rel="alternate" hreflang="en" href="literature.html">
+<link rel="alternate" hreflang="fr" href="literature.fr.html">
+<link rel="alternate" hreflang="ru" href="literature.ru.html">
+<link rel="alternate" hreflang="es" href="literature.es.html">
+<link rel="alternate" hreflang="de" href="literature.de.html">
+<meta name="description" content="Подборка исследований о Соглашении БРПНЮ и переговорах по нему.">
+<!--
+  Curated BBNJ literature. The list comes from data/literature_data.js, made by
+  data_cleaning.R (web_literature()) in the folder above this one from the
+  literature spreadsheet. Search, filters, sort and pages run in js/literature.js.
+-->
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/glance.css">
+<link rel="stylesheet" href="css/literature.css">
+<link rel="stylesheet" href="css/fonts-intl.css">
+<style>.lit-shell .lit-ftoggle.is-on span::after { content: " (включены)"; }</style>
+</head>
+<body>
+<main class="gl-shell lit-shell">
+
+  <header class="lit-top">
+    <a class="lit-back" href="index.ru.html">← Переговоры по БРПНЮ: краткий обзор</a>
+    <!-- language menu: a globe button, top right (js/langmenu.js); the list is the same block
+         on every language version (i18n/build_i18n.py), each language in its own script -->
+    <div class="gl-langmenu">
+      <button type="button" class="gl-langmenu-btn" aria-expanded="false" aria-controls="gl-lang-panel" aria-label="Язык" title="Язык"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9s1.2-6.5 3.6-9z"/></svg></button>
+      <div class="gl-langmenu-panel" id="gl-lang-panel" hidden>
+        <div class="gl-lang"><a class="gl-lang-a" href="literature.ar.html" hreflang="ar" lang="ar">العربية</a><a class="gl-lang-a" href="literature.zh.html" hreflang="zh-Hans" lang="zh-Hans">中文</a><a class="gl-lang-a" href="literature.html" hreflang="en-GB" lang="en-GB">English</a><a class="gl-lang-a" href="literature.fr.html" hreflang="fr" lang="fr">Français</a><a class="gl-lang-a" href="literature.ru.html" hreflang="ru" lang="ru" aria-current="true">Русский</a><a class="gl-lang-a" href="literature.es.html" hreflang="es" lang="es">Español</a><a class="gl-lang-a" href="literature.de.html" hreflang="de" lang="de">Deutsch</a></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="lit-head">
+    <h1 class="gl-head">Подборка литературы по БРПНЮ</h1>
+    <p class="gl-lead">Добро пожаловать в нашу подборку литературы о Соглашении БРПНЮ.</p>
+    <p class="gl-lead">Записи отобраны в Scopus по специально составленному поисковому запросу. Каждая из них проверена нашими исследователями и вручную отнесена к соответствующим элементам пакета и темам Соглашения БРПНЮ.</p>
+    <!-- the search string, folded away; Copy puts it on the clipboard (js/literature.js) -->
+    <details class="lit-query">
+      <!-- the search date sits on the same line, after the link -->
+      <summary><span class="lit-query-l">Показать поисковый запрос</span><span class="lit-updated" id="lit-updated" hidden></span></summary>
+      <div class="lit-query-box">
+        <code id="lit-query">TITLE-ABS-KEY ( "BBNJ" OR "biodiversity beyond national jurisdiction" OR ( "marine biodiversity" AND "ABNJ" ) OR ( "marine biodiversity" AND "areas beyond national jurisdiction" ) OR ( "marine biological diversity" AND "ABNJ" ) OR ( "marine biological diversity" AND "areas beyond national jurisdiction" ) OR "conservation and sustainable use of biological diversity in areas beyond national jurisdiction" OR "conservation and sustainable use of biodiversity in areas beyond national jurisdiction" OR ( biodiversity AND "beyond national jurisdiction*" ) OR ( "biological diversity" AND "beyond national jurisdiction*" ) OR ( biodiversity AND "ABNJ" ) OR ( "biological diversity" AND "ABNJ" ) )</code>
+        <button type="button" class="lit-copy" data-copy="lit-query">Копировать</button>
+      </div>
+    </details>
+  </section>
+
+  <section class="lit-body">
+    <!-- phones: search and filters collapse behind this button (literature.js) -->
+    <button type="button" class="lit-ftoggle" id="lit-ftoggle" aria-expanded="false" aria-controls="lit-filters"><span id="lit-ftoggle-l">Поиск и фильтры</span></button>
+    <form class="lit-filters" id="lit-filters" role="search" onsubmit="return false">
+      <label class="lit-search">
+        <span class="lit-lbl">Поиск</span>
+        <input type="search" id="lit-q" placeholder="Название, автор, аннотация, ключевое слово" autocomplete="off">
+      </label>
+      <div class="lit-selects">
+        <!-- multiselect: a button that opens a checkbox list below it (in the flow, so the sticky column never clips it) -->
+        <div class="lit-ms" id="lit-theme"><span class="lit-lbl" id="lit-theme-l">Элемент пакета или тема</span><button type="button" class="lit-ms-btn" aria-expanded="false" aria-controls="lit-theme-pop" aria-labelledby="lit-theme-l lit-theme-v"><span class="lit-ms-v" id="lit-theme-v">Все</span></button><div class="lit-ms-pop" id="lit-theme-pop" role="group" aria-labelledby="lit-theme-l" hidden></div></div>
+        <div class="lit-ms" id="lit-region"><span class="lit-lbl" id="lit-region-l">Регион первого автора</span><button type="button" class="lit-ms-btn" aria-expanded="false" aria-controls="lit-region-pop" aria-labelledby="lit-region-l lit-region-v"><span class="lit-ms-v" id="lit-region-v">Все</span></button><div class="lit-ms-pop" id="lit-region-pop" role="group" aria-labelledby="lit-region-l" hidden></div></div>
+        <div class="lit-ms" id="lit-type"><span class="lit-lbl" id="lit-type-l">Тип</span><button type="button" class="lit-ms-btn" aria-expanded="false" aria-controls="lit-type-pop" aria-labelledby="lit-type-l lit-type-v"><span class="lit-ms-v" id="lit-type-v">Все</span></button><div class="lit-ms-pop" id="lit-type-pop" role="group" aria-labelledby="lit-type-l" hidden></div></div>
+        <label><span class="lit-lbl">С</span><select id="lit-from"></select></label>
+        <label><span class="lit-lbl">По</span><select id="lit-to"></select></label>
+      </div>
+      <div class="lit-opts">
+        <button type="button" class="lit-clear" id="lit-clear" hidden>Сбросить поиск и фильтры</button>
+      </div>
+      <p class="lit-missing-paper">Если вы считаете, что какая-то статья отсутствует, напишите нам по адресу <a href="mailto:emil.wieringa.hildebrand@univie.ac.at">emil.wieringa.hildebrand@univie.ac.at</a>.</p>
+    </form>
+
+    <!-- list column: on wide screens the filters sit in a sticky column on the left -->
+    <div class="lit-main">
+    <div class="lit-bar">
+      <span class="lit-count" id="lit-count" aria-live="polite"></span>
+      <label class="lit-sort"><span>Сортировка</span>
+        <select id="lit-sort">
+          <option value="year-desc">Год, сначала новые</option>
+          <option value="year-asc">Год, сначала старые</option>
+          <option value="title">Название</option>
+          <option value="authors">Авторы</option>
+        </select>
+      </label>
+    </div>
+    <ol class="lit-list" id="lit-list"></ol>
+    <p class="lit-none" id="lit-none" hidden>Ничего не найдено. Попробуйте ввести меньше слов или сбросить фильтры.</p>
+    <nav class="lit-pages" id="lit-pages" aria-label="Страницы"></nav>
+    <div class="gl-banner lit-missing" hidden>Список <code>data/literature_data.js</code> отсутствует. Запустите data_cleaning.R.</div>
+    </div>
+  </section>
+
+</main>
+<script src="js/lang/ru.js"></script>
+<script src="js/i18n.js"></script>
+<script src="data/literature_data.js"></script>
+<script src="js/literature.js"></script>
+<script src="js/langmenu.js"></script>
+<!-- Visit counts (GoatCounter, no cookies). Dashboard: https://bbnj.goatcounter.com -->
+<script data-goatcounter="https://bbnj.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

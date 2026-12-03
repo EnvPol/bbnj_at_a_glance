@@ -1,0 +1,30 @@
+/* Fonts for the language versions (loaded only by index.<code>.html and
+   literature.<code>.html, see i18n/build_i18n.py). Local copies, nothing from
+   the internet. Cyrillic: Inter and Open Sans (@fontsource 5.1.0, cyrillic
+   subset); Arabic: Noto Sans Arabic (@fontsource 5.1.0); Chinese: the reader's
+   system fonts (a Chinese font is too large to bundle). SIL Open Font Licence:
+   fonts/LICENSE_*.txt. The unicode-range means each file is only fetched when a
+   page uses its letters. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/inter-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/inter-cyrillic-500-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/inter-cyrillic-600-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/open-sans-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/open-sans-cyrillic-600-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Noto Sans Arabic"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/noto-sans-arabic-arabic-400-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Noto Sans Arabic"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/noto-sans-arabic-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Noto Sans Arabic"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/noto-sans-arabic-arabic-600-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+
+/* Arabic and Chinese: the same Latin fonts for figures and names, then a font
+   for the script (every element that sets a font, the Agreement cover's serif
+   included, since Georgia has no Arabic or Chinese letters) */
+html:lang(ar) body, html:lang(ar) .gl-shell, html:lang(ar) .gl-shell * {
+  font-family: "Inter", "Noto Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro", sans-serif;
+}
+html:lang(zh-Hans) body, html:lang(zh-Hans) .gl-shell, html:lang(zh-Hans) .gl-shell * {
+  font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
+}
+html:lang(ar) .gl-shell code, html:lang(zh-Hans) .gl-shell code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+/* Arabic and Chinese have no italics: titles of journals are kept upright */
+html:lang(ar) .gl-shell i, html:lang(zh-Hans) .gl-shell i { font-style: normal; }
+/* a little more line height for Arabic */
+html:lang(ar) .gl-shell p, html:lang(ar) .gl-shell li { line-height: 1.75; }

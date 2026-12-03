@@ -780,13 +780,16 @@ a { color: #006AB4; }
 .gl-shell .gl-foot-inner .gl-credit { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.18); }   /* "Created by" at the very bottom, set apart by a hairline */
 .gl-shell .gl-sources summary { cursor: pointer; color: #ffffff; font-weight: 500; }
 .gl-shell .gl-sources ul { margin: 10px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
-.gl-shell .gl-ack p, .gl-shell .gl-cite p { margin: 10px 0 0; }   /* acknowledgements and citation: running text in a toggle like Sources */
+.gl-shell .gl-ack p, .gl-shell .gl-cite p { margin: 10px 0 0; }
+.gl-shell .gl-sources .gl-ack-names { margin-top: 6px; gap: 3px; }   /* field note takers, a short list inside the acknowledgements */   /* acknowledgements and citation: running text in a toggle like Sources */
 html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the Agreement starts in the row */
 
 /* ---- Menu ---------------------------------------------------------------
    Fixed button top right; a small panel with the sections and the literature link. */
 /* in-page links glide with js (glance.js, last block); no CSS scroll-behavior, it fights the js */
-.gl-shell .gl-menu { position: fixed; top: 16px; right: 16px; z-index: 60; }
+/* top bar: language button and menu button side by side, fixed top right */
+.gl-shell .gl-topbar { position: fixed; top: 16px; right: 16px; z-index: 60; display: flex; align-items: flex-start; gap: 8px; }
+.gl-shell .gl-menu { position: relative; }
 .gl-shell .gl-menu-btn {
   display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px;
   font-size: 14px; font-weight: 500; color: #002F62; background: rgba(255, 255, 255, 0.92);
@@ -818,8 +821,33 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
   font-size: 14px; font-weight: 500; color: #002F62; text-decoration: none;
 }
 .gl-shell .gl-menu-lit:hover { color: #006AB4; }
+/* language menu: a globe button with no text (findable without reading), left of the
+   menu button; the panel lists every language in its own script
+   (the same block on every language version, i18n/build_i18n.py; js/langmenu.js) */
+.gl-shell .gl-langmenu { position: relative; }
+.gl-shell .gl-langmenu-btn {
+  display: inline-flex; align-items: center; justify-content: center; padding: 9px;
+  color: #002F62; background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #dfe4ea; border-radius: 3px; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 47, 98, 0.08); backdrop-filter: blur(4px);
+}
+.gl-shell .gl-langmenu-btn:hover, .gl-shell .gl-langmenu.is-open .gl-langmenu-btn { border-color: #006AB4; }
+.gl-shell .gl-langmenu-panel {
+  position: absolute; top: calc(100% + 8px); right: 0; min-width: 160px;
+  background: #ffffff; border: 1px solid #dfe4ea; border-radius: 3px;
+  box-shadow: 0 8px 28px rgba(0, 47, 98, 0.14); padding: 8px 0; z-index: 61;
+}
+.gl-shell .gl-langmenu-panel[hidden] { display: none; }
+.gl-anim .gl-shell .gl-langmenu-panel { animation: gl-fade 0.15s ease; }
+.gl-shell .gl-lang { display: flex; flex-direction: column; margin: 0; padding: 0; }
+.gl-shell .gl-lang-a {
+  display: block; padding: 8px 18px; font-size: 14px; line-height: 1.35; color: #363c42;
+  text-decoration: none; white-space: nowrap; border-left: 3px solid transparent;
+}
+.gl-shell .gl-lang-a:hover { background: #f4f6f8; color: #002F62; }
+.gl-shell .gl-lang-a[aria-current="true"] { color: #002F62; font-weight: 600; border-left-color: #2f6fae; }
 @media (max-width: 760px) {
-  .gl-shell .gl-menu { top: 10px; right: 10px; }
+  .gl-shell .gl-topbar { top: 10px; right: 10px; }
   .gl-shell .gl-menu-btn span { display: none; }   /* icon only on phones */
   .gl-shell .gl-menu-btn { padding: 9px; }
 }
@@ -1193,8 +1221,8 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 /* touch: fingers scroll the page over the network (dots are tapped, not dragged) */
 @media (pointer: coarse) { .gl-shell .gl-io-svg.is-live { touch-action: pan-y; } }
 @media (max-width: 760px) {
-  .gl-shell .gl-menu { transition: transform 0.25s ease; }
-  .gl-shell .gl-menu.is-tuck { transform: translateY(-90px); }   /* out of the way while scrolling down */
+  .gl-shell .gl-topbar { transition: transform 0.25s ease; }
+  .gl-shell .gl-topbar.is-tuck { transform: translateY(-90px); }   /* out of the way while scrolling down */
   .gl-shell .gl-act .gl-card { min-height: 0; }                  /* no tall empty card before a country is picked */
   .gl-shell .gl-io-lbl { font-size: 10.5px; }
   .gl-shell .gl-io-pkg { font-size: 12px; }
@@ -1257,3 +1285,15 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
   .gl-shell .gl-cl { grid-template-columns: 1fr; }
   .gl-shell .gl-cl-col + .gl-cl-col { margin-top: 22px; }
 }
+
+/* ---- Long words -----------------------------------------------------------------
+   Translations bring long words (German compounds, Russian terms) into narrow boxes:
+   cards, the CoP diagram, keys and captions. On the language versions they break with
+   a hyphen where the browser knows the language and, as a last resort, anywhere, so
+   no word runs out of its box. The English page only gets the last-resort break. */
+.gl-shell { overflow-wrap: break-word; }
+:root:not(:lang(en)) .gl-shell { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
+/* headings and running text keep whole words (only the last-resort break) */
+:root:not(:lang(en)) .gl-shell :is(h1, h2, h3, p, .gl-head, .gl-lead, .gl-sub, .gl-big, .gl-cop-panel) { -webkit-hyphens: manual; hyphens: manual; }
+/* the upcoming CoP's date is a month and year: longer in some languages, so there it may take two lines */
+:root:not(:lang(en)) .gl-shell .gl-meet-next .gl-meet-yr { white-space: normal; max-width: 76px; text-align: center; line-height: 1.3; }

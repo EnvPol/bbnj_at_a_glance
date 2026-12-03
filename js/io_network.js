@@ -48,7 +48,10 @@
   var src = G.pkgCols || { mgr: '#3f6f9f', abmt: '#b9a3d6', eia: '#8cc7ad', cb: '#d8a865' };
   for (var pk in src) PKG_COLS[pk] = src[pk];
   PKG_COLS.cci = '#b4b9bf';                       // cross-cutting: greyed out
-  var PKG_SHORT = { mgr: 'MGR', abmt: 'ABMT', eia: 'EIA', cb: 'CB&TMT', cci: 'Cross-cutting' };
+  // words and names in the page language (js/i18n.js)
+  var LT = window.GLT || { t: function (s, v) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return v && v[k] !== undefined ? v[k] : m; }); },
+    p: null, name: function (s) { return s; }, lang: 'en' };
+  var PKG_SHORT = { mgr: 'MGR', abmt: 'ABMT', eia: 'EIA', cb: 'CB&TMT', cci: LT.name('Cross-cutting') };
   if (G.pkgShort) for (var ps in G.pkgShort) PKG_SHORT[ps] = G.pkgShort[ps];
   var COL = {
     io: '#5b6b7c',         // IO dots, same in both views
@@ -77,6 +80,8 @@
     return { W: 1000, H: 600, k: 1, pad: 50, padX: 50 };
   }
 
+  // a package circle too small for its name (name then drawn below it, in navy)
+  function pkgOut(n) { return n.size < 20 || (n.ptw > 0 && n.ptw > 2 * n.size - 8); }
   function svgEl(tag, attrs, parent) {
     var e = document.createElementNS(NS, tag);
     for (var k in attrs) e.setAttribute(k, attrs[k]);
@@ -87,9 +92,22 @@
     var s = seed;
     return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
   }
-  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmt(n) { return LT.fmt ? LT.fmt(n) : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  // a count sentence in the page language (plural forms from js/i18n.js)
+  function pl(key, n, en1, en2, v) {
+    if (LT.p) return LT.p(key, n, v);
+    var vv = { n: fmt(n) };
+    for (var q in v) vv[q] = v[q];
+    return LT.t(n === 1 ? en1 : en2, vv);
+  }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function wrap(s, max) {                       // display only: split a long label into lines
+    // scripts without spaces between words (Chinese): break by characters
+    if (String(s).indexOf(' ') < 0 && String(s).length > max / 2 && /[\u3000-\u9fff]/.test(s)) {
+      var out = [], step = Math.max(4, Math.floor(max / 2));
+      for (var c = 0; c < s.length; c += step) out.push(s.slice(c, c + step));
+      return out;
+    }
     var words = String(s).split(' '), lines = [], cur = '';
     words.forEach(function (w) {
       if (cur && (cur + ' ' + w).length > max) { lines.push(cur); cur = w; }
@@ -128,7 +146,7 @@
 
     var nodes = [], byId = {}, g = new LIB.Graph(), R = rnd(IO_CFG.seed);
     items.forEach(function (it) {
-      var n = { id: 'i:' + it.key, item: true, key: it.key, label: it.label, n: it.n,
+      var n = { id: 'i:' + it.key, item: true, key: it.key, label: LT.name(it.label), n: it.n,
         size: K * (igc ? 22 + Math.sqrt(it.n / maxItem) * 22 : 8 + Math.sqrt(it.n / maxItem) * 18) };
       n.base = n.size;
       nodes.push(n); byId[n.id] = n;
@@ -136,7 +154,7 @@
     });
     Object.keys(keepIo).forEach(function (id) {
       var o = keepIo[id];
-      var n = { id: 'o:' + id, item: false, label: o.label, full: o.full, n: o.n, size: K * (3 + Math.sqrt(o.n) * 1.2) };
+      var n = { id: 'o:' + id, item: false, label: LT.name(o.label), full: LT.name(o.full), n: o.n, size: K * (3 + Math.sqrt(o.n) * 1.2) };
       n.base = n.size;
       nodes.push(n); byId[n.id] = n;
       g.addNode(n.id, { x: R() * 100, y: R() * 100, size: n.size + 14 * K });
@@ -198,8 +216,8 @@
 
     while (box.firstChild) box.removeChild(box.firstChild);
     var svg = svgEl('svg', { viewBox: '0 0 ' + IO_CFG.W + ' ' + IO_CFG.H, 'class': 'gl-io-svg' + (state.live ? ' is-live' : ''),
-      role: 'img', 'aria-label': igc ? 'Network of IFBs and package elements'
-        : 'Network of IFBs and PrepCom agenda items' }, box);
+      role: 'img', 'aria-label': LT.t(igc ? 'Network of IFBs and package elements'
+        : 'Network of IFBs and PrepCom agenda items') }, box);
     var gl = svgEl('g', {}, svg), gn = svgEl('g', {}, svg), gt = svgEl('g', {}, svg);   // lines, dots, IO labels on top
 
     var lines = V.links.map(function (l) {
@@ -248,6 +266,12 @@
           var t = n.ptxt = svgEl('text', { 'class': 'gl-io-pkg' + (n.key === 'cci' ? ' is-cci' : ''), 'text-anchor': 'middle', 'dominant-baseline': 'central' }, el);
           t.textContent = PKG_SHORT[n.key] || n.label;
           if ((PKG_SHORT[n.key] || '').length > 8) t.setAttribute('font-size', '13');
+          // translations: names longer than the English acronyms go below the circle when
+          // they do not fit inside it (measured once; the English page is unchanged)
+          if (LT.lang !== 'en') {
+            try { n.ptw = t.getComputedTextLength(); } catch (e) { n.ptw = 0; }
+            if (pkgOut(n)) { t.setAttribute('y', (n.size + 12).toFixed(1)); t.classList.add('is-out'); }
+          }
         } else {
           var tl = n.ltxt = svgEl('text', { 'class': 'gl-io-item', 'text-anchor': 'middle', y: n.size + 16 }, el);
           wrap(n.label, 22).forEach(function (line, i) {
@@ -313,13 +337,13 @@
       mine.sort(function (a, b) { return b.n - a.n; });
       var title = n.item ? n.label : n.label + (n.full && n.full !== n.label ? ' (' + n.full + ')' : '');
       var h = '<strong>' + esc(title) + '</strong><span class="gl-io-tip-n">' +
-        (n.item ? fmt(n.n) + ' mentions of IFBs' : 'Appears in ' + fmt(n.n) + ' statements') + '</span>';
+        esc(n.item ? pl('mentions_ifbs', n.n, '{n} mention of IFBs', '{n} mentions of IFBs') : pl('appears_in', n.n, 'Appears in {n} statement', 'Appears in {n} statements')) + '</span>';
       mine.slice(0, 6).forEach(function (l) {
         var other = l.s === n ? l.t : l.s;
         var name = other.item ? (igc ? (PKG_SHORT[other.key] || other.label) : other.label) : other.label;
         h += '<span class="gl-io-tip-row">' + esc(name) + ': ' + fmt(l.n) + '</span>';
       });
-      if (mine.length > 6) h += '<span class="gl-io-tip-row gl-io-tip-more">and ' + (mine.length - 6) + ' more</span>';
+      if (mine.length > 6) h += '<span class="gl-io-tip-row gl-io-tip-more">' + esc(pl('and_more', mine.length - 6, 'and {n} more', 'and {n} more')) + '</span>';
       tip.innerHTML = h;
       tip.hidden = false;
       // beside the dot; flipped to the left near the right edge, upwards near the bottom
@@ -341,8 +365,8 @@
       lines.forEach(function (x) { if ((x.l.s === io && x.l.t === it) || (x.l.s === it && x.l.t === io)) hit = x; });
       var k = hit ? hit.l.n : 0;
       if (hit) { pairLine = hit; hit.el.style.strokeOpacity = 0.9; }
-      tip.innerHTML = '<span>' + (k ? fmt(k) + (k === 1 ? ' statement links ' : ' statements link ') : 'No statements link ') +
-        esc(nm(io)) + ' to ' + esc(nm(it)) + '</span>';
+      tip.innerHTML = '<span>' + esc(k ? pl('link_pair', k, '{n} statement links {a} to {b}', '{n} statements link {a} to {b}', { a: nm(io), b: nm(it) })
+        : LT.t('No statements link {a} to {b}', { a: nm(io), b: nm(it) })) + '</span>';
       tip.hidden = false;
       var r = glRect(box), kk = r.width / IO_CFG.W;
       var tw = tip.offsetWidth, th = tip.offsetHeight;
@@ -394,7 +418,7 @@
           if (n.ltxt) n.ltxt.setAttribute('y', (n.size + 16).toFixed(1));
           // a package circle too small for its name: name below it, in navy
           if (n.ptxt) {
-            var small = n.size < 20;
+            var small = pkgOut(n);
             n.ptxt.setAttribute('y', small ? (n.size + 12).toFixed(1) : 0);
             n.ptxt.classList.toggle('is-out', small);
           }

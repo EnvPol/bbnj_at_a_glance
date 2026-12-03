@@ -2,7 +2,7 @@
    1000px up the filters sit in a sticky column on the left of the list. Abstracts
    open on click. Text sizes kept to 12 / 13 / 14 / 15 for small text, Inter throughout. */
 .lit-shell { min-height: 100vh; }
-.lit-shell .lit-top { padding: 20px 24px; border-bottom: 1px solid #eceef0; }
+.lit-shell .lit-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 20px 24px; border-bottom: 1px solid #eceef0; }
 .lit-shell .lit-back { font-size: 14px; color: #006AB4; text-decoration: none; }
 .lit-shell .lit-back:hover { text-decoration: underline; }
 .lit-shell .lit-head { max-width: 1320px; margin: 0 auto; padding: 64px 24px 28px; display: flex; flex-direction: column; gap: 16px; }

@@ -221,11 +221,39 @@ function glQuality() {
   if (!d3 || !d3.geoOrthographic || !topo) return;
 
   var OCEAN = '#dcebf7', NODATA = '#eef1f4', LINE = '#ffffff';
+  var BOUVET = [3.36, -54.42], WATERMARK = 'Emil Wieringa Hildebrand';
   var KMIN = 1, KMAX = 8;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function wrap(a) { return ((a + 180) % 360 + 360) % 360 - 180; }
+  // Simplifying the map files collapsed some small outlines to a line or a
+  // point (in the coarse file: Andorra, Netherlands, Timor-Leste, Oman). d3's
+  // clipping at the rim of the globe can read such a zero-area ring as 'the
+  // whole world', so at some angles it flooded the globe for a frame (the dark
+  // flash while turning). Rings with fewer than three distinct points or no
+  // area are dropped here; a polygon that has become inside out (more than half
+  // the sphere) is turned the right way round.
+  function fixRings(fs) {
+    function ok(ring) {
+      var seen = {}, n = 0;
+      ring.forEach(function (c) { var key = c[0].toFixed(6) + ',' + c[1].toFixed(6); if (!seen[key]) { seen[key] = 1; n++; } });
+      return n >= 3 && d3.geoArea({ type: 'Polygon', coordinates: [ring] }) > 1e-12;
+    }
+    fs.forEach(function (f) {
+      var g = f.geometry;
+      if (!g || (g.type !== 'Polygon' && g.type !== 'MultiPolygon')) return;
+      var polys = (g.type === 'MultiPolygon' ? g.coordinates : [g.coordinates])
+        .filter(function (pp) { return pp.length && ok(pp[0]); })
+        .map(function (pp) {
+          pp = [pp[0]].concat(pp.slice(1).filter(ok));
+          if (d3.geoArea({ type: 'Polygon', coordinates: pp }) > 2 * Math.PI) pp.forEach(function (ring) { ring.reverse(); });
+          return pp;
+        });
+      f.geometry = polys.length ? { type: 'MultiPolygon', coordinates: polys } : null;
+    });
+    return fs;
+  }
 
   function setup(root) {
     if (root.__glG) return;
@@ -338,6 +366,19 @@ function glQuality() {
         ctx.strokeStyle = d === sel ? '#002F62' : (d === hover ? '#006AB4' : '#ffffff');
         ctx.stroke();
       });
+      // watermark: the maker's name on Bouvet Island (not in the 50m map, so a
+      // small speck is drawn there too); faint, not hoverable or clickable
+      if (visible(BOUVET)) {
+        // size and opacity grow with zoom: almost invisible at k = 1
+        var bxy = proj(BOUVET), zt = Math.min(1, (k - 1) / 4);
+        var fs = 5.5 + zt * 4, al = 0.07 + zt * 0.13;
+        ctx.beginPath(); ctx.arc(bxy[0], bxy[1], 0.8 + zt * 0.8, 0, 2 * Math.PI);
+        ctx.fillStyle = 'rgba(160,174,190,' + (0.35 + zt * 0.35) + ')'; ctx.fill();
+        ctx.font = 'italic 400 ' + fs.toFixed(1) + 'px Inter, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        ctx.fillStyle = 'rgba(0,47,98,' + al.toFixed(3) + ')';
+        ctx.fillText(WATERMARK, bxy[0], bxy[1] + 3);
+      }
       ctx.beginPath(); path(sphere); ctx.strokeStyle = '#c9d6e3'; ctx.lineWidth = 1; ctx.stroke();
       if (feats.length && !coarse && q.time(performance.now() - t0)) resize();
     }
@@ -419,14 +460,17 @@ function glQuality() {
 
     function showTip(r, x, y) {
       if (!r) { tipEl.style.display = 'none'; return; }
-      var t = '<b>' + r.name + '</b><br>' + (r.none ? 'No statements' : val(r).toLocaleString('en-GB') + ' statements');
+      var LT = window.GLT;
+      function escH(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+      var t = '<b>' + escH(LT ? LT.country(r.iso2, r.name) : r.name) + '</b><br>' +
+        (r.none ? (LT ? LT.t('No statements') : 'No statements') : (LT ? LT.p('statements', val(r)) : val(r).toLocaleString('en-GB') + ' statements'));
       if (view === 'rat') {
-        var rs = ratOf(r);
-        t += '<br>' + (rs === 'rat' ? 'Ratified' : rs === 'sig' ? 'Signed, not yet ratified' : 'Not signed');
+        var rs = ratOf(r), rl = rs === 'rat' ? 'Ratified' : rs === 'sig' ? 'Signed, not yet ratified' : 'Not signed';
+        t += '<br>' + (LT ? LT.t(rl) : rl);
       }
       if (!r.none && view === 'pkg' && val(r)) {               // name the colour, never colour alone
-        var pk = pkgOf(r);
-        t += '<br>Main package: ' + ((pk && GL.pkgShort && GL.pkgShort[pk]) || 'none');
+        var pk = pkgOf(r), pkn = (pk && GL.pkgShort && GL.pkgShort[pk]) || (LT ? LT.t('none') : 'none');
+        t += '<br>' + (LT ? LT.t('Main package: {pkg}', { pkg: pkn }) : 'Main package: ' + pkn);
       }
       tipEl.innerHTML = t;
       tipEl.style.display = 'block';
@@ -559,7 +603,7 @@ function glQuality() {
       // sliver is left), so it is dropped there and drawn from the land layer
       // instead (polygons wholly south of 55S), in the no-data grey.
       var noAnt = function (f) { return f.id !== '010'; };
-      feats = topo.feature(t, t.objects.countries).features.filter(noAnt);
+      feats = fixRings(topo.feature(t, t.objects.countries).features.filter(noAnt));
       var land = (window.GL_GEO || {}).land;
       if (land && land.objects && land.objects.land) {
         var lf = topo.feature(land, land.objects.land), lp = [];
@@ -577,7 +621,7 @@ function glQuality() {
       });
       var tl = (window.GL_GEO || {}).countriesLow;
       if (tl) {
-        featsLow = topo.feature(tl, tl.objects.countries).features.filter(noAnt);
+        featsLow = fixRings(topo.feature(tl, tl.objects.countries).features.filter(noAnt));
         var ata = feats.filter(function (f) { return f.id === 'ata'; })[0];
         if (ata) featsLow.push(ata);
         featsLow.forEach(function (f) { f.__r = f.id !== undefined ? byNum[f.id] || null : null; });
@@ -585,7 +629,7 @@ function glQuality() {
       rows.forEach(function (r) {
         if (r.point_lon !== null && r.point_lon !== undefined) {
           r.pt = [r.point_lon, r.point_lat];
-        } else if (r.__f) {
+        } else if (r.__f && r.__f.geometry) {
           // centre of the largest polygon (an island, for archipelagos)
           var g = r.__f.geometry, polys = g.type === 'MultiPolygon' ? g.coordinates : [g.coordinates], best = null, ba = -1;
           polys.forEach(function (pp) { var a = d3.geoArea({ type: 'Polygon', coordinates: pp }); if (a > ba) { ba = a; best = pp; } });
@@ -615,7 +659,7 @@ function glQuality() {
   if (anim) document.documentElement.classList.add('gl-anim');
 
   function c01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function fmt(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmt(n) { return window.GLT ? window.GLT.fmt(n) : Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
   // ---- Package cards ----------------------------------------------------------
   // Start: the intro text left, the four cards right. Click a card: the cards move
@@ -907,10 +951,12 @@ function glQuality() {
     var box = document.querySelector('.gl-pubs'), btn = document.querySelector('.gl-pubs-more');
     if (!box || !btn) return;
     var n = box.querySelectorAll('.gl-pub').length;
-    btn.textContent = 'Show all ' + n + ' publications';
+    var LT = window.GLT;
+    function more() { return LT ? LT.p('show_all_pubs', n) : 'Show all ' + n + ' publications'; }
+    btn.textContent = more();
     btn.addEventListener('click', function () {
       var open = box.classList.toggle('is-all');
-      btn.textContent = open ? 'Show fewer' : 'Show all ' + n + ' publications';
+      btn.textContent = open ? (LT ? LT.t('Show fewer') : 'Show fewer') : more();
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
@@ -1054,12 +1100,15 @@ function glQuality() {
     }, { passive: true });
     // phones: the button tucks away while scrolling down (it covered text at the right
     // edge) and comes back on any scroll up
+    // (the whole top bar, language button included, tucks away together)
+    var bar = nav.closest('.gl-topbar') || nav;
+    var lpanel = bar.querySelector('.gl-langmenu-panel');
     var lastY = window.pageYOffset || 0;
     window.addEventListener('scroll', function () {
       var y = window.pageYOffset || 0;
-      if (window.innerWidth > 760 || !panel.hidden) { nav.classList.remove('is-tuck'); lastY = y; return; }
-      if (y > lastY + 6 && y > 120) nav.classList.add('is-tuck');
-      else if (y < lastY - 6 || y < 120) nav.classList.remove('is-tuck');
+      if (window.innerWidth > 760 || !panel.hidden || (lpanel && !lpanel.hidden)) { bar.classList.remove('is-tuck'); lastY = y; return; }
+      if (y > lastY + 6 && y > 120) bar.classList.add('is-tuck');
+      else if (y < lastY - 6 || y < 120) bar.classList.remove('is-tuck');
       if (Math.abs(y - lastY) > 6) lastY = y;
     }, { passive: true });
   }
@@ -1217,4 +1266,28 @@ function glQuality() {
       });
     });
   } catch (err) { if (window.console) console.error('chairs block', err); }
+})();
+
+
+// ---- Hero: room for the drag hint ------------------------------------------------
+// On wide screens the drag hint and key sit at the bottom of the hero, out of the flow
+// (absolute). A longer text (translations, taller Arabic lines) could run into them, so
+// the text keeps at least the hint's height plus a gap free below it.
+(function () {
+  'use strict';
+  function fit() {
+    var text = document.querySelector('.gl-shell .gl-hero-text');
+    var note = document.querySelector('.gl-shell .gl-hero-globe-note');
+    if (!text || !note) return;
+    if (window.innerWidth <= 760 || window.getComputedStyle(note).position !== 'absolute') { text.style.paddingBottom = ''; return; }
+    var need = note.offsetHeight + 32 + 28;   // hint height, its 32px from the bottom, a gap
+    text.style.paddingBottom = need > 110 ? need + 'px' : '';
+  }
+  function init() {
+    fit();
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

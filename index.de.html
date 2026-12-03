@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die BBNJ-Verhandlungen auf einen Blick</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/favicon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<!-- language versions (written by i18n/build_i18n.py from this page) -->
+<link rel="alternate" hreflang="ar" href="index.ar.html">
+<link rel="alternate" hreflang="zh-Hans" href="index.zh.html">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="fr" href="index.fr.html">
+<link rel="alternate" hreflang="ru" href="index.ru.html">
+<link rel="alternate" hreflang="es" href="index.es.html">
+<link rel="alternate" hreflang="de" href="index.de.html">
+<meta name="description" content="Ein Überblick über die Verhandlungen zum BBNJ-Übereinkommen von 2018 bis heute, auf Grundlage der Feldnotizen der Projekte MARIPOLDATA und TwinPolitics.">
+<!--
+  BBNJ Negotiations at a Glance. A static page: no server, nothing loaded from
+  the internet. All text is written here. Numbers come from data/glance_data.js,
+  made by data_cleaning.R in the folder above this one (see README.md).
+-->
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/glance.css">
+<link rel="stylesheet" href="css/fonts-intl.css">
+<style>.lit-shell .lit-ftoggle.is-on span::after { content: " (aktiv)"; }</style>
+</head>
+<body>
+
+<noscript><div class="gl-banner">Diese Seite benötigt JavaScript, um ihre Grafiken und Zahlen anzuzeigen.</div></noscript>
+<div class="gl-banner gl-banner-data" hidden>Die Datendatei <code>data/glance_data.js</code> fehlt oder konnte nicht gelesen werden. Führen Sie data_cleaning.R aus (siehe README.md).</div>
+
+<main class="gl-shell">
+
+  <!-- Top bar, fixed top right: language menu and the page menu -->
+  <div class="gl-topbar">
+    <!-- language menu: a globe button beside the menu (js/langmenu.js); the list is the same block
+         on every language version (i18n/build_i18n.py), each language in its own script -->
+    <div class="gl-langmenu">
+      <button type="button" class="gl-langmenu-btn" aria-expanded="false" aria-controls="gl-lang-panel" aria-label="Sprache" title="Sprache"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9s1.2-6.5 3.6-9z"/></svg></button>
+      <div class="gl-langmenu-panel" id="gl-lang-panel" hidden>
+        <div class="gl-lang"><a class="gl-lang-a" href="index.ar.html" hreflang="ar" lang="ar">العربية</a><a class="gl-lang-a" href="index.zh.html" hreflang="zh-Hans" lang="zh-Hans">中文</a><a class="gl-lang-a" href="index.html" hreflang="en-GB" lang="en-GB">English</a><a class="gl-lang-a" href="index.fr.html" hreflang="fr" lang="fr">Français</a><a class="gl-lang-a" href="index.ru.html" hreflang="ru" lang="ru">Русский</a><a class="gl-lang-a" href="index.es.html" hreflang="es" lang="es">Español</a><a class="gl-lang-a" href="index.de.html" hreflang="de" lang="de" aria-current="true">Deutsch</a></div>
+      </div>
+    </div>
+    <!-- Menu: the button at the right end of the top bar; the panel lists the main sections and links to
+         the literature page (glance.js, menu block) -->
+    <nav class="gl-menu" aria-label="Abschnitte der Seite">
+      <button type="button" class="gl-menu-btn" aria-expanded="false" aria-controls="gl-menu-panel">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="gl-menu-i1" d="M4 7h16"/><path class="gl-menu-i2" d="M4 12h16"/><path class="gl-menu-i3" d="M4 17h16"/></svg>
+        <span>Menü</span>
+      </button>
+      <div class="gl-menu-panel" id="gl-menu-panel" hidden>
+        <ol class="gl-menu-list">
+          <li><a href="#gl-top">Willkommen</a></li>
+          <li><a href="#gl-agreement">Das BBNJ-Übereinkommen</a></li>
+          <li><a href="#gl-mo">Der Verhandlungsprozess</a></li>
+          <li><a href="#gl-room-sec">Wer hat an den Verhandlungen teilgenommen?</a></li>
+          <li><a href="#gl-next">Wie geht es weiter?</a></li>
+          <li><a href="#gl-literature">Literatur</a></li>
+          <li><a href="#gl-who">Wer sind wir?</a></li>
+        </ol>
+        <a class="gl-menu-lit" href="literature.de.html">BBNJ-Literatursammlung<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Credit line with small logos, top left, on the same row as the menu button -->
+  <header class="gl-credit-top">
+    <div class="gl-credit-logos">
+      <img src="img/logos/erc.png" alt="Europäischer Forschungsrat">
+      <img src="img/logos/twinpolitics.png" alt="TwinPolitics">
+      <img src="img/logos/univie.jpg" alt="Universität Wien">
+    </div>
+    <p>Dieses Dashboard wurde von Emil W. Hildebrand im Rahmen des vom ERC geförderten Projekts <a href="https://twinpolitics.eu/" target="_blank" rel="noopener">TwinPolitics</a> erstellt, das von Prof. Alice B. M. Vadrot geleitet wird und an der Universität Wien angesiedelt ist.</p>
+  </header>
+
+  <section class="gl-hero" id="gl-top">
+    <!-- the globe sits in its own cell so it never sets the height of the section
+         (it is cut off at the right, top and bottom instead) -->
+    <div class="gl-hero-globe-cell">
+      <div class="gl-hero-globe">
+        <canvas class="gl-hero-canvas" role="img" aria-label="Globus mit der Hohen See eingefärbt. Zum Drehen ziehen."></canvas>
+      </div>
+    </div>
+    <div class="gl-hero-text">
+      <h1 class="gl-title gl-reveal">Die BBNJ-Verhandlungen auf einen Blick</h1>
+      <p class="gl-sub gl-stand gl-reveal">Der Prozess rund um das BBNJ-Übereinkommen ist komplex, und es ist nicht leicht, den Überblick zu behalten.</p>
+      <p class="gl-sub gl-reveal">Hier bieten wir einen Überblick auf Grundlage unserer eigenen <span class="gl-pop gl-pop-hover"><button type="button" class="gl-pop-btn" aria-expanded="false">Feldnotizen</button><span class="gl-pop-box" role="note">Mehr über die Projekte TwinPolitics und MARIPOLDATA und darüber, wie wir unsere Daten erheben, erfahren Sie <a href="#gl-who">am Ende dieser Seite</a>.</span></span>. Er zeigt den gesamten Prozess aus der Vogelperspektive, von der ersten Regierungskonferenz (IGC) im Jahr 2018 bis zur letzten Tagung der Vorbereitungskommission (PrepCom) im Jahr 2026.</p>
+      <p class="gl-sub gl-reveal">Scrollen Sie nach unten, klicken Sie sich durch, um mehr über einzelne Themen und Akteure zu erfahren, oder nutzen Sie das Menü, um schnell zu einem Abschnitt zu springen. Forschung zum BBNJ-Übereinkommen und seinen Verhandlungen finden Sie in unserer <a href="literature.de.html">BBNJ-Literatursammlung</a>.</p>
+    </div>
+    <!-- globe legend and drag hint, at the bottom of the section -->
+    <div class="gl-hero-globe-note gl-reveal">
+      <p class="gl-globe-hint"><svg class="gl-globe-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Ziehen Sie am Globus, um ihn zu drehen</p>
+      <div class="gl-hero-key">
+        <span class="gl-chart-key"><span class="gl-hero-sw gl-hero-sw-abnj"></span>Hohe See: Gebiete außerhalb nationaler Hoheitsbefugnisse</span>
+        <span class="gl-chart-key"><span class="gl-hero-sw gl-hero-sw-nat"></span>Gewässer unter nationaler Hoheitsbefugnis</span>
+      </div>
+    </div>
+    <div class="gl-cue" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </div>
+  </section>
+
+  <!-- The BBNJ Agreement: a short introduction -->
+  <section class="gl-screen gl-tint gl-agree" id="gl-agreement"><div class="gl-wide">
+    <h2 class="gl-head gl-reveal">Das BBNJ-Übereinkommen</h2>
+    <p class="gl-lead gl-reveal"><span class="gl-pop gl-pop-hover"><button type="button" class="gl-pop-btn" aria-expanded="false">Das BBNJ-Übereinkommen</button><span class="gl-pop-box" role="note">Übereinkommen über die biologische Vielfalt der Meere außerhalb nationaler Hoheitsbefugnisse (Biodiversity Beyond National Jurisdiction, BBNJ). Auch als Hochseeschutzabkommen bekannt; amtlich: Übereinkommen im Rahmen des Seerechtsübereinkommens der Vereinten Nationen über die Erhaltung und nachhaltige Nutzung der biologischen Vielfalt der Meere von Gebieten außerhalb nationaler Hoheitsbefugnisse.</span></span> ist der erste umfassende, rechtsverbindliche Vertrag, der sich der Erhaltung und nachhaltigen Nutzung der biologischen Vielfalt der Meere in Gebieten außerhalb nationaler Hoheitsbefugnisse widmet: der Hohen See und dem internationalen Meeresboden.</p>
+    <p class="gl-lead gl-reveal">Die Hohe See macht fast zwei Drittel der Meeresoberfläche der Erde aus. Das BBNJ-Übereinkommen erfasst damit rund <b class="gl-hs-n">45 %</b> der Erdoberfläche:</p>
+    <!-- Earth's surface in one bar, in the globe's colours. Rounded shares: high seas
+         about 45%, national waters about 26% (ocean 71% minus high seas), land about 29%.
+         High seas = 64% of the ocean (NOAA Ocean Exploration); 95% of habitat by volume (IUCN high seas page, linked; also IUCN press release on the Protected Planet Report 2024, Pew). -->
+    <div class="gl-surf gl-reveal gl-full" role="img" aria-label="Erdoberfläche: Hohe See rund 45 %, Gewässer unter nationaler Hoheitsbefugnis rund 26 %, Land rund 29 %">
+      <div class="gl-surf-bar">
+        <span class="gl-surf-seg gl-surf-hs" style="--w:45%"></span><span class="gl-surf-seg gl-surf-nat" style="--w:26%"></span><span class="gl-surf-seg gl-surf-land" style="--w:29%"></span>
+      </div>
+      <div class="gl-surf-lbls" aria-hidden="true">
+        <span style="--w:45%"><b>~45 %</b>Hohe See</span><span style="--w:26%"><b>~26 %</b>Gewässer unter nationaler Hoheitsbefugnis</span><span style="--w:29%"><b>~29 %</b>Land</span>
+      </div>
+    </div>
+    <p class="gl-lead gl-reveal gl-vol">Oder rund <b class="gl-hs-n">95 %</b> aller Lebensräume der Erde, gemessen am Volumen.</p>
+    <p class="gl-lead gl-reveal">Das Übereinkommen ist am 17.&nbsp;Januar 2026 in Kraft getreten; die erste Konferenz der Vertragsparteien (CoP) findet vom 11. bis 22.&nbsp;Januar 2027 in New York statt.</p>
+    <p class="gl-lead gl-reveal">Aber wie kam es dazu?</p>
+  </div></section>
+
+  <!-- Photo banner (web copies in img/photos, without EXIF/GPS data) -->
+  <figure class="gl-photo gl-photo-1 gl-photo-inset">
+    <img class="gl-photo-img" src="img/photos/photo1_hall.jpg" srcset="img/photos/photo1_hall.jpg 1600w, img/photos/photo1_hall_2800.jpg 2800w" sizes="(max-width: 1148px) 100vw, 1100px" alt="Delegierte an ihren Plätzen in einem großen Konferenzsaal der Vereinten Nationen unter einer ovalen Deckenleuchte, vorne die Ko-Vorsitzenden auf dem Podium und auf zwei Bildschirmen" loading="lazy" style="object-position: center 72%">
+    <figcaption class="gl-photo-cap"><span>Der Verhandlungssaal bei der PrepCom-2, New York, August 2025</span><span class="gl-photo-credit">Foto: Wenwen Lyu, Forscherin bei TwinPolitics</span></figcaption>
+  </figure>
+
+  <!-- The Agreement and the official meetings. Part one shows the Agreement big;
+       scrolling on, it glides into the row of meetings in part two and the meetings
+       pop in around it (glance.js, moUpdate). The Agreement sits in .gl-mo itself so
+       it can travel between the parts. -->
+  <section class="gl-mo" id="gl-mo">
+    <div class="gl-mo-part gl-mo-a"><div class="gl-inner">
+      <h2 class="gl-head gl-reveal">Der Verhandlungsprozess</h2>
+      <p class="gl-big gl-mo-t gl-mo-t1">Das BBNJ-Übereinkommen wurde am 19. Juni 2023 angenommen.</p>
+      <div class="gl-mo-slot"><div class="gl-mo-ghost"></div></div>
+      <div class="gl-note gl-mo-note"><a class="gl-mo-note-a" href="https://www.un.org/bbnjagreement/en/bbnj-agreement/text-bbnj-agreement" target="_blank" rel="noopener">Klicken Sie auf „Übereinkommen“, um den vollständigen Text aufzurufen<svg class="gl-ext" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></div>
+    </div></div>
+    <div class="gl-mo-part gl-mo-b"><div class="gl-inner">
+      <p class="gl-big gl-mo-t">Vor seiner Annahme fanden fünf Regierungskonferenzen (IGC) in sieben Tagungen statt, danach drei Tagungen der Vorbereitungskommission (PrepCom), die die erste Konferenz der Vertragsparteien (CoP) vorbereitete.</p>
+      <p class="gl-small gl-mo-sub">Klicken Sie auf eine Tagung, um den zusammenfassenden Bericht des Earth Negotiations Bulletin (ENB) zu lesen. <span class="gl-hov">Bewegen Sie den Mauszeiger über eine Tagung, um ihre Daten zu sehen.</span> Klicken Sie auf „Übereinkommen“, um den vollständigen Text aufzurufen</p>
+      <div class="gl-mo-stage" id="gl-mo-stage"></div>
+      <div class="gl-row-legend" id="gl-mo-legend"></div>
+    </div></div>
+  </section>
+
+  <!-- Statements over time (growth chart built by build.js) -->
+  <section class="gl-screen gl-chart-screen" id="gl-statements"><div class="gl-inner gl-left">
+    <p class="gl-big gl-reveal">Es ist ein komplexer Prozess mit vielen beweglichen Teilen. In unseren Daten zählen wir <span class="gl-count" data-gl="n_statements">0</span> Redebeiträge in Plenarsitzungen, Arbeitsgruppen, Online-Dialogen und informellen Sitzungen:</p>
+    <div class="gl-gr gl-reveal" id="gl-growth">
+      <div class="gl-gr-legend">
+        <span><span class="gl-key gl-key-line"></span>Redebeiträge insgesamt</span>
+        <span><span class="gl-key gl-key-igc"></span>IGC</span>
+        <span><span class="gl-key gl-key-prepcom"></span>PrepCom</span>
+        <span><span class="gl-key gl-key-dialogue"></span>Online-Dialoge</span>
+        <span><span class="gl-key gl-key-intersess"></span>Treffen zwischen den Tagungen</span>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- IGCs and the package elements. Start: text left, cards right. Click a card:
+       the cards move under the text and its explainer shows on the right (glance.js).
+       Texts based on the Pew issue brief linked in the sources. -->
+  <section class="gl-screen gl-tint gl-pkg-sec" id="gl-igcs"><div class="gl-split">
+    <div class="gl-split-text">
+      <p class="gl-big gl-reveal">Während der fünf Regierungskonferenzen (IGC) bis zur Annahme verhandelten die Staaten den Text des Übereinkommens und seine vier Paketelemente:</p>
+      <p class="gl-small gl-reveal gl-pkg-hint">Klicken Sie auf ein Paketelement, um mehr darüber zu lesen.</p>
+      <div class="gl-pkg-slot-l"></div>
+      <a class="gl-pkg-more gl-reveal" href="https://www.pew.org/en/research-and-analysis/issue-briefs/2024/08/inside-the-new-high-seas-treaty" target="_blank" rel="noopener">Mehr dazu<span class="gl-pkg-more-n">The Pew Charitable Trusts (auf Englisch)</span><svg class="gl-ext" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
+    </div>
+    <div class="gl-split-vis">
+      <div class="gl-pkg-slot-r">
+      <div class="gl-pkgs gl-reveal">
+        <button type="button" class="gl-pkg" data-k="mgr" aria-pressed="false">
+          <span class="gl-pkg-name">Maringenetische Ressourcen (MGR)</span>
+        </button>
+        <button type="button" class="gl-pkg" data-k="abmt" aria-pressed="false">
+          <span class="gl-pkg-name">Gebietsbezogene Managementinstrumente (ABMT)</span>
+        </button>
+        <button type="button" class="gl-pkg" data-k="eia" aria-pressed="false">
+          <span class="gl-pkg-name">Umweltverträglichkeitsprüfungen (UVP)</span>
+        </button>
+        <button type="button" class="gl-pkg" data-k="cb" aria-pressed="false">
+          <span class="gl-pkg-name">Kapazitätsaufbau und Weitergabe von Meerestechnologie (CB&amp;TMT)</span>
+        </button>
+      </div>
+      </div>
+      <div class="gl-pkg-panel" aria-live="polite">
+        <h3 class="gl-pkg-h"></h3>
+        <div class="gl-pkg-texts">
+          <p class="gl-pkg-text" data-k="mgr">Maringenetische Ressourcen sind das genetische Material der Lebewesen der Hohen See und die daraus gewonnenen digitalen Sequenzinformationen. Sie können für Medizin, Ernährung und Industrie wertvoll sein. Das Übereinkommen schränkt den Zugang nicht ein, verlangt aber Transparenz über Sammlung und Nutzung. Vorteile in Form von Geld und Wissen sind ausgewogen und gerecht aufzuteilen, insbesondere mit Entwicklungsländern.</p>
+          <p class="gl-pkg-text" data-k="abmt">Mit gebietsbezogenen Managementinstrumenten wie Meeresschutzgebieten lassen sich bestimmte Teile der Hohen See schützen. Das Übereinkommen legt ein eigenes rechtliches Verfahren für ihre Einrichtung fest. Ziel ist ein gut vernetztes System von Schutzgebieten, das zum globalen Ziel beiträgt, bis 2030 30 % des Ozeans unter Schutz zu stellen.</p>
+          <p class="gl-pkg-text" data-k="eia">Geplante Tätigkeiten, die der Meeresumwelt in Gebieten außerhalb nationaler Hoheitsbefugnisse erheblichen Schaden zufügen könnten, müssen vor ihrer Durchführung auf mögliche Schäden für die Meeresumwelt geprüft werden. Die Berichte werden veröffentlicht, und der verantwortliche Staat entscheidet, ob eine Tätigkeit durchgeführt wird. Eine Tätigkeit soll nur stattfinden, wenn erhebliche Schäden verhindert oder beherrscht werden können.</p>
+          <p class="gl-pkg-text" data-k="cb">Kapazitätsaufbau und Weitergabe von Meerestechnologie sollen Entwicklungsländer dabei unterstützen, das Übereinkommen umzusetzen und sich daran zu beteiligen. Dazu gehört, den Austausch von Wissen, Informationen und Technologie zwischen Ländern zu erleichtern.</p>
+        </div>
+        <!-- one small column chart per package: its statements at each IGC (build.js) -->
+        <div class="gl-pkg-igcs"></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- PrepComs: text left, bars right (build.js) -->
+  <section class="gl-screen" id="gl-prepcoms"><div class="gl-split">
+    <div class="gl-split-text">
+      <p class="gl-big gl-reveal">Die drei Tagungen der PrepCom nach der Annahme dienten dazu, die institutionelle Ausgestaltung des Übereinkommens zu verhandeln und die erste CoP vorzubereiten.</p>
+    </div>
+    <div class="gl-split-vis">
+      <p class="gl-lead gl-reveal">Am meisten diskutiert wurden:</p>
+      <div class="gl-bars gl-reveal" id="gl-prep"></div>
+      <div class="gl-note gl-reveal" id="gl-prep-note" hidden></div>
+    </div>
+  </div></section>
+
+  <!-- Who chaired the negotiations: the IGC President and the facilitators of the
+       informal working groups, as named in the ENB summary reports of IGC-1 to IGC-5.2
+       (IGC-5.3 had no working groups), and the PrepCom Co-Chairs (ENB, PrepCom-1 and 3).
+       Checked 26 November 2026. -->
+  <section class="gl-screen gl-tint gl-chairs" id="gl-chairs"><div class="gl-wide">
+    <p class="gl-big gl-reveal">Rena Lee (Singapur) leitete als Präsidentin alle fünf Regierungskonferenzen und führte die Verhandlungen von der ersten Tagung 2018 bis zur Annahme 2023. Zehn Moderatorinnen und Moderatoren aus neun Ländern leiteten die informellen Arbeitsgruppen zu den Paketelementen und Querschnittsthemen:</p>
+    <div class="gl-cl gl-reveal">
+      <div class="gl-cl-col">
+        <p class="gl-cl-head">Paketelemente</p>
+        <div class="gl-cl-item" style="--pk:#3f6f9f"><h3>Maringenetische Ressourcen</h3><ul><li>Janine Coye-Felson (Belize) <span>IGC-1 bis 3, 5, 5.2</span></li><li>Rena Lee (Singapur) <span>IGC-4</span></li></ul></div>
+        <div class="gl-cl-item" style="--pk:#b9a3d6"><h3>Gebietsbezogene Managementinstrumente</h3><ul><li>Alice Revell (Neuseeland) <span>IGC-1 bis 3</span></li><li>Renée Sauvé (Kanada) <span>IGC-4 bis 5.2</span></li></ul></div>
+        <div class="gl-cl-item" style="--pk:#8cc7ad"><h3>Umweltverträglichkeitsprüfungen</h3><ul><li>René Lefeber (Niederlande) <span>IGC-1 bis 5.2</span></li></ul></div>
+        <div class="gl-cl-item" style="--pk:#d8a865"><h3>Kapazitätsaufbau und Weitergabe von Meerestechnologie</h3><ul><li>Olai Uludong (Palau) <span>IGC-1 bis 3</span></li><li>Rena Lee (Singapur) <span>IGC-4, 5</span></li><li>Ligia Flores Soto (El Salvador) <span>IGC-5.2</span></li></ul></div>
+      </div>
+      <div class="gl-cl-col">
+        <p class="gl-cl-head">Querschnittsthemen</p>
+        <div class="gl-cl-item" style="--pk:#a3adb7"><h3>Institutionelle Regelungen</h3><ul><li>Thembile Joyini (Südafrika) <span>IGC-4 bis 5.2</span></li></ul></div>
+        <div class="gl-cl-item" style="--pk:#a3adb7"><h3>Finanzielle Mittel und Finanzierungsmechanismus</h3><ul><li>Rena Lee (Singapur) <span>IGC-4 bis 5.2</span></li></ul></div>
+        <div class="gl-cl-item" style="--pk:#a3adb7"><h3>Durchführung, Einhaltung und Beilegung von Streitigkeiten</h3><ul><li>Rena Lee (Singapur) <span>IGC-4</span></li><li>Victoria Hallum (Neuseeland) <span>IGC-5, 5.2</span></li></ul></div>
+        <div class="gl-cl-item" style="--pk:#a3adb7"><h3>Präambel und allgemeine Bestimmungen</h3><ul><li>Rena Lee (Singapur) <span>IGC-3, 5</span></li><li>Kurt Davis (Jamaika) <span>IGC-5.2</span></li></ul></div>
+      </div>
+    </div>
+    <p class="gl-lead gl-reveal gl-chairs-pc">Den Vorsitz der drei Tagungen der PrepCom führten gemeinsam Janine Coye-Felson (Belize) und Adam McCarthy (Australien).</p>
+  </div></section>
+
+  <figure class="gl-photo gl-photo-2 gl-photo-inset">
+    <img class="gl-photo-img" src="img/photos/photo2_podium_2000.jpg" srcset="img/photos/photo2_podium.jpg 1000w, img/photos/photo2_podium_2000.jpg 2000w" sizes="(max-width: 1148px) 100vw, 1100px" alt="IGC-Präsidentin Rena Lee (Singapur) spricht vom Podium, neben ihr Bedienstete der Vereinten Nationen, im Vordergrund Delegierte" loading="lazy" style="object-position: center 38%">
+    <figcaption class="gl-photo-cap"><span>IGC-Präsidentin Rena Lee (Singapur) bei der Eröffnung der IGC-3, New York, August 2019</span><a class="gl-photo-credit" href="https://enb.iisd.org/events/3rd-session-intergovernmental-conference-igc-conservation-and-sustainable-use-marine-0" target="_blank" rel="noopener">Foto: IISD/ENB | Francis Dejon</a></figcaption>
+  </figure>
+
+  <!-- The negotiation room: one dot per actor, states inside, everyone else outside
+       (build.js lays it out from the counts; glance.js draws the dots) -->
+  <section class="gl-screen gl-room-sec" id="gl-room-sec">
+    <div class="gl-room-top"><h2 class="gl-head gl-room-head gl-reveal">Wer hat an den Verhandlungen teilgenommen?</h2></div>
+    <div class="gl-split">
+    <div class="gl-split-text gl-reveal">
+      <p class="gl-big">Mehr als <span data-gl-text="n_states_own_floor">120</span> Staaten ergriffen während der Verhandlungen das Wort, und über <span data-gl-text="n_states_all_floor">180</span> waren über Ländergruppen vertreten.</p>
+      <p class="gl-lead">Hinzu kamen mehr als <span data-gl-text="n_nonstate_floor">75</span> nichtstaatliche und internationale Akteure.</p>
+      <div class="gl-room-legend" id="gl-room-legend"></div>
+    </div>
+    <div class="gl-split-vis">
+      <div class="gl-room" id="gl-room" role="img" aria-label="Verhandlungssaal: ein Punkt je Akteur, Staaten in den inneren Reihen, andere Akteure in den äußeren Reihen"></div>
+    </div>
+  </div></section>
+
+  <!-- Most active actors: bubble chart (speaking time against statements), with a
+       toggle between states and the EU, international organisations and
+       non-governmental actors; IGC and PrepCom statements only (build.js) -->
+  <section class="gl-screen gl-tint gl-active-sec" id="gl-active-sec"><div class="gl-active">
+    <p class="gl-big gl-reveal">Manche Akteure sind aktiver als andere.</p>
+    <p class="gl-small gl-reveal">Sehen Sie, welche Staaten (und die EU), internationalen Organisationen und nichtstaatlichen Akteure sich bei den IGC und PrepCom am stärksten eingebracht haben:</p>
+    <div class="gl-active-tabs gl-g-scope" role="group" aria-label="Art des Akteurs">
+      <button type="button" class="is-active" aria-pressed="true" data-set="state">Staaten und die EU</button>
+      <button type="button" aria-pressed="false" data-set="intl">Internationale Organisationen</button>
+      <button type="button" aria-pressed="false" data-set="nongov">Nichtstaatliche Akteure</button>
+    </div>
+    <div class="gl-active-key">
+      <span id="gl-active-key" class="gl-active-keys"></span>
+      <span class="gl-active-eu" id="gl-active-eu">Die EU nimmt als eigenständige Vertragspartei an den Verhandlungen teil.</span>
+    </div>
+    <div class="gl-active-chart" id="gl-active"></div>
+    <p class="gl-active-note"><span id="gl-active-cut"></span> <span class="gl-hov">Bewegen Sie den Mauszeiger über</span><span class="gl-tap">Tippen Sie auf</span> einen Akteur, um den vollständigen Namen zu sehen.</p>
+  </div></section>
+
+  <!-- Ratification and the actors globe: globe left (legend under it), sentence,
+       controls and country card right. .gl-globe wraps the section so glance.js
+       finds the controls. -->
+  <section class="gl-screen gl-actors is-grp" id="gl-ratification"><div class="gl-globe gl-act">
+    <div class="gl-split gl-split-rev">
+      <div class="gl-split-vis gl-act-left">
+      <div class="gl-g-wrap">
+        <canvas class="gl-g-canvas" role="img" aria-label="Globus der Redebeiträge je Land. Zum Drehen ziehen, auf ein Land klicken."></canvas>
+        <div class="gl-g-tip"></div>
+        <div class="gl-g-zoom">
+              <button type="button" class="gl-g-zin" aria-label="Vergrößern">+</button>
+              <button type="button" class="gl-g-zout" aria-label="Verkleinern">&minus;</button>
+              <button type="button" class="gl-g-reset" aria-label="Ansicht zurücksetzen" title="Ansicht zurücksetzen"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+          </div>
+      </div>
+        <!-- legend for both views, 'Colour by' main package or statements (build.js; data-view set by glance.js) -->
+        <div class="gl-g-legend" id="gl-g-legend"></div>
+      </div>
+      <div class="gl-split-text gl-act-side">
+        <p class="gl-big gl-reveal" id="gl-rat-text">Bisher haben 144 Staaten und die EU das Übereinkommen unterzeichnet und 107 Staaten und die EU es ratifiziert.</p>
+        <p class="gl-lead gl-reveal gl-rat-sub">Auch wie aktiv Staaten sind und zu welchen Themen, ist unterschiedlich. Probieren Sie die verschiedenen Ansichten aus:</p>
+        <div class="gl-g-bar gl-reveal">
+          <div class="gl-g-view" role="group" aria-label="Colour by">
+                <span class="gl-g-lens-lbl">Einfärben nach</span>
+                <button type="button" data-view="rat">Ratifikation</button>
+                <button type="button" class="is-active" data-view="pkg">Hauptelement</button>
+                <button type="button" data-view="n">Redebeiträge</button>
+              </div>
+          <div class="gl-g-scope" role="group" aria-label="Country blocs">
+                <span class="gl-g-lens-lbl">Ländergruppen</span>
+                <button type="button" class="is-active" data-scope="grp">Ein</button>
+                <button type="button" data-scope="nat">Aus</button>
+              </div>
+        </div>
+        <div class="gl-card gl-reveal"><div class="gl-card-body" id="gl-card"><div class="gl-card-empty">Klicken Sie auf ein Land auf dem Globus, um zu sehen, ob es das Übereinkommen ratifiziert hat, wie viele Redebeiträge es in den Verhandlungen hatte und zu welchen Themen es am aktivsten war. Schalten Sie die Ländergruppen aus, um nur Redebeiträge im eigenen Namen zu sehen.</div></div></div>
+        <p class="gl-note gl-reveal gl-card-note"><span id="gl-rat-updated"></span>Redebeiträge bei den IGC und PrepCom. Mitgliedschaft in Ländergruppen nach offiziellen Listen, soweit vorhanden (siehe <a href="#gl-sources">Quellen</a>). Grenzen nach Daten von Natural Earth.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <figure class="gl-photo gl-photo-3 gl-photo-inset">
+    <img class="gl-photo-img" src="img/photos/photo3_huddle.jpg" srcset="img/photos/photo3_huddle.jpg 1600w, img/photos/photo3_huddle_full.jpg 2800w" sizes="(max-width: 1148px) 100vw, 1100px" alt="Delegierte sitzen dicht beieinander in einem Stuhlkreis zwischen den Pulten eines Konferenzsaals der Vereinten Nationen und sprechen miteinander, die Laptops auf den Knien" loading="lazy" style="object-position: center 55%">
+    <figcaption class="gl-photo-cap"><span>Ein „Huddle“ bei der PrepCom-3, New York, April 2026</span><a class="gl-photo-credit" href="https://enb.iisd.org/media/huddle-discuss-cooperation-ifbs-3rd-session-bbnj-prepcom-1apr2026-photo" target="_blank" rel="noopener">Foto: IISD/ENB | Marc Calabretta</a></figcaption>
+  </figure>
+
+
+  <!-- What happens next: the CoP in the middle, the Agreement's bodies around it;
+       clicking one shows what it does (glance.js, CoP block) -->
+  <section class="gl-screen gl-tint gl-next" id="gl-next"><div class="gl-wide">
+    <h2 class="gl-head gl-reveal">Wie geht es weiter?</h2>
+    <p class="gl-lead gl-reveal gl-cop-intro">Als Nächstes steht die erste Konferenz der Vertragsparteien (CoP) im Januar 2027 in New York an. Die CoP ist das Leitungsgremium des Übereinkommens; hier treffen die Vertragsparteien Entscheidungen über seine Umsetzung. Auf ihrer ersten Tagung soll die CoP festlegen, wie die Organe des Übereinkommens arbeiten, aufbauend auf den Vorarbeiten der drei Tagungen der PrepCom.</p>
+    <!-- Hub 4:3, bodies on an ellipse (rx 37.5%, ry 36.5%). glance.js only listens to
+         clicks on .gl-cop-node, so the paper links inside .gl-cop-info work as they are. -->
+    <div class="gl-cop gl-reveal">
+      <div class="gl-cop-hub">
+        <svg class="gl-cop-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse class="gl-cop-orbit" cx="50" cy="50" rx="37.5" ry="36.5"/><line class="gl-cop-spoke" data-k="stb" x1="50" y1="50" x2="50.0" y2="13.5"/><line class="gl-cop-spoke" data-k="abs" x1="50" y1="50" x2="79.3" y2="27.2"/><line class="gl-cop-spoke" data-k="cb" x1="50" y1="50" x2="86.6" y2="58.1"/><line class="gl-cop-spoke" data-k="fin" x1="50" y1="50" x2="66.3" y2="82.9"/><line class="gl-cop-spoke" data-k="icc" x1="50" y1="50" x2="33.7" y2="82.9"/><line class="gl-cop-spoke" data-k="sec" x1="50" y1="50" x2="13.4" y2="58.1"/><line class="gl-cop-spoke" data-k="chm" x1="50" y1="50" x2="20.7" y2="27.2"/></svg>
+        <button type="button" class="gl-cop-node gl-cop-centre is-active" data-k="cop" style="left:50%;top:50%" aria-pressed="true">CoP</button>
+          <button type="button" class="gl-cop-node" data-k="stb" style="left:50.0%;top:13.5%" aria-pressed="false">Wissenschaftlich-technisches Organ</button>
+          <button type="button" class="gl-cop-node" data-k="abs" style="left:79.3%;top:27.2%" aria-pressed="false">Ausschuss für den Zugang und die Aufteilung der Vorteile</button>
+          <button type="button" class="gl-cop-node" data-k="cb" style="left:86.6%;top:58.1%" aria-pressed="false">Ausschuss für den Kapazitätsaufbau und die Weitergabe von Meerestechnologie</button>
+          <button type="button" class="gl-cop-node" data-k="fin" style="left:66.3%;top:82.9%" aria-pressed="false">Finanzausschuss</button>
+          <button type="button" class="gl-cop-node" data-k="icc" style="left:33.7%;top:82.9%" aria-pressed="false">Ausschuss für die Durchführung und Einhaltung</button>
+          <button type="button" class="gl-cop-node" data-k="sec" style="left:13.4%;top:58.1%" aria-pressed="false">Sekretariat</button>
+          <button type="button" class="gl-cop-node" data-k="chm" style="left:20.7%;top:27.2%" aria-pressed="false">Vermittlungsmechanismus</button>
+      </div>
+      <div class="gl-cop-side">
+        <p class="gl-small gl-cop-hint"><span class="gl-hov">Klicken Sie auf</span><span class="gl-tap">Tippen Sie auf</span> ein Organ, um seine vorgesehenen Aufgaben zu sehen.</p>
+        <div class="gl-cop-panel" aria-live="polite">
+          <div class="gl-cop-info" data-k="cop"><p class="gl-cop-art">Artikel 47</p><h3>Konferenz der Vertragsparteien (CoP)</h3><p>Das Leitungsgremium des Übereinkommens, in dem die Vertragsparteien regelmäßig zusammenkommen, um wichtige Entscheidungen zu treffen, das Übereinkommen fortlaufend zu überprüfen und bei Bedarf weitere Nebenorgane einzusetzen.</p></div>
+          <div class="gl-cop-info" data-k="stb" hidden><p class="gl-cop-art">Artikel 49</p><h3>Wissenschaftlich-technisches Organ</h3><p>Ein Gremium aus Sachverständigen, die von den Vertragsparteien benannt und von der CoP gewählt werden. Es berät in wissenschaftlichen und technischen Fragen, etwa zu Vorschlägen für Schutzgebiete und zu Standards für Umweltverträglichkeitsprüfungen.</p><p class="gl-cop-paper">Wir haben über das Wissenschaftlich-technische Organ geschrieben, siehe unseren Artikel in <i>International Affairs</i> <a href="https://doi.org/10.1093/ia/iiag120" target="_blank" rel="noopener">hier</a>.</p></div>
+          <div class="gl-cop-info" data-k="abs" hidden><p class="gl-cop-art">Artikel 15</p><h3>Ausschuss für den Zugang und die Aufteilung der Vorteile</h3><p>Ein Ausschuss, der an Leitlinien für die Aufteilung der Vorteile aus maringenetischen Ressourcen und digitalen Sequenzinformationen mitwirkt und der CoP Empfehlungen zu Zugang und Vorteilsausgleich vorlegt.</p><p class="gl-cop-paper">Wir haben über das Prinzip des gemeinsamen Erbes im BBNJ-Kontext geschrieben, siehe unseren Artikel in <i>Environmental Politics</i> <a href="https://doi.org/10.1080/09644016.2021.1911442" target="_blank" rel="noopener">hier</a>.</p></div>
+          <div class="gl-cop-info" data-k="cb" hidden><p class="gl-cop-art">Artikel 46</p><h3>Ausschuss für den Kapazitätsaufbau und die Weitergabe von Meerestechnologie</h3><p>Ein Ausschuss, der den Bedarf der Entwicklungsstaaten an Kapazitätsaufbau und Meerestechnologie ermitteln hilft und die Initiativen zum Kapazitätsaufbau im Rahmen des Übereinkommens überprüft.</p><p class="gl-cop-paper">Wir haben über die ungleiche Verteilung von Kapazitäten in der Meeresforschung geschrieben, siehe unsere Artikel in <i>Marine Policy</i> <a href="https://doi.org/10.1016/j.marpol.2020.104318" target="_blank" rel="noopener">hier</a> und in <i>Environmental Science &amp; Policy</i> <a href="https://www.sciencedirect.com/science/article/pii/S1462901121002495" target="_blank" rel="noopener">hier</a>.</p></div>
+          <div class="gl-cop-info" data-k="fin" hidden><p class="gl-cop-art">Artikel 52</p><h3>Finanzausschuss für finanzielle Mittel</h3><p>Ein Ausschuss, der die CoP berät, wie Mittel ermittelt und mobilisiert werden können, zum Finanzbedarf der Entwicklungsstaaten sowie zur transparenten und zügigen Auszahlung der Mittel.</p></div>
+          <div class="gl-cop-info" data-k="icc" hidden><p class="gl-cop-art">Artikel 55</p><h3>Ausschuss für die Durchführung und Einhaltung</h3><p>Ein Ausschuss, der die Vertragsparteien bei der Durchführung des Übereinkommens unterstützt und die Einhaltung durch die Vertragsparteien fördert.</p></div>
+          <div class="gl-cop-info" data-k="sec" hidden><p class="gl-cop-art">Artikel 50</p><h3>Sekretariat</h3><p>Das Verwaltungsorgan des Übereinkommens: Es erleichtert die Tagungen, erledigt die laufenden Aufgaben, betreibt den Vermittlungsmechanismus und bereitet Dokumente für die CoP und ihre Nebenorgane vor.</p><p class="gl-cop-paper">Über seinen Sitz wird auf der CoP-1 entschieden, zwischen der gemeinsamen Bewerbung Belgiens und Chiles und der Bewerbung Chinas.</p></div>
+          <div class="gl-cop-info" data-k="chm" hidden><p class="gl-cop-art">Artikel 51</p><h3>Vermittlungsmechanismus</h3><p>Die zentrale, frei zugängliche Online-Plattform, über die die Vertragsparteien Informationen austauschen, etwa zu maringenetischen Ressourcen, Schutzgebieten, Umweltverträglichkeitsprüfungen und Kapazitätsaufbau.</p><p class="gl-cop-paper">Wir haben über den Vermittlungsmechanismus (Clearing-House-Mechanismus) geschrieben, siehe unseren Artikel in <i>Marine Policy</i> <a href="https://doi.org/10.1016/j.marpol.2026.107079" target="_blank" rel="noopener">hier</a>.</p></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- The secretariat: DOALOS as interim secretariat, the bids to host the permanent
+       one, decision at CoP-1. Facts only, no assessment of the bids. -->
+  <section class="gl-screen gl-sec" id="gl-secretariat"><div class="gl-wide">
+    <p class="gl-big gl-reveal gl-sec-txt">Bisher hat die Abteilung Meeresangelegenheiten und Seerecht der Vereinten Nationen (DOALOS) als vorläufiges Sekretariat des BBNJ-Übereinkommens gedient.</p>
+    <p class="gl-lead gl-reveal gl-sec-txt">Wo das ständige Sekretariat seinen Sitz haben wird, ist eine der ersten und wichtigsten Entscheidungen der CoP. Das Sekretariat spielt eine zentrale Rolle: Es unterstützt die Arbeit der CoP und ihrer Nebenorgane, organisiert die offiziellen Tagungen, koordiniert sich mit anderen internationalen Gremien und betreibt den Vermittlungsmechanismus.</p>
+    <!-- Timeline, equal spacing (not to scale). Sources: Chile and Belgium announced
+         their candidacies right after the text was agreed on 4 March 2023 (Chilean and
+         Belgian foreign ministries); PrepCom-2: Co-Chairs' closing statement; China,
+         16 January 2026: letter to the UN Secretary-General (Chinese foreign ministry);
+         joint bid, 6 November 2026: joint statement. -->
+    <ol class="gl-sec-tl gl-reveal gl-full" style="--n: 6">
+      <li style="--i: 0"><span class="gl-sec-mk gl-sec-mk-dot" aria-hidden="true"></span><span class="gl-sec-when"><b>Chile und Belgien</b>März 2023</span><span class="gl-sec-what">Chile und Belgien kündigen jeweils ihre Bewerbung an, für Valparaíso und Brüssel</span></li>
+      <li style="--i: 1"><span class="gl-sec-mk gl-sec-mk-prepcom" aria-hidden="true"></span><span class="gl-sec-when"><b>PrepCom-2</b>August 2025</span><span class="gl-sec-what">Die PrepCom ruft offiziell zu Bewerbungen auf</span></li>
+      <li style="--i: 2"><span class="gl-sec-mk gl-sec-mk-dot" aria-hidden="true"></span><span class="gl-sec-when"><b>China</b>Januar 2026</span><span class="gl-sec-what">China kündigt seine Bewerbung für Xiamen an</span></li>
+      <li style="--i: 3"><span class="gl-sec-mk gl-sec-mk-prepcom" aria-hidden="true"></span><span class="gl-sec-when"><b>PrepCom-3</b>März 2026</span><span class="gl-sec-what">Belgien, Chile und China stellen ihre Bewerbungen vor</span></li>
+      <li style="--i: 4"><span class="gl-sec-mk gl-sec-mk-dot" aria-hidden="true"></span><span class="gl-sec-when"><b>Gemeinsame Bewerbung</b>November 2026</span><span class="gl-sec-what">Belgien und Chile legen ihre Bewerbungen zusammen</span></li>
+      <li style="--i: 5"><span class="gl-sec-mk gl-sec-mk-cop" aria-hidden="true"></span><span class="gl-sec-when"><b>CoP-1</b>Januar 2027</span><span class="gl-sec-what">Die CoP-1 entscheidet über den Sitz</span></li>
+    </ol>
+    <p class="gl-lead gl-reveal gl-sec-txt">Zwei Bewerbungen liegen nun auf dem Tisch: eine gemeinsame Bewerbung Belgiens und Chiles mit dem Sekretariat in Valparaíso und dem Vermittlungsmechanismus in Brüssel sowie eine Bewerbung Chinas mit beidem in Xiamen.</p>
+    <!-- Map of the three candidate cities (img/bids_map.svg: land from geo/land-low.js,
+         equirectangular, 72N to 56S). Pins in % of the map: x = (lon + 180) / 360,
+         y = (72 - lat) / 128. The dashed line joins the two cities of the joint bid. -->
+    <figure class="gl-map gl-reveal gl-full" aria-label="Weltkarte mit den drei Bewerberstädten: Valparaíso in Chile und Brüssel in Belgien, verbunden durch eine gestrichelte Linie für ihre gemeinsame Bewerbung, und Xiamen in China">
+      <img class="gl-map-bg" src="img/bids_map.svg" alt="">
+      <svg class="gl-map-arc" viewBox="0 0 560 199" preserveAspectRatio="none" aria-hidden="true"><path d="M168.6,163.4 C175,90 220,40 286.8,32.9"/></svg>
+      <span class="gl-map-pin" style="left: 30.1%; top: 82.1%"><span class="gl-map-dot"></span><a class="gl-map-lbl" href="https://www.un.org/bbnjagreement/sites/default/files/2025-12/BBNJSecHostOfferChile.pdf" target="_blank" rel="noopener"><span class="gl-map-city"><img src="flags/cl.svg" alt="">Valparaíso</span><span class="gl-map-link">Bewerbung Chiles<svg class="gl-ext" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></a></span>
+      <span class="gl-map-pin" style="left: 51.2%; top: 16.5%"><span class="gl-map-dot"></span><a class="gl-map-lbl" href="https://www.un.org/bbnjagreement/sites/default/files/2026-01/BBNJSecHostOfferBelgium.pdf" target="_blank" rel="noopener"><span class="gl-map-city"><img src="flags/be.svg" alt="">Brüssel</span><span class="gl-map-link">Bewerbung Belgiens<svg class="gl-ext" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></a></span>
+      <span class="gl-map-pin gl-map-pin-l" style="left: 82.8%; top: 37.1%"><span class="gl-map-dot"></span><a class="gl-map-lbl" href="https://www.un.org/bbnjagreement/sites/default/files/2026-03/BBNJSecHostOfferChinaEn.pdf" target="_blank" rel="noopener"><span class="gl-map-city"><img src="flags/cn.svg" alt="">Xiamen</span><span class="gl-map-link">Bewerbung Chinas<svg class="gl-ext" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></a></span>
+      <a class="gl-map-joint" style="left: 36.6%; top: 36.8%" href="https://diplomatie.belgium.be/en/news/belgium-and-chile-decide-join-their-candidatures-seat-bbnj-secretariat" target="_blank" rel="noopener">Gemeinsame Erklärung<svg class="gl-ext" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
+    </figure>
+    <p class="gl-small gl-map-hint gl-reveal">Klicken Sie auf eine Stadt, um ihre ursprüngliche Bewerbung zu öffnen, oder auf die gestrichelte Linie für die gemeinsame Erklärung Belgiens und Chiles.</p>
+  </div></section>
+
+  <!-- The Agreement and other organisations (IFBs): IO network (js/io_network.js, data/io_data.js) -->
+  <section class="gl-screen gl-tint gl-ifb" id="gl-ifb"><div class="gl-wide">
+    <p class="gl-big gl-reveal gl-sec-txt">Das BBNJ-Übereinkommen ist auf der Hohen See nicht allein. Eine weitere zentrale Frage wird künftig sein, wie es sich zu bestehenden Regimen mit Mandaten in Gebieten außerhalb nationaler Hoheitsbefugnisse verhält, den sogenannten einschlägigen Rechtsinstrumenten und Rahmenwerken sowie einschlägigen globalen, regionalen, subregionalen und sektoralen Gremien (englisch abgekürzt IFBs).</p>
+    <p class="gl-lead gl-reveal">Im Artikel <a href="https://doi.org/10.1016/j.marpol.2022.105372" target="_blank" rel="noopener">„Not ‘undermining’ who? Unpacking the emerging BBNJ regime complex“</a> ermitteln Langlet und Vadrot (2023) einschlägige IFBs und ordnen sie anhand der Redebeiträge von Staaten in den Verhandlungen den Paketelementen zu. Das folgende Netzwerk baut auf ihrer Methode auf und umfasst alle fünf IGC und die drei Tagungen der PrepCom:</p>
+    <div class="gl-io gl-reveal gl-full">
+      <div class="gl-io-bar">
+        <div class="gl-g-scope" id="gl-io-toggle" role="group" aria-label="Tagungen">
+          <button type="button" class="is-active" data-view="igc" aria-pressed="true">IGC: Paketelemente</button>
+          <button type="button" data-view="prepcom" aria-pressed="false">PrepCom: Tagesordnungspunkte</button>
+        </div>
+      </div>
+      <div class="gl-io-wrap"><div id="gl-io-net"></div><div class="gl-io-tip" id="gl-io-tip" hidden></div></div>
+      <p class="gl-small gl-io-note">Die Größe jedes Punkts entspricht der Zahl der Redebeiträge von Staaten, die das IFB erwähnen. Gezeigt werden die 20 am häufigsten erwähnten IFBs und die acht am stärksten verknüpften Tagesordnungspunkte der PrepCom. <span class="gl-hov">Bewegen Sie den Mauszeiger über die Punkte, klicken oder ziehen Sie sie, um das Netzwerk zu erkunden.</span><span class="gl-tap">Tippen Sie auf die Punkte, um das Netzwerk zu erkunden.</span> Eine ausführlichere Analyse der IGC-1 bis IGC-5 und eine Erläuterung der Methode finden Sie bei <a href="https://doi.org/10.1016/j.marpol.2022.105372" target="_blank" rel="noopener">Langlet und Vadrot (2023)</a>.</p>
+    </div>
+    <p class="gl-lead gl-reveal">Die CoP wird entscheiden müssen, wie sie mit diesen bestehenden IFBs zusammenarbeitet, etwa bei Meeresschutzgebieten, Umweltverträglichkeitsprüfungen, maringenetischen Ressourcen, Kapazitätsaufbau und dem Austausch von Daten über den Vermittlungsmechanismus. Und das, ohne ihre bestehenden Mandate zu „untergraben“, wie es Artikel 5 Absatz 2 des Übereinkommens vorsieht.</p>
+  </div></section>
+
+  <!-- CoP-1: closing line for all upcoming decisions, own section (white) -->
+  <section class="gl-screen gl-cop1" id="gl-cop1"><div class="gl-wide">
+    <p class="gl-big gl-reveal">Diese und viele weitere Fragen werden im Januar 2027 auf der CoP-1 auf dem Tisch liegen. Wir werden vor Ort in New York sein, um <a href="https://twinpolitics.eu/category/blog/" target="_blank" rel="noopener">von der CoP zu berichten</a> und weiter Daten zu erheben.</p>
+  </div></section>
+
+  <!-- Literature: our publications and the literature collection -->
+  <section class="gl-screen gl-tint gl-lit-sec" id="gl-literature"><div class="gl-wide">
+    <h2 class="gl-head gl-reveal">Literatur</h2>
+    <p class="gl-lead gl-reveal">Bis dahin können Sie alle unsere bisherigen Veröffentlichungen zu BBNJ durchsehen oder unsere kuratierte Sammlung von Forschungsarbeiten zum BBNJ-Übereinkommen und seinen Verhandlungen erkunden:</p>
+    <!-- publications left, literature collection card right; one column below 900px -->
+    <div class="gl-lit-two">
+      <div class="gl-lit-col gl-reveal">
+      <!-- BBNJ papers from the MARIPOLDATA and TwinPolitics publication pages, newest
+           first. The first six show; the rest open with the button (glance.js, pubsMore). -->
+      <div class="gl-pubs">
+        <a class="gl-pub" href="https://doi.org/10.1093/ia/iiag120" target="_blank" rel="noopener"><span class="gl-pub-yr">2026</span><span class="gl-pub-t">Negotiating marine biodiversity science advice: a new epistemic order for areas beyond national jurisdiction?</span><span class="gl-pub-a">Fellinger &amp; Vadrot, <i>International Affairs</i></span></a>
+        <a class="gl-pub" href="https://doi.org/10.1016/j.marpol.2026.107079" target="_blank" rel="noopener"><span class="gl-pub-yr">2026</span><span class="gl-pub-t">From data rationales to data infrastructure: Implications for the BBNJ clearing-house mechanism</span><span class="gl-pub-a">Lyu, Langlet-Uran&uuml;s &amp; Vadrot, <i>Marine Policy</i></span></a>
+        <a class="gl-pub" href="https://doi.org/10.1177/14687941251341984" target="_blank" rel="noopener"><span class="gl-pub-yr">2025</span><span class="gl-pub-t">Writing negotiations: Collaborative field note-taking during global environmental meetings</span><span class="gl-pub-a">Vadrot et al., <i>Qualitative Research</i></span></a>
+        <a class="gl-pub" href="https://doi.org/10.1162/glep_a_00767" target="_blank" rel="noopener"><span class="gl-pub-yr">2024</span><span class="gl-pub-t">Zooming In on Agreement-Making: Tracing the BBNJ Negotiations with the MARIPOLDATAbase</span><span class="gl-pub-a">Vadrot et al., <i>Global Environmental Politics</i></span></a>
+        <a class="gl-pub" href="https://doi.org/10.1007/s10784-024-09642-0" target="_blank" rel="noopener"><span class="gl-pub-yr">2024</span><span class="gl-pub-t">Pathways of scientific input into intergovernmental negotiations: a new agreement on marine biodiversity</span><span class="gl-pub-a">Tessnow-von Wysocki &amp; Vadrot, <i>International Environmental Agreements</i></span></a>
+        <a class="gl-pub" href="https://doi.org/10.1162/glep_a_00744" target="_blank" rel="noopener"><span class="gl-pub-yr">2024</span><span class="gl-pub-t">Expert Authority Politics in the Marine Biodiversity Complex</span><span class="gl-pub-a">Langlet &amp; Vadrot, <i>Global Environmental Politics</i></span></a>
+        <a class="gl-pub" href="https://doi.org/10.1093/icesjms/fsae041" target="_blank" rel="noopener"><span class="gl-pub-yr">2024</span><span class="gl-pub-t">The social science side of marine biodiversity monitoring</span><span class="gl-pub-a">Vadrot &amp; Wanneau, <i>ICES Journal of Marine Science</i></span></a>
+        <a class="gl-pub" href="https://www.sciencedirect.com/science/article/pii/S0308597X22004195" target="_blank" rel="noopener"><span class="gl-pub-yr">2023</span><span class="gl-pub-t">Not &lsquo;undermining&rsquo; who? Unpacking the emerging BBNJ regime complex</span><span class="gl-pub-a">Langlet &amp; Vadrot, <i>Marine Policy</i></span></a>
+        <a class="gl-pub" href="https://doi.org/10.1016/j.dib.2023.109153" target="_blank" rel="noopener"><span class="gl-pub-yr">2023</span><span class="gl-pub-t">IOs in the BBNJ Regime Complex: the dataset</span><span class="gl-pub-a">Langlet &amp; Vadrot, <i>Data in Brief</i></span></a>
+        <a class="gl-pub" href="https://www.cambridge.org/core/journals/review-of-international-studies/article/negotiating-regime-complexity-following-a-regime-complex-in-the-making/724354B203D2D82D6182845F8217DEA7" target="_blank" rel="noopener"><span class="gl-pub-yr">2023</span><span class="gl-pub-t">Negotiating regime complexity: Following a regime complex in the making</span><span class="gl-pub-a">Langlet &amp; Vadrot, <i>Review of International Studies</i></span></a>
+        <a class="gl-pub" href="https://doi.org/10.3917/neg.037.0039" target="_blank" rel="noopener"><span class="gl-pub-yr">2022</span><span class="gl-pub-t">A matter of time: the impacts of Covid-19 on marine biodiversity negotiations</span><span class="gl-pub-a">Langlet et al., <i>N&eacute;gociations</i></span></a>
+        <a class="gl-pub" href="https://www.cogitatiopress.com/politicsandgovernance/article/view/5428" target="_blank" rel="noopener"><span class="gl-pub-yr">2022</span><span class="gl-pub-t">Governing a Divided Ocean: The Transformative Power of Ecological Connectivity in the BBNJ negotiations</span><span class="gl-pub-a">Tessnow-von Wysocki &amp; Vadrot, <i>Politics and Governance</i></span></a>
+        <a class="gl-pub" href="https://www.tandfonline.com/doi/full/10.1080/09644016.2021.1911442" target="_blank" rel="noopener"><span class="gl-pub-yr">2022</span><span class="gl-pub-t">Who owns marine biodiversity? Contesting the world order through the &lsquo;common heritage of humankind&rsquo; principle</span><span class="gl-pub-a">Vadrot, Langlet &amp; Tessnow-von Wysocki, <i>Environmental Politics</i></span></a>
+        <a class="gl-pub" href="https://academic.oup.com/isq/article/66/3/sqac051/6691637" target="_blank" rel="noopener"><span class="gl-pub-yr">2022</span><span class="gl-pub-t">Digital Multilateralism in Practice: Extending Critical Policy Ethnography to Digital Negotiation Sites</span><span class="gl-pub-a">Vadrot &amp; Ruiz-Rodr&iacute;guez, <i>International Studies Quarterly</i></span></a>
+        <a class="gl-pub" href="https://direct.mit.edu/glep/article/doi/10.1162/glep_a_00605/98539/Marine-Biodiversity-Negotiations-During-COVID-19-A" target="_blank" rel="noopener"><span class="gl-pub-yr">2021</span><span class="gl-pub-t">Marine Biodiversity Negotiations During COVID-19: A New Role for Digital Diplomacy?</span><span class="gl-pub-a">Vadrot et al., <i>Global Environmental Politics</i></span></a>
+        <a class="gl-pub" href="https://www.sciencedirect.com/science/article/pii/S1462901121002495" target="_blank" rel="noopener"><span class="gl-pub-yr">2021</span><span class="gl-pub-t">Selective world-building: Collaboration and regional specificities in the marine biodiversity field</span><span class="gl-pub-a">Tolochko &amp; Vadrot, <i>Environmental Science &amp; Policy</i></span></a>
+        <a class="gl-pub" href="https://www.sciencedirect.com/science/article/pii/S0308597X20309659" target="_blank" rel="noopener"><span class="gl-pub-yr">2021</span><span class="gl-pub-t">The usual suspects? Distribution of collaboration capital in marine biodiversity research</span><span class="gl-pub-a">Tolochko &amp; Vadrot, <i>Marine Policy</i></span></a>
+        <a class="gl-pub" href="https://www.frontiersin.org/articles/10.3389/fmars.2020.614282/full" target="_blank" rel="noopener"><span class="gl-pub-yr">2020</span><span class="gl-pub-t">The Voice of Science on Marine Biodiversity Negotiations: A Systematic Literature Review</span><span class="gl-pub-a">Tessnow-von Wysocki &amp; Vadrot, <i>Frontiers in Marine Science</i></span></a>
+      </div>
+      <div class="gl-pubs-foot">
+        <button type="button" class="gl-pubs-more" aria-expanded="false">Alle Veröffentlichungen anzeigen</button>
+      </div>
+      </div>
+      <div class="gl-lit-col">
+      <!-- Literature card: a screenshot of literature.html (img/literature.jpg; retake it
+           if that page changes a lot) -->
+      <a class="gl-lit-card gl-reveal" href="literature.de.html">
+        <span class="gl-lit-shot"><img src="img/literature.jpg" alt="Vorschau der BBNJ-Literatursammlung" loading="lazy"></span>
+        <span class="gl-lit-info">
+          <span class="gl-lit-t">BBNJ-Literatursammlung</span>
+          <span class="gl-lit-n" id="gl-lit-n"></span>
+          <span class="gl-lit-d">Forschung zum BBNJ-Übereinkommen und seinen Verhandlungen, durchsuchbar und filterbar nach Paketelement oder Thema, Region der Erstautorin bzw. des Erstautors, Art und Jahr.</span>
+          <span class="gl-lit-go">Zur Liste →</span>
+        </span>
+      </a>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- Who are we? -->
+  <section class="gl-screen gl-who" id="gl-who"><div class="gl-wide">
+    <h2 class="gl-head gl-reveal">Wer sind wir?</h2>
+    <div class="gl-who-grid">
+      <div class="gl-who-text">
+        <p class="gl-lead gl-reveal">Wir sind Forscherinnen und Forscher der Projekte <a href="https://www.maripoldata.eu/" target="_blank" rel="noopener">MARIPOLDATA</a> (2018 bis 2024) und <a href="https://twinpolitics.eu/" target="_blank" rel="noopener">TwinPolitics</a> (2024 bis 2029), die vom Europäischen Forschungsrat gefördert und von Prof. Dr. Alice B. M. Vadrot geleitet werden. Wir sind am Institut für Politikwissenschaft der Universität Wien (Wien, Österreich) tätig und gehören der <a href="https://envpol.univie.ac.at/" target="_blank" rel="noopener">Environmental Politics Research Group</a> an. Wir untersuchen multilaterale Verhandlungen zu Biodiversität, Tiefseebergbau und Kunststoffen in Gebieten außerhalb nationaler Hoheitsbefugnisse.</p>
+        <p class="gl-lead gl-reveal">Die Daten von 2018 bis 2024 stehen über das <a href="https://doi.org/10.11587/0XXZ0V" target="_blank" rel="noopener">Austrian Social Science Data Archive</a> online zum Herunterladen bereit. Ein vollständiger Datensatz mit Daten zu BBNJ, zur Internationalen Meeresbodenbehörde (ISA), zum Übereinkommen über die biologische Vielfalt (CBD) und zum Zwischenstaatlichen Verhandlungsausschuss für ein globales Kunststoffabkommen (INC) wird künftig im Rahmen des Projekts TwinPolitics zur Verfügung gestellt.</p>
+        <a class="gl-who-link gl-reveal" href="https://doi.org/10.11587/0XXZ0V" target="_blank" rel="noopener">
+          <span class="gl-who-k">Daten herunterladen</span>
+          <span class="gl-who-t">MARIPOLDATAbase, 2018 bis 2024</span>
+          <span class="gl-who-u">Austrian Social Science Data Archive →</span>
+        </a>
+      </div>
+      <div class="gl-who-facts gl-reveal">
+        <a class="gl-who-proj" href="https://www.maripoldata.eu/" target="_blank" rel="noopener">
+          <img src="img/logos/maripoldata.png" alt="Logo von MARIPOLDATA">
+          <span><span class="gl-who-pn">MARIPOLDATA</span><span class="gl-who-py">2018 bis 2024</span></span>
+        </a>
+        <a class="gl-who-proj" href="https://twinpolitics.eu/" target="_blank" rel="noopener">
+          <img src="img/logos/twinpolitics.png" alt="Logo von TwinPolitics">
+          <span><span class="gl-who-pn">TwinPolitics</span><span class="gl-who-py">2024 bis 2029</span></span>
+        </a>
+        <div class="gl-who-nums">
+          <div class="gl-who-n"><span class="gl-who-v"><span class="gl-count" data-gl="hours_floor">0</span>+</span><span class="gl-who-l">Stunden strukturierter Feldnotizen, vor Ort und online</span></div>
+          <div class="gl-who-n"><span class="gl-who-v gl-count" data-gl="n_observations">0</span><span class="gl-who-l">einzelne Beobachtungen seit <span data-gl-text="first_year">2018</span></span></div>
+        </div>
+        <a class="gl-who-link" href="https://doi.org/10.1177/14687941251341984" target="_blank" rel="noopener">
+          <span class="gl-who-k">Wie wir unsere Daten erheben</span>
+          <span class="gl-who-t">Writing negotiations: Collaborative field note-taking during global environmental meetings</span>
+          <span class="gl-who-u">Vadrot et al. (2025), <i>Qualitative Research</i> →</span>
+        </a>
+      </div>
+    </div>
+    <div class="gl-logos gl-who-logos">
+      <img src="img/logos/erc.png" alt="Europäischer Forschungsrat" class="gl-logo-erc">
+      <img src="img/logos/univie.jpg" alt="Universität Wien" class="gl-logo-univie">
+      <img src="img/logos/eprg.png" alt="Environmental Politics Research Group" class="gl-logo-eprg">
+    </div>
+  </div></section>
+
+  <!-- Funding, sources, credits -->
+  <footer class="gl-foot-wrap"><div class="gl-foot-inner">
+    <details class="gl-sources gl-ack">
+      <summary>Danksagung</summary>
+      <p>Wir danken den folgenden Personen für ihre Beiträge:</p>
+      <ul>
+        <li>Alice B. M. Vadrot: Principal Investigator und Leiterin des Projekts TwinPolitics</li>
+        <li>Arne Langlet-Uranüs: System zur Datenerhebung von MARIPOLDATA und TwinPolitics und Prozess zur Datenbereinigung, Datenzugang und Methodik für den Abschnitt zu den IFB</li>
+        <li>Wenwen Lyu: Fachexpertise</li>
+        <li>Sierra Christodoulou: manuelle Kodierung der Literatursammlung</li>
+        <li>Verfasserinnen und Verfasser der Feldnotizen:
+          <ul class="gl-ack-names">
+            <li>Paul Dunshirn</li>
+            <li>Simon Joel Fellinger</li>
+            <li>Arne Langlet-Uranüs</li>
+            <li>Sérgio Luz</li>
+            <li>Wenwen Lyu</li>
+            <li>Silvia Ruiz-Rodríguez</li>
+            <li>Hristina Talkova</li>
+            <li>Ina Tessnow-von Wysocki</li>
+            <li>Alice B. M. Vadrot</li>
+          </ul>
+        </li>
+        <li>Das gesamte TwinPolitics-Team: Feedback und Anregungen</li>
+      </ul>
+    </details>
+    <details class="gl-sources" id="gl-sources">
+      <summary>Quellen</summary>
+      <ul>
+        <li>Daten: Feldnotizen von MARIPOLDATA und TwinPolitics, 2018 bis <span data-gl-text="last_year">2026</span>. Daten von 2018 bis 2024: Austrian Social Science Data Archive, <a href="https://doi.org/10.11587/0XXZ0V" target="_blank" rel="noopener">doi.org/10.11587/0XXZ0V</a>.</li>
+        <li>Unterzeichnungen und Ratifikationen: High Seas Alliance, <a href="https://highseasalliance.org/treaty-ratification/" target="_blank" rel="noopener">High Seas Treaty ratification tracker</a>, abgerufen am 26. November 2026.</li>
+        <li>Hohe See auf dem Titelglobus: Flanders Marine Institute (2024). Maritime Boundaries Geodatabase: High Seas, Version 2. Online verfügbar unter <a href="https://www.marineregions.org/" target="_blank" rel="noopener">marineregions.org</a>. <a href="https://doi.org/10.14284/696" target="_blank" rel="noopener">doi.org/10.14284/696</a>. Lizenz CC BY 4.0; Formen für diese Seite vereinfacht.</li>
+        <li>Texte zu den Paketelementen: nach The Pew Charitable Trusts (2024). Inside the New High Seas Treaty. Issue brief, <a href="https://www.pew.org/en/research-and-analysis/issue-briefs/2024/08/inside-the-new-high-seas-treaty" target="_blank" rel="noopener">pew.org</a>.</li>
+        <li>Grenzen auf dem Akteursglobus: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei), Länder im Maßstab 1:50m, über <a href="https://github.com/topojson/world-atlas" target="_blank" rel="noopener">world-atlas</a> (ISC-Lizenz); Formen für diese Seite vereinfacht.</li>
+        <li>Mitgliedschaft in Ländergruppen, geprüft am 19. November 2026: <a href="https://european-union.europa.eu/principles-countries-history/country-profiles_en" target="_blank" rel="noopener">EU</a>; <a href="https://www.un.org/dgacm/content/regional-groups" target="_blank" rel="noopener">Afrikanische Gruppe</a> (Regionalgruppen der VN); <a href="https://aosis.org/member-states/" target="_blank" rel="noopener">AOSIS</a>; <a href="https://caricom.org/member-states-and-associate-members/" target="_blank" rel="noopener">CARICOM</a>; <a href="https://www.g77.org/doc/members.html" target="_blank" rel="noopener">G77</a>; am wenigsten entwickelte Länder (<a href="https://unctad.org/topic/least-developed-countries/list" target="_blank" rel="noopener">Liste der VN</a>, einschließlich Graduierungen); <a href="https://www.un.org/ohrlls/node/1164" target="_blank" rel="noopener">Binnenentwicklungsländer</a> und <a href="https://www.un.org/ohrlls/content/list-sids" target="_blank" rel="noopener">kleine Inselentwicklungsländer</a> (UN-OHRLLS). CLAM, PSIDS und CANZI: keine offiziellen Listen gefunden; abgeleitet aus ihren eigenen Redebeiträgen und dem Earth Negotiations Bulletin.</li>
+        <li>Internationale Organisationen (IFBs): Liste, Methode und Daten nach Langlet, A. &amp; Vadrot, A.B.M. (2023). Not ‘undermining’ who? Unpacking the emerging BBNJ regime complex. <i>Marine Policy</i>, 147, 105372, <a href="https://doi.org/10.1016/j.marpol.2022.105372" target="_blank" rel="noopener">doi.org/10.1016/j.marpol.2022.105372</a>; und Langlet, A. &amp; Vadrot, A.B.M. (2023). IOs in the BBNJ Regime Complex: the dataset. <i>Data in Brief</i>, 48, 109153, <a href="https://doi.org/10.1016/j.dib.2023.109153" target="_blank" rel="noopener">doi.org/10.1016/j.dib.2023.109153</a>.</li>
+        <li>Netzwerk-Layout: <a href="https://graphology.github.io/" target="_blank" rel="noopener">graphology</a> und dessen ForceAtlas2-Layout (MIT-Lizenz); Live-Netzwerk: <a href="https://d3js.org/d3-force" target="_blank" rel="noopener">d3-force</a> (ISC-Lizenz).</li>
+        <li>Flaggen: <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noopener">flag-icons</a> (MIT-Lizenz).</li>
+        <li>Die Ländernamen stehen in der im Deutschen üblichen Kurzform.</li>
+      </ul>
+    </details>
+    <details class="gl-sources gl-disclaimer">
+      <summary>Haftungsausschluss und Lizenz</summary>
+      <ul>
+        <li>Diese Seite dient der Information und der Forschung. Bitte nutzen Sie sie fair: Reißen Sie Zahlen nicht aus dem Zusammenhang und verwenden Sie sie nicht, um die Positionen von Staaten, Organisationen oder Personen falsch darzustellen.</li>
+        <li>Lizenz: Texte, Zahlen und Grafiken auf dieser Seite stehen unter der Lizenz <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener">Creative Commons Namensnennung - Nicht kommerziell - Keine Bearbeitungen 4.0 (CC BY-NC-ND 4.0)</a>. Sie dürfen sie unter Nennung der Quelle, für nicht kommerzielle Zwecke und unverändert weitergeben. Fotos, Kartendaten und Flaggen gehören ihren Urheberinnen und Urhebern und unterliegen deren eigenen Bedingungen (siehe Quellen und Bildnachweise).</li>
+        <li>Die Zahlen beruhen auf unseren eigenen, manuell codierten Feldnotizen aus den Verhandlungen. Die Daten können Lücken und/oder Fehler enthalten.</li>
+        <li>Wenn Sie auf dieser Seite einen Fehler finden, schreiben Sie bitte an <a href="mailto:emil.wieringa.hildebrand@univie.ac.at">emil.wieringa.hildebrand@univie.ac.at</a>.</li>
+      </ul>
+    </details>
+    <details class="gl-sources gl-cite">
+      <summary>Zitiervorschlag</summary>
+      <!-- APA 7th; the page changes over time, so APA asks for a retrieval date. [URL] to fill in once the page is live.
+           For now TwinPolitics as group author (Emil, 2026-11-27). Options kept for later:
+           (a) Hildebrand, E. W., &amp; Vadrot, A. B. M. (2026). <i>The BBNJ negotiations at a glance</i> [Interactive web page]. TwinPolitics, University of Vienna. Retrieved [Month Day, Year], from [URL]
+           (b) TwinPolitics, University of Vienna. (2026). <i>The BBNJ negotiations at a glance</i> [Interactive web page]. Retrieved [Month Day, Year], from [URL] -->
+      <p lang="en-GB" dir="ltr">TwinPolitics. (2026). <i>The BBNJ negotiations at a glance</i> [Interactive web page]. University of Vienna. Retrieved [Month Day, Year], from [URL]</p>
+    </details>
+    <p class="gl-contact">Bei Fragen schreiben Sie an <a href="mailto:alice.vadrot@univie.ac.at">alice.vadrot@univie.ac.at</a> oder <a href="mailto:env.powi@univie.ac.at">env.powi@univie.ac.at</a>.</p>
+    <p class="gl-fund gl-fund-first">Die Projekte TwinPolitics und MARIPOLDATA werden bzw. wurden vom Europäischen Forschungsrat (ERC) im Rahmen der Forschungs- und Innovationsprogramme Horizont Europa und Horizont 2020 der Europäischen Union gefördert (Finanzhilfevereinbarungen Nr. 101124903 – TwinPolitics – ERC-2023-CoG und Nr. 804599 – MARIPOLDATA – ERC-2018-STG; Projektleiterin: Alice B. M. Vadrot).</p>
+    <p class="gl-fund">Die geäußerten Ansichten und Meinungen sind jedoch ausschließlich die der Autorin bzw. des Autors oder der Autorinnen und Autoren und spiegeln nicht unbedingt die der Europäischen Union oder des Europäischen Forschungsrats wider. Weder die Europäische Union noch die Bewilligungsbehörde können dafür verantwortlich gemacht werden.</p>
+    <p class="gl-credit">Erstellt von <a href="https://www.linkedin.com/in/emil-w-hildebrand-55274617b" target="_blank" rel="noopener">Emil W. Hildebrand</a>.</p>
+  </div></footer>
+
+</main>
+
+<!-- Order matters: libraries, maps and data first, then build.js (builds the
+     data parts of the page), then glance.js (globes and animations). -->
+<script src="vendor/d3-array.min.js"></script>
+<script src="vendor/d3-geo.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="geo/highseas-mid.js"></script>
+<script src="geo/land-mid.js"></script>
+<script src="geo/countries-mid.js"></script>
+<script src="geo/highseas-low.js"></script>
+<script src="geo/land-low.js"></script>
+<script src="geo/countries-low.js"></script>
+<script src="js/lang/de.js"></script>
+<script src="js/i18n.js"></script>
+<script src="data/glance_data.js"></script>
+<script src="js/build.js"></script>
+<script src="vendor/graphology-fa2.min.js"></script>
+<script src="vendor/d3-force.min.js"></script>
+<script src="data/io_data.js"></script>
+<script src="js/io_network.js"></script>
+<script src="js/glance.js"></script>
+<script src="js/langmenu.js"></script>
+<!-- Visit counts (GoatCounter, no cookies). Dashboard: https://bbnj.goatcounter.com -->
+<script data-goatcounter="https://bbnj.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
