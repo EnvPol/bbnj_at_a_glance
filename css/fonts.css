@@ -1,6 +1,5 @@
-/* Local copies of Inter and Open Sans (latin, from @fontsource 5.1.0, SIL Open
-   Font Licence: fonts/LICENSE_*.txt). No Google Fonts request, so the page
-   also looks right offline and sends nothing to a third party. */
+/* Local copies of Inter and Open Sans (@fontsource 5.1.0, SIL Open Font Licence).
+   No request to Google Fonts. */
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/inter-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }

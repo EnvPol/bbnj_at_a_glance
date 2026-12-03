@@ -1,15 +1,7 @@
-# Lists the translatable pieces of an HTML page, as they are written in the source.
-#
-# A piece is a run of text between two "boundary" tags, with any inline tags
-# inside it kept as they are (links, bold, italics, the hover boxes, the numbers
-# filled in by build.js). Text attributes (alt, aria-label, title, placeholder,
-# meta description) are pieces too. build_i18n.js finds each English piece in
-# the page again and puts the translation in its place.
+# extract.py: lists the translatable pieces of a page: runs of text between block tags,
+# inline tags kept, plus text attributes (alt, aria-label, title ...).
 #
 #   python3 i18n/extract.py index.html literature.html   (prints JSON)
-#
-# Used to start i18n/en.json and to check it still covers the page
-# (build_i18n.js also reports pieces that are no longer found).
 import json, re, sys
 
 ATTRS = ('alt', 'aria-label', 'title', 'placeholder', 'content')

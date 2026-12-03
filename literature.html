@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/icon/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon/favicon-192.png">
 <link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
-<!-- language versions (written by i18n/build_i18n.py from this page) -->
+<!-- language versions (made by i18n/build_i18n.py) -->
 <link rel="alternate" hreflang="ar" href="literature.ar.html">
 <link rel="alternate" hreflang="zh-Hans" href="literature.zh.html">
 <link rel="alternate" hreflang="en" href="literature.html">
@@ -17,11 +17,7 @@
 <link rel="alternate" hreflang="es" href="literature.es.html">
 <link rel="alternate" hreflang="de" href="literature.de.html">
 <meta name="description" content="A curated list of research on the BBNJ Agreement and its negotiations.">
-<!--
-  Curated BBNJ literature. The list comes from data/literature_data.js, made by
-  data_cleaning.R (web_literature()) in the folder above this one from the
-  literature spreadsheet. Search, filters, sort and pages run in js/literature.js.
--->
+<!-- BBNJ literature collection. The list comes from data/literature_data.js; search, filters and paging in js/literature.js. -->
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/glance.css">
 <link rel="stylesheet" href="css/literature.css">
@@ -31,8 +27,6 @@
 
   <header class="lit-top">
     <a class="lit-back" href="index.html">&larr; BBNJ Negotiations at a Glance</a>
-    <!-- language menu: a globe button, top right (js/langmenu.js); the list is the same block
-         on every language version (i18n/build_i18n.py), each language in its own script -->
     <div class="gl-langmenu">
       <button type="button" class="gl-langmenu-btn" aria-expanded="false" aria-controls="gl-lang-panel" aria-label="Language" title="Language"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9s1.2-6.5 3.6-9z"/></svg></button>
       <div class="gl-langmenu-panel" id="gl-lang-panel" hidden>
@@ -45,9 +39,7 @@
     <h1 class="gl-head">BBNJ literature collection</h1>
     <p class="gl-lead">Welcome to our curated collection of literature on the BBNJ Agreement.</p>
     <p class="gl-lead">The entries were collected via Scopus using a tailored search string. Each entry has been reviewed by our researchers and manually assigned to the relevant packages and themes of the BBNJ Agreement.</p>
-    <!-- the search string, folded away; Copy puts it on the clipboard (js/literature.js) -->
     <details class="lit-query">
-      <!-- the search date sits on the same line, after the link -->
       <summary><span class="lit-query-l">Show the search string</span><span class="lit-updated" id="lit-updated" hidden></span></summary>
       <div class="lit-query-box">
         <code id="lit-query">TITLE-ABS-KEY ( "BBNJ" OR "biodiversity beyond national jurisdiction" OR ( "marine biodiversity" AND "ABNJ" ) OR ( "marine biodiversity" AND "areas beyond national jurisdiction" ) OR ( "marine biological diversity" AND "ABNJ" ) OR ( "marine biological diversity" AND "areas beyond national jurisdiction" ) OR "conservation and sustainable use of biological diversity in areas beyond national jurisdiction" OR "conservation and sustainable use of biodiversity in areas beyond national jurisdiction" OR ( biodiversity AND "beyond national jurisdiction*" ) OR ( "biological diversity" AND "beyond national jurisdiction*" ) OR ( biodiversity AND "ABNJ" ) OR ( "biological diversity" AND "ABNJ" ) )</code>
@@ -57,7 +49,7 @@
   </section>
 
   <section class="lit-body">
-    <!-- phones: search and filters collapse behind this button (literature.js) -->
+    <!-- phones: search and filters fold behind this button -->
     <button type="button" class="lit-ftoggle" id="lit-ftoggle" aria-expanded="false" aria-controls="lit-filters"><span id="lit-ftoggle-l">Search and filters</span></button>
     <form class="lit-filters" id="lit-filters" role="search" onsubmit="return false">
       <label class="lit-search">
@@ -65,7 +57,6 @@
         <input type="search" id="lit-q" placeholder="Title, author, abstract, keyword" autocomplete="off">
       </label>
       <div class="lit-selects">
-        <!-- multiselect: a button that opens a checkbox list below it (in the flow, so the sticky column never clips it) -->
         <div class="lit-ms" id="lit-theme"><span class="lit-lbl" id="lit-theme-l">Package or theme</span><button type="button" class="lit-ms-btn" aria-expanded="false" aria-controls="lit-theme-pop" aria-labelledby="lit-theme-l lit-theme-v"><span class="lit-ms-v" id="lit-theme-v">All</span></button><div class="lit-ms-pop" id="lit-theme-pop" role="group" aria-labelledby="lit-theme-l" hidden></div></div>
         <div class="lit-ms" id="lit-region"><span class="lit-lbl" id="lit-region-l">Region of first author</span><button type="button" class="lit-ms-btn" aria-expanded="false" aria-controls="lit-region-pop" aria-labelledby="lit-region-l lit-region-v"><span class="lit-ms-v" id="lit-region-v">All</span></button><div class="lit-ms-pop" id="lit-region-pop" role="group" aria-labelledby="lit-region-l" hidden></div></div>
         <div class="lit-ms" id="lit-type"><span class="lit-lbl" id="lit-type-l">Type</span><button type="button" class="lit-ms-btn" aria-expanded="false" aria-controls="lit-type-pop" aria-labelledby="lit-type-l lit-type-v"><span class="lit-ms-v" id="lit-type-v">All</span></button><div class="lit-ms-pop" id="lit-type-pop" role="group" aria-labelledby="lit-type-l" hidden></div></div>
@@ -78,7 +69,6 @@
       <p class="lit-missing-paper">If you think a paper is missing, please get in touch at <a href="mailto:emil.wieringa.hildebrand@univie.ac.at">emil.wieringa.hildebrand@univie.ac.at</a>.</p>
     </form>
 
-    <!-- list column: on wide screens the filters sit in a sticky column on the left -->
     <div class="lit-main">
     <div class="lit-bar">
       <span class="lit-count" id="lit-count" aria-live="polite"></span>
@@ -103,7 +93,7 @@
 <script src="data/literature_data.js"></script>
 <script src="js/literature.js"></script>
 <script src="js/langmenu.js"></script>
-<!-- Visit counts (GoatCounter, no cookies). Dashboard: https://bbnj.goatcounter.com -->
+<!-- Visit counts (GoatCounter, no cookies) -->
 <script data-goatcounter="https://bbnj.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>

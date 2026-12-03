@@ -1,12 +1,9 @@
 // build.js: fills the data parts of the page from window.GLANCE_DATA
-// (data/glance_data.js, made by data_cleaning.R). Runs once, before glance.js,
-// so the animations find a finished page.
+// (data/glance_data.js, made by data_cleaning.R). Runs before glance.js.
+// Each part has its own try/catch. Check with `node --check js/build.js`.
 //
-// Plain ES5, no build step. Each part runs in its own try/catch, so a problem
-// in one part only leaves that part empty. Check with `node --check js/build.js`.
-// Page zoom (laptop screens get body { zoom: 0.9 } in glance.css). Pointer
-// positions and getBoundingClientRect are in screen pixels, but positions set in
-// CSS inside the page are in page pixels, so they are divided by the zoom.
+// Laptop screens get body { zoom: 0.9 }: pointer positions are in screen pixels,
+// CSS positions in page pixels, so they are divided by the zoom.
 window.glZoom = function () {
   var z = parseFloat(window.getComputedStyle(document.body).zoom);
   return z > 0 ? z : 1;
@@ -30,10 +27,8 @@ window.glRect = function (el) {
     return;
   }
 
-  // States with no statements in the data: on the globe they still get a hover name
-  // and a card (flag, name, ratification, "no statements"). Signature and
-  // ratification dates from the UN Treaty Collection. A state the data already has
-  // is not added twice.
+  // Signatories with no statements in the data still get a hover name and a card.
+  // Dates from the UN Treaty Collection.
   var NO_STATEMENTS = [
     { isonum: '008', iso2: 'al', name: 'Albania', sig: '2025-02-20', rat: '2025-06-09' },
     { isonum: '020', iso2: 'ad', name: 'Andorra', sig: '2025-06-09', rat: null },
@@ -57,14 +52,10 @@ window.glRect = function (el) {
   // ---- Colours and names --------------------------------------------------------
   var PAL = { igc: '#5cc79a', prepcom: '#f0b27f', cop: '#9cc8f0' };
   var CLASS_LABELS = { igc: 'IGCs', prepcom: 'PrepComs', cop: 'CoP' };
-  // package elements on the cards, the IGC charts and the globe: muted, and checked
-  // in a colour blindness simulation (deutan, protan, tritan: every pair, the 'none'
-  // grey and the ocean stay clearly apart); MGR, the most discussed, gets the calm blue
-  var PKG_COLS = { mgr: '#3f6f9f', abmt: '#b9a3d6', eia: '#8cc7ad', cb: '#d8a865' };   // MGR blue, ABMT purple, EIA green, CB&TMT orange (Emil, 2026-11-20)
-  // Negotiation room: states in the inner rows, the other actor types in wedges in
-  // the outer rows (ROOM_JOIN). Same colours and legend labels as the most active
-  // chart (NGOs, scientific institutes and businesses share one colour and key).
-  // Country blocs are not drawn.
+  // package colours: muted and checked in a colour blindness simulation
+  var PKG_COLS = { mgr: '#3f6f9f', abmt: '#b9a3d6', eia: '#8cc7ad', cb: '#d8a865' };   // MGR blue, ABMT purple, EIA green, CB&TMT orange
+  // Negotiation room: states inside, other actor types in wedges outside
+  // (blocs not drawn). Same colours and labels as the most active chart.
   var ROOM = {
     state:  { col: '#1f5a9a', name: 'State' },
     un:     { col: '#a58bd8', name: 'UN body, agency or treaty' },
@@ -107,7 +98,7 @@ window.glRect = function (el) {
   var A = D.actors || { states: 0, others: [] };
   var nonState = 0;
   (A.others || []).forEach(function (o) { if (o.key !== 'group') nonState += o.n; });
-  // Numbers named in index.html by data-gl (counted up) and data-gl-text (plain)
+  // Numbers in index.html marked data-gl (counted up) and data-gl-text (plain)
   var nums = {
     n_statements: M.n_statements, n_observations: M.n_observations,
     hours_floor: floorNice(M.hours || 0),
@@ -158,10 +149,8 @@ window.glRect = function (el) {
   });
 
   // ---- The Agreement and the official meetings -----------------------------------
-  // Builds the pieces; glance.js places them (absolutely positioned in
-  // #gl-mo-stage). Each square carries data-pos (its place in date order, 0 =
-  // first) and data-tip (name and dates); the stage carries data-agr, the place of
-  // the Agreement between the meetings before and after its adoption.
+  // Builds the pieces; glance.js places them in #gl-mo-stage. Squares carry data-pos
+  // (order) and data-tip; the stage carries data-agr (the Agreement's place).
   part('meetings', function () {
     var stage = $('#gl-mo-stage'), mt = D.meetings;
     if (!stage || !mt) return;
@@ -175,8 +164,7 @@ window.glRect = function (el) {
     agr.href = 'https://www.un.org/bbnjagreement/en/bbnj-agreement/text-bbnj-agreement';
     agr.target = '_blank';
     agr.rel = 'noopener';
-    // the cover word is one long uppercase word with wide letter spacing: a longer word in a
-    // translation (German "Übereinkommen") gets a smaller size so it stays inside the cover
+    // long cover words in translations get a smaller size so they fit
     var coverK = G.t('Agreement'), coverLen = coverK.length;
     var coverFs = coverLen > 9 ? ' style="font-size:' + Math.max(15, Math.floor(24 * 9 / coverLen)) + 'px"' : '';
     agr.innerHTML = '<span class="gl-mo-cover"><span class="gl-mo-cover-k"' + coverFs + '>' + esc(coverK) + '</span>' +
@@ -185,8 +173,7 @@ window.glRect = function (el) {
       '<span class="gl-mo-cover-d">' + esc(G.t('Adopted {date}', { date: G.date('2023-06-19') })) + '</span></span>';
     (stage.closest('.gl-mo') || stage).appendChild(agr);   // outside the stage: it travels between the two parts
 
-    // Earth Negotiations Bulletin (ENB, IISD) summary report of each official
-    // meeting, by meeting key. A square with a report is a link.
+    // ENB summary report per meeting: a square with a report is a link
     var ENB = {
       igc1: 'https://enb.iisd.org/events/1st-session-intergovernmental-conference-igc-international-legally-binding-instrument-12',
       igc2: 'https://enb.iisd.org/events/2nd-session-intergovernmental-conference-igc-conservation-and-sustainable-use-marine/summary',
@@ -242,12 +229,9 @@ window.glRect = function (el) {
   });
 
   // ---- Negotiation room -------------------------------------------------------------
-  // A half circle of dots, one per actor: states in the inner rows, all other
-  // actors in the outer rows, in wedges by type. The layout is worked out from
-  // the counts, so any numbers fit:
-  //  - the two bands share the space in proportion to their dots;
-  //  - one dot spacing for both bands, the largest at which both still fit;
-  //  - each row gets dots in proportion to its length.
+  // A half circle of dots, one per actor: states inside, others outside in wedges
+  // by type. Laid out from the counts: bands share the space in proportion to their
+  // dots, with one spacing for both.
   part('room', function () {
     var box = $('#gl-room');
     if (!box) return;
@@ -322,8 +306,7 @@ window.glRect = function (el) {
     });
     dots.forEach(function (d) { if (d.ring === 'in') d.key = 'state'; });
 
-    // The dots are drawn on one canvas by glance.js (roomAnim). Here only the box
-    // (same shape as the layout) and the dot list in layout units.
+    // glance.js draws the dots on a canvas; here only the box and the dot list
     var y0 = cy - R - dotR - 6, Hb = R + 2 * dotR + 12;
     box.innerHTML = '<div class="gl-room-box" style="padding-top:' + (Hb / Wv * 100).toFixed(3) + '%" aria-hidden="true">' +
       '<canvas class="gl-room-canvas"></canvas></div>';
@@ -345,18 +328,9 @@ window.glRect = function (el) {
   });
 
   // ---- Most active actors: bubble chart with a toggle -----------------------------
-  // Three lists from data_cleaning.R (IGCs and PrepComs only), each the top 10 by
-  // speaking time:
-  //   states and the EU (top_active)
-  //   international organisations (top_nonstate.intl: UN bodies, agencies and
-  //     treaties, IGOs)
-  //   non-governmental actors (top_nonstate.nongov: NGOs, scientific institutes,
-  //     businesses)
-  // x: statements, y: hours of speaking time, bubble area: hours. Linear axes that
-  // start near the data, not at zero; they rescale on every tab. Labels go right of
-  // the bubble, or left, above or below when that spot is taken. The bubbles grow in
-  // once the chart scrolls into view and again on every tab switch; hover dims the
-  // others.
+  // Top 10 by speaking time, IGCs and PrepComs only, in three tabs: states and the
+  // EU, international organisations, non-governmental actors. x: statements,
+  // y: hours, area: hours. Bubbles grow in on first view and on every tab switch.
   part('most active', function () {
     var box = $('#gl-active'), sec = box && box.closest('.gl-active');
     var NS_ = D.top_nonstate || {};
@@ -369,8 +343,7 @@ window.glRect = function (el) {
                 what: 'non-governmental actors' }
     };
     if (!box || !SETS.state.list.length) { if (sec) sec.style.display = 'none'; return; }
-    // colours and key labels by kind: states in blue, international organisations in
-    // purple, non-governmental actors in the green of the negotiation room dots
+    // colours by kind: states blue, international organisations purple, non-governmental green
     var KINDS = {
       state: { col: '#2f6fae', name: 'State' },
       bloc:  { col: '#002F62', name: 'EU' },          // the only bloc in the list
@@ -381,7 +354,7 @@ window.glRect = function (el) {
     var NS = 'http://www.w3.org/2000/svg', W = 1036, H = 480, m = { l: 64, r: 24, t: 14, b: 46 };
     var NAMES = { 'United Kingdom of Great Britain and Northern Ireland': 'United Kingdom',
                   'United States of America': 'United States', 'Russian Federation': 'Russia' };
-    // English short name (used for the hand-placed labels below)
+    // English short name (used for the hand-placed labels)
     function enName(t) { return NAMES[t.name] || t.name; }
     // states by ISO code, so their names come in the page language
     var ISO = {};
@@ -392,10 +365,9 @@ window.glRect = function (el) {
       if (iso) { var sh = G.name('short:' + iso); return sh !== 'short:' + iso ? sh : G.country(iso, t.name); }
       return G.name(t.name);
     }
-    // full name for hover and screen readers (non-state actors show an acronym on the chart)
+    // full name for hover and screen readers
     function full(t) { return t.full ? G.name(t.full) : (ISO[t.name] ? G.country(ISO[t.name], t.name) : name(t)); }
-    // label width: measured in the page font for the translations (the English
-    // page keeps its old estimate, so its layout does not change)
+    // label width: measured for translations; the English page keeps its estimate
     var mctx = null;
     function textW(s) {
       if (G.lang === 'en') return s.length * 7.6;
@@ -419,14 +391,13 @@ window.glRect = function (el) {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var animate = !reduce && !!window.IntersectionObserver, seen = false, cur = null, B = [];
 
-    // phones: the chart is drawn at the width it is shown at (taller, fewer x ticks),
-    // so labels and axes keep a readable size instead of being scaled down
+    // phones: drawn at the shown width so labels stay readable
     var narrow = false, rk = 1;
     function sizeFor() {
       var bw = box.clientWidth || 1036;
       narrow = bw < 700;
       if (narrow) { W = Math.max(300, Math.round(bw)); H = Math.round(W * 1.05); m = { l: 66, r: 14, t: 14, b: 44 }; rk = Math.max(0.55, W / 1036 * 1.5); }
-      else { W = 1036; H = 380; m = { l: 64, r: 24, t: 14, b: 46 }; rk = 1; }   // was 480 (Emil, 2026-11-26: less tall)
+      else { W = 1036; H = 380; m = { l: 64, r: 24, t: 14, b: 46 }; rk = 1; }   // desktop
     }
     function draw(k) {
       var T = SETS[k].list;
@@ -488,8 +459,7 @@ window.glRect = function (el) {
       B = T.map(function (t) { return { t: t, x: X(t.n), y: Y(t.hours), r: kr * Math.sqrt(t.hours) }; });
       // label spots: right, left, above, below; first one that hits no bubble, no label, no edge
       var boxes = [];
-      // true when another bubble is nearer to the label than its own (the label would
-      // read as belonging to that one)
+      // true when another bubble is nearer the label than its own
       function closer(a, own) {
         function dist(c) {
           var nx = Math.max(a.x, Math.min(c.x, a.x + a.w)), ny = Math.max(a.y, Math.min(c.y, a.y + a.h));
@@ -521,13 +491,11 @@ window.glRect = function (el) {
           { x: b.x - w / 2, y: b.y - b.r - g - h, a: 'middle' }, { x: b.x - w / 2, y: b.y + b.r + g, a: 'middle' },
           { x: b.x + d + g, y: b.y - d - h, a: 'start' }, { x: b.x + d + g, y: b.y + d, a: 'start' },
           { x: b.x - d - g - w, y: b.y - d - h, a: 'end' }, { x: b.x - d - g - w, y: b.y + d, a: 'end' }];
-        // further up and to the right, joined by a thin line: only used when every close
-        // spot is taken
+        // far spot with a leader line: only when every close spot is taken
         for (var f = 1; f <= 10; f++)
           spots.push({ x: b.x + b.r + 18 + f * 6, y: b.y - h / 2 - f * 20, a: 'start', far: true, cost: 25 + f * 4 });
         var s = spots[0], best = Infinity;
-        // hand-placed where the automatic choice reads wrong in the current data
-        // (by name; ignored when the name is not in the chart)
+        // hand-placed where the automatic choice reads wrong (by name)
         var fixed = { 'Norway': 6, 'Singapore': 2, 'Iceland': 6, 'New Zealand': 3 }[enName(b.t)];
         if (fixed !== undefined) best = -1, s = spots[fixed];
         for (var i = 0; i < spots.length && best >= 0; i++) {
@@ -549,8 +517,7 @@ window.glRect = function (el) {
           var ang = Math.atan2(b.ly - 4 - b.y, b.lx - 3 - b.x);
           b.ln = S('line', { x1: b.x + b.r * Math.cos(ang), y1: b.y + b.r * Math.sin(ang), x2: b.lx - 3, y2: b.ly - 4, 'class': 'gl-act-lead' }, g);
         }
-        // an invisible strip under the label, so the name can be hovered too (a bubble
-        // that sits under another one is reached through its name)
+        // invisible strip under the label, so the name can be hovered too
         S('rect', { x: b.box.x - 2, y: b.box.y - 1, width: b.box.w + 4, height: b.box.h + 2, 'class': 'gl-act-hit' }, g);
         b.l = S('text', { x: b.lx, y: b.ly, 'text-anchor': b.la }, g);
         b.l.textContent = name(b.t);
@@ -566,7 +533,7 @@ window.glRect = function (el) {
         });
         g.addEventListener('mouseleave', function () { tip.style.opacity = 0; svg.classList.remove('is-dim'); g.classList.remove('is-on'); });
       });
-      // before the chart is first seen the bubbles wait at size 0 (grown in by the observer)
+      // before the chart is first seen the bubbles wait at size 0
       if (animate && !seen) B.forEach(function (b) { b.c.setAttribute('r', 0); b.l.style.opacity = 0; if (b.ln) b.ln.style.opacity = 0; });
     }
 
@@ -591,8 +558,7 @@ window.glRect = function (el) {
       })(t0);
     }
 
-    // the toggle: tabs without data are hidden
-    // redraw when the chart switches between the phone and the wide drawing
+    // tabs without data are hidden; redraw when switching between phone and desktop drawing
     window.addEventListener('resize', function () {
       if (cur && (box.clientWidth < 700) !== narrow) draw(cur);
     });
@@ -622,8 +588,7 @@ window.glRect = function (el) {
   });
 
   // ---- Package cards: colours, and a small column chart per package ----------------
-  // The cards show no counts. Each package's explainer gets a column chart of its
-  // statements at each IGC (packages in glance_data.js).
+  // Each package's explainer gets a column chart of its statements per IGC.
   var pkgNames = {};
   part('packages', function () {
     $$('.gl-pkg').forEach(function (card) {
@@ -761,17 +726,13 @@ window.glRect = function (el) {
   });
 
   // ---- Actors globe: colour and legend -----------------------------------------
-  // Two views, one variable each (toggle 'Colour by' beside the blocs toggle):
-  //   pkg: flat colour of the package element a country spoke on most;
-  //   n:   total statements, one light to dark ramp (log scale), on all topics.
-  // glance.js uses GLANCE.statCol and GLANCE.pkgCols, so legend and globe match.
-  var NOPKG_COL = '#6f747a';                           // darker grey: a light one is mistaken for ABMT or CB&TMT by colour blind readers
+  // Views: 'rat' ratification, 'pkg' main package element, 'n' total statements
+  // (log ramp). glance.js uses GLANCE.statCol and GLANCE.pkgCols.
+  var NOPKG_COL = '#6f747a';   // darker grey: a light one is mistaken for ABMT or CB&TMT by colour blind readers
   var PKG_SHORT = { mgr: G.name('MGR'), abmt: G.name('ABMT'), eia: G.name('EIA'), cb: G.name('CB&TMT') };
-  // view 'rat': ratified navy, signed (not yet ratified) a lighter blue of the same
-  // ramp, the rest in the no-data grey (both blues clearly darker than the ocean)
-  var RAT_COLS = { rat: '#1d3f6e', sig: '#7d9fc6' };   // one blue ramp: signed is a step before ratified (Emil, 2026-11-20)
-  // sequential ramp for statements: pale sand to the page navy, lightness rising
-  // steadily (safe for colour blindness); the sand end stands apart from the blue ocean
+  // ratified navy, signed a lighter blue of the same ramp, the rest grey
+  var RAT_COLS = { rat: '#1d3f6e', sig: '#7d9fc6' };   // ratified, signed
+  // statements ramp: pale sand to navy, safe for colour blindness
   var STAT_STOPS = [[233, 226, 207], [159, 182, 204], [93, 127, 163], [29, 63, 110]];
   function statCol(t) {
     t = Math.max(0, Math.min(1, t));
@@ -834,8 +795,8 @@ window.glRect = function (el) {
     return '<span class="gl-card-rat">' + esc(G.t('Not signed')) + '</span>';
   }
 
-  // Called by glance.js when a country is clicked (r: one entry of D.countries,
-  // or null). GLANCE.scope: 'grp' with country blocs, 'nat' national capacity only.
+  // Called by glance.js when a country is clicked (r: a country, or null).
+  // GLANCE.scope: 'grp' with blocs, 'nat' national capacity only.
   function renderCard(r) {
     var box = $('#gl-card');
     if (!box) return;
@@ -851,8 +812,7 @@ window.glRect = function (el) {
     var grp = window.GLANCE && window.GLANCE.scope === 'grp';
     var gs = r.groups || [], nVia = 0;
     gs.forEach(function (g) { nVia += g[1]; });
-    // groups: [name, statements, member from, member until]; dates only for countries
-    // that joined or left during the negotiations (group_members.csv)
+    // groups: [name, statements, member from, member until]
     var via = gs.map(function (g) {
       var d = g[2] && g[3] ? G.t(' (member from {a} to {b})', { a: longDate(g[2]), b: longDate(g[3]) })
             : g[3] ? G.t(' (member until {b})', { b: longDate(g[3]) })

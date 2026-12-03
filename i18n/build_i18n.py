@@ -1,26 +1,14 @@
 # build_i18n.py: writes the language versions of the page from the English one.
 #
-#   python3 i18n/build_i18n.py            (from the bbnj_web folder; all languages)
-#   python3 i18n/build_i18n.py fr de      (only these)
-#   python3 i18n/build_i18n.py --check    (report only, writes nothing)
+#   python3 i18n/build_i18n.py            all languages (run from bbnj_web)
+#   python3 i18n/build_i18n.py fr de      only these
+#   python3 i18n/build_i18n.py --check    report only
 #
-# For each language in LANGS it reads i18n/<code>.json and writes
-#   index.<code>.html, literature.<code>.html   the pages, text replaced
-#   js/lang/<code>.js                           words the scripts write (window.GL_I18N)
-#
-# How the text is found: i18n/extract.py lists the text pieces of the English
-# page (a run of text between two block tags, with links, bold etc. kept inside).
-# In i18n/en.json each piece is written with its tags as numbered placeholders:
-# <1>...</1> for a tag pair, <2/> for a single tag. The translation uses the same
-# placeholders, and they are put back as the original tags, so links, classes
-# and live numbers never need to be copied by hand.
-#
-# Run it again after any change to the English text or a translation. It reports
-#   - English pieces that have no entry in en.json (new or changed text: add them,
-#     then translate them; until then they stay in English on the other pages)
-#   - en.json entries no longer found in the page
-#   - translations that are missing or whose placeholders do not match.
-# The English page itself is never changed by this script.
+# Writes index.<code>.html, literature.<code>.html and js/lang/<code>.js from
+# i18n/<code>.json. Text pieces are matched against i18n/en.json, with tags as
+# numbered placeholders (<1>...</1>, <2/>) that are put back as the original tags.
+# Reports new or changed English text, unused entries and broken translations.
+# The English page is never changed.
 import html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

@@ -1,63 +1,17 @@
 # The BBNJ negotiations at a glance
 
-A static web page about the BBNJ Agreement negotiations, from the field notes of
-the MARIPOLDATA and TwinPolitics projects. Plain HTML, CSS and JavaScript: no
-server, no build step, nothing loaded from the internet.
+An interactive overview of the negotiations on the BBNJ Agreement (the High Seas Treaty), from the first Intergovernmental Conference in 2018 to the last Preparatory Commission in 2026. It covers who spoke, how often and on what, along with the Agreement itself and what comes next at the first Conference of the Parties.
 
-This folder is the part that can go on GitHub. It only holds counts and the
-literature list, never statement text or raw data. The data, the cleaning script
-and anything private live one folder up (`../data cleaning/`).
+The figures come from our own field notes. We took them in the negotiation room as part of the ERC-funded [TwinPolitics](https://twinpolitics.eu/) and MARIPOLDATA projects at the University of Vienna. This repository only holds aggregated counts and our literature list: no statement texts and no raw data.
 
-## Look at it
+The page is available in English, Arabic, Chinese, French, Russian, Spanish and German. It's plain HTML, CSS and JavaScript, with no server and no cookies.
 
-Double-click `index.html` (or `literature.html`). Both work offline.
+Made by Emil W. Hildebrand as part of TwinPolitics, led by Alice B. M. Vadrot.
 
-## Update the numbers
+## Licence
 
-Run `../data cleaning/data_cleaning.R` (Source in RStudio). At the end it
-writes:
+The text, figures and graphics are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Photos, map data, flags, fonts and libraries keep their own licences. They are listed under Sources at the bottom of the page, and the licence files are in their folders.
 
-- `data/glance_data.js`: every number and chart on the main page
-- `data/literature_data.js`: the list on `literature.html`
+## Contact
 
-Both hold only what the page reads: counts and the literature list, no
-statement text.
-
-Then reload the page. Never edit those two files by hand.
-
-## Change the text
-
-All sentences are in `index.html` and `literature.html`. Numbers inside them
-are filled in from the data. Placeholders still to fill are in square brackets.
-
-## Put it online
-
-Upload the folder to any static host (GitHub Pages, Netlify, the university
-web space). Nothing else is needed. On GitHub Pages: Settings, Pages, deploy
-from the `main` branch, root folder.
-
-## What is in this folder
-
-```
-index.html             the main page (all text is here)
-literature.html        the literature list
-css/glance.css         layout and animations of both pages
-css/literature.css     extra styles for the literature page
-css/fonts.css          the two fonts (files in fonts/)
-js/build.js            builds the data parts of the main page
-js/glance.js           globes, scroll animations, pinned sections
-js/literature.js       list, sorting and pages of the literature page
-data/                  made by data_cleaning.R, do not edit
-geo/                   map shapes for the two globes (see geo/README.txt)
-flags/                 country flags (flag-icons, MIT licence)
-img/                   logos, photos (IISD/ENB, credited on the page), the
-                       bids map and the literature preview
-vendor/                d3-array, d3-geo, topojson-client (ISC licence)
-fonts/                 Inter and Open Sans (SIL Open Font Licence)
-```
-
-## Not done yet
-
-- Phones: nothing breaks, but the pinned sections are cramped.
-- When the page is public, tell Marine Regions (info@marineregions.org) that
-  their High Seas layer is used, as they ask.
+Found a mistake? Email emil.wieringa.hildebrand@univie.ac.at.

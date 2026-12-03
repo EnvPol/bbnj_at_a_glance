@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon/favicon-192.png">
 <link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
 <link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
-<!-- language versions (written by i18n/build_i18n.py from this page) -->
+<!-- language versions (made by i18n/build_i18n.py) -->
 <link rel="alternate" hreflang="ar" href="index.ar.html">
 <link rel="alternate" hreflang="zh-Hans" href="index.zh.html">
 <link rel="alternate" hreflang="en" href="index.html">
@@ -18,11 +18,7 @@
 <link rel="alternate" hreflang="es" href="index.es.html">
 <link rel="alternate" hreflang="de" href="index.de.html">
 <meta name="description" content="Обзор переговоров по Соглашению БРПНЮ с 2018 года по сегодняшний день на основе полевых записей проектов MARIPOLDATA и TwinPolitics.">
-<!--
-  BBNJ Negotiations at a Glance. A static page: no server, nothing loaded from
-  the internet. All text is written here. Numbers come from data/glance_data.js,
-  made by data_cleaning.R in the folder above this one (see README.md).
--->
+<!-- The BBNJ negotiations at a glance. Static page: text is written here, numbers come from data/glance_data.js (see README.md). -->
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/glance.css">
 <link rel="stylesheet" href="css/fonts-intl.css">
@@ -35,18 +31,14 @@
 
 <main class="gl-shell">
 
-  <!-- Top bar, fixed top right: language menu and the page menu -->
+  <!-- Top bar: language menu and page menu -->
   <div class="gl-topbar">
-    <!-- language menu: a globe button beside the menu (js/langmenu.js); the list is the same block
-         on every language version (i18n/build_i18n.py), each language in its own script -->
     <div class="gl-langmenu">
       <button type="button" class="gl-langmenu-btn" aria-expanded="false" aria-controls="gl-lang-panel" aria-label="Язык" title="Язык"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9s1.2-6.5 3.6-9z"/></svg></button>
       <div class="gl-langmenu-panel" id="gl-lang-panel" hidden>
         <div class="gl-lang"><a class="gl-lang-a" href="index.ar.html" hreflang="ar" lang="ar">العربية</a><a class="gl-lang-a" href="index.zh.html" hreflang="zh-Hans" lang="zh-Hans">中文</a><a class="gl-lang-a" href="index.html" hreflang="en-GB" lang="en-GB">English</a><a class="gl-lang-a" href="index.fr.html" hreflang="fr" lang="fr">Français</a><a class="gl-lang-a" href="index.ru.html" hreflang="ru" lang="ru" aria-current="true">Русский</a><a class="gl-lang-a" href="index.es.html" hreflang="es" lang="es">Español</a><a class="gl-lang-a" href="index.de.html" hreflang="de" lang="de">Deutsch</a></div>
       </div>
     </div>
-    <!-- Menu: the button at the right end of the top bar; the panel lists the main sections and links to
-         the literature page (glance.js, menu block) -->
     <nav class="gl-menu" aria-label="Разделы страницы">
       <button type="button" class="gl-menu-btn" aria-expanded="false" aria-controls="gl-menu-panel">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="gl-menu-i1" d="M4 7h16"/><path class="gl-menu-i2" d="M4 12h16"/><path class="gl-menu-i3" d="M4 17h16"/></svg>
@@ -67,7 +59,7 @@
     </nav>
   </div>
 
-  <!-- Credit line with small logos, top left, on the same row as the menu button -->
+  <!-- Credit line with logos -->
   <header class="gl-credit-top">
     <div class="gl-credit-logos">
       <img src="img/logos/erc.png" alt="Европейский совет по исследованиям">
@@ -78,8 +70,7 @@
   </header>
 
   <section class="gl-hero" id="gl-top">
-    <!-- the globe sits in its own cell so it never sets the height of the section
-         (it is cut off at the right, top and bottom instead) -->
+    <!-- the globe has its own cell so it never sets the section height -->
     <div class="gl-hero-globe-cell">
       <div class="gl-hero-globe">
         <canvas class="gl-hero-canvas" role="img" aria-label="Глобус с выделенным открытым морем. Потяните, чтобы повернуть."></canvas>
@@ -91,7 +82,6 @@
       <p class="gl-sub gl-reveal">Здесь мы предлагаем обзор, основанный на наших собственных <span class="gl-pop gl-pop-hover"><button type="button" class="gl-pop-btn" aria-expanded="false">полевых записях</button><span class="gl-pop-box" role="note">Подробнее о проектах TwinPolitics и MARIPOLDATA и о том, как мы собираем данные, см. <a href="#gl-who">в конце этой страницы</a>.</span></span>. Он позволяет охватить взглядом весь процесс: от первой межправительственной конференции (IGC) в 2018 году до последней сессии Подготовительной комиссии (PrepCom) в 2026 году.</p>
       <p class="gl-sub gl-reveal">Прокручивайте страницу вниз, нажимайте на элементы, чтобы узнать больше о конкретных вопросах и участниках, или пользуйтесь меню для быстрого перехода. Исследования о Соглашении БРПНЮ и переговорах по нему собраны в нашей <a href="literature.ru.html">подборке литературы по БРПНЮ</a>.</p>
     </div>
-    <!-- globe legend and drag hint, at the bottom of the section -->
     <div class="gl-hero-globe-note gl-reveal">
       <p class="gl-globe-hint"><svg class="gl-globe-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Потяните глобус, чтобы повернуть его</p>
       <div class="gl-hero-key">
@@ -104,14 +94,12 @@
     </div>
   </section>
 
-  <!-- The BBNJ Agreement: a short introduction -->
+  <!-- The BBNJ Agreement -->
   <section class="gl-screen gl-tint gl-agree" id="gl-agreement"><div class="gl-wide">
     <h2 class="gl-head gl-reveal">Соглашение БРПНЮ</h2>
     <p class="gl-lead gl-reveal"><span class="gl-pop gl-pop-hover"><button type="button" class="gl-pop-btn" aria-expanded="false">Соглашение БРПНЮ</button><span class="gl-pop-box" role="note">Соглашение о биоразнообразии районов за пределами действия национальной юрисдикции (БРПНЮ). В документах ООН кратко именуется «Соглашение по биоразнообразию», также известно как Договор об открытом море. Официальное название: Соглашение на базе Конвенции Организации Объединенных Наций по морскому праву о сохранении и устойчивом использовании морского биологического разнообразия в районах за пределами действия национальной юрисдикции.</span></span> является первым всеобъемлющим юридически обязательным договором, посвященным сохранению и устойчивому использованию морского биоразнообразия в районах за пределами действия национальной юрисдикции: в открытом море и в международном районе морского дна.</p>
     <p class="gl-lead gl-reveal">На открытое море приходится почти две трети поверхности Мирового океана, а значит, Соглашение БРПНЮ охватывает около <b class="gl-hs-n">45%</b> поверхности Земли:</p>
-    <!-- Earth's surface in one bar, in the globe's colours. Rounded shares: high seas
-         about 45%, national waters about 26% (ocean 71% minus high seas), land about 29%.
-         High seas = 64% of the ocean (NOAA Ocean Exploration); 95% of habitat by volume (IUCN high seas page, linked; also IUCN press release on the Protected Planet Report 2024, Pew). -->
+    <!-- Earth's surface in the globe's colours. High seas 45% (64% of the ocean, NOAA), national waters 26%, land 29%; 95% of habitat by volume (IUCN) -->
     <div class="gl-surf gl-reveal gl-full" role="img" aria-label="Поверхность Земли: открытое море около 45%, воды под национальной юрисдикцией около 26%, суша около 29%">
       <div class="gl-surf-bar">
         <span class="gl-surf-seg gl-surf-hs" style="--w:45%"></span><span class="gl-surf-seg gl-surf-nat" style="--w:26%"></span><span class="gl-surf-seg gl-surf-land" style="--w:29%"></span>
@@ -125,16 +113,13 @@
     <p class="gl-lead gl-reveal">Но как мы к этому пришли?</p>
   </div></section>
 
-  <!-- Photo banner (web copies in img/photos, without EXIF/GPS data) -->
+  <!-- Photo banner (web copies without EXIF/GPS) -->
   <figure class="gl-photo gl-photo-1 gl-photo-inset">
     <img class="gl-photo-img" src="img/photos/photo1_hall.jpg" srcset="img/photos/photo1_hall.jpg 1600w, img/photos/photo1_hall_2800.jpg 2800w" sizes="(max-width: 1148px) 100vw, 1100px" alt="Делегаты на своих местах в большом зале заседаний ООН под овальным потолочным светильником; сопредседатели в президиуме и на двух экранах впереди" loading="lazy" style="object-position: center 72%">
     <figcaption class="gl-photo-cap"><span>Зал переговоров на PrepCom-2, Нью-Йорк, август 2025 года</span><span class="gl-photo-credit">Фото: Wenwen Lyu, исследовательница проекта TwinPolitics</span></figcaption>
   </figure>
 
-  <!-- The Agreement and the official meetings. Part one shows the Agreement big;
-       scrolling on, it glides into the row of meetings in part two and the meetings
-       pop in around it (glance.js, moUpdate). The Agreement sits in .gl-mo itself so
-       it can travel between the parts. -->
+  <!-- The Agreement and the official meetings (glance.js, moUpdate) -->
   <section class="gl-mo" id="gl-mo">
     <div class="gl-mo-part gl-mo-a"><div class="gl-inner">
       <h2 class="gl-head gl-reveal">Переговорный процесс</h2>
@@ -150,7 +135,7 @@
     </div></div>
   </section>
 
-  <!-- Statements over time (growth chart built by build.js) -->
+  <!-- Statements over time (build.js) -->
   <section class="gl-screen gl-chart-screen" id="gl-statements"><div class="gl-inner gl-left">
     <p class="gl-big gl-reveal">Это сложный процесс со множеством составляющих. В наших данных насчитывается <span class="gl-count" data-gl="n_statements">0</span> выступлений на пленарных заседаниях, в рабочих группах, в ходе онлайн-диалогов и неофициальных заседаний:</p>
     <div class="gl-gr gl-reveal" id="gl-growth">
@@ -164,9 +149,7 @@
     </div>
   </div></section>
 
-  <!-- IGCs and the package elements. Start: text left, cards right. Click a card:
-       the cards move under the text and its explainer shows on the right (glance.js).
-       Texts based on the Pew issue brief linked in the sources. -->
+  <!-- IGCs and the package elements (texts based on the Pew issue brief in the sources) -->
   <section class="gl-screen gl-tint gl-pkg-sec" id="gl-igcs"><div class="gl-split">
     <div class="gl-split-text">
       <p class="gl-big gl-reveal">В ходе пяти межправительственных конференций (IGC), предшествовавших принятию, государства согласовали текст Соглашения и четыре элемента его пакета:</p>
@@ -199,13 +182,12 @@
           <p class="gl-pkg-text" data-k="eia">Планируемая деятельность, которая может причинить значительный ущерб морской среде в районах за пределами действия национальной юрисдикции, до ее начала должна проходить оценку возможного ущерба для морской среды. Отчеты публикуются, а решение о том, может ли деятельность осуществляться, принимает ответственное государство. Деятельность допускается лишь в том случае, если значительный ущерб можно предотвратить или взять под контроль.</p>
           <p class="gl-pkg-text" data-k="cb">Наращивание потенциала и передача морской технологии призваны помочь развивающимся странам осуществлять Соглашение и участвовать в нем. Сюда относится содействие обмену знаниями, информацией и технологиями между странами.</p>
         </div>
-        <!-- one small column chart per package: its statements at each IGC (build.js) -->
         <div class="gl-pkg-igcs"></div>
       </div>
     </div>
   </div></section>
 
-  <!-- PrepComs: text left, bars right (build.js) -->
+  <!-- PrepComs (build.js) -->
   <section class="gl-screen" id="gl-prepcoms"><div class="gl-split">
     <div class="gl-split-text">
       <p class="gl-big gl-reveal">Три сессии PrepCom после принятия Соглашения были посвящены переговорам о его институциональном устройстве и подготовке к первой CoP.</p>
@@ -217,10 +199,7 @@
     </div>
   </div></section>
 
-  <!-- Who chaired the negotiations: the IGC President and the facilitators of the
-       informal working groups, as named in the ENB summary reports of IGC-1 to IGC-5.2
-       (IGC-5.3 had no working groups), and the PrepCom Co-Chairs (ENB, PrepCom-1 and 3).
-       Checked 26 November 2026. -->
+  <!-- Chairs and facilitators, from the ENB summary reports (checked 26 November 2026) -->
   <section class="gl-screen gl-tint gl-chairs" id="gl-chairs"><div class="gl-wide">
     <p class="gl-big gl-reveal">Рена Ли (Сингапур) председательствовала на всех пяти IGC и руководила переговорами с первой сессии в 2018 году до принятия Соглашения в 2023 году. Неофициальной работой групп по элементам пакета и сквозным вопросам руководили десять координаторов из девяти стран:</p>
     <div class="gl-cl gl-reveal">
@@ -247,8 +226,7 @@
     <figcaption class="gl-photo-cap"><span>Председатель IGC Рена Ли (Сингапур) на открытии IGC-3, Нью-Йорк, август 2019 года</span><a class="gl-photo-credit" href="https://enb.iisd.org/events/3rd-session-intergovernmental-conference-igc-conservation-and-sustainable-use-marine-0" target="_blank" rel="noopener">Фото: IISD/ENB | Francis Dejon</a></figcaption>
   </figure>
 
-  <!-- The negotiation room: one dot per actor, states inside, everyone else outside
-       (build.js lays it out from the counts; glance.js draws the dots) -->
+  <!-- Negotiation room (build.js lays it out, glance.js draws it) -->
   <section class="gl-screen gl-room-sec" id="gl-room-sec">
     <div class="gl-room-top"><h2 class="gl-head gl-room-head gl-reveal">Кто участвовал в переговорах?</h2></div>
     <div class="gl-split">
@@ -262,9 +240,7 @@
     </div>
   </div></section>
 
-  <!-- Most active actors: bubble chart (speaking time against statements), with a
-       toggle between states and the EU, international organisations and
-       non-governmental actors; IGC and PrepCom statements only (build.js) -->
+  <!-- Most active actors (build.js) -->
   <section class="gl-screen gl-tint gl-active-sec" id="gl-active-sec"><div class="gl-active">
     <p class="gl-big gl-reveal">Одни участники активнее других.</p>
     <p class="gl-small gl-reveal">Посмотрите, какие государства (и ЕС), международные организации и неправительственные участники были наиболее активны на IGC и PrepCom:</p>
@@ -281,9 +257,7 @@
     <p class="gl-active-note"><span id="gl-active-cut"></span> <span class="gl-hov">Наведите курсор на</span><span class="gl-tap">Нажмите на</span> участника, чтобы увидеть полное название.</p>
   </div></section>
 
-  <!-- Ratification and the actors globe: globe left (legend under it), sentence,
-       controls and country card right. .gl-globe wraps the section so glance.js
-       finds the controls. -->
+  <!-- Ratification and the actors globe -->
   <section class="gl-screen gl-actors is-grp" id="gl-ratification"><div class="gl-globe gl-act">
     <div class="gl-split gl-split-rev">
       <div class="gl-split-vis gl-act-left">
@@ -296,7 +270,6 @@
               <button type="button" class="gl-g-reset" aria-label="Сбросить вид" title="Сбросить вид"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
           </div>
       </div>
-        <!-- legend for both views, 'Colour by' main package or statements (build.js; data-view set by glance.js) -->
         <div class="gl-g-legend" id="gl-g-legend"></div>
       </div>
       <div class="gl-split-text gl-act-side">
@@ -327,13 +300,10 @@
   </figure>
 
 
-  <!-- What happens next: the CoP in the middle, the Agreement's bodies around it;
-       clicking one shows what it does (glance.js, CoP block) -->
+  <!-- What happens next: the CoP and its bodies (glance.js) -->
   <section class="gl-screen gl-tint gl-next" id="gl-next"><div class="gl-wide">
     <h2 class="gl-head gl-reveal">Что дальше?</h2>
     <p class="gl-lead gl-reveal gl-cop-intro">Следующий этап – первая Конференция Сторон (CoP) в Нью-Йорке в январе 2027 года. CoP является руководящим органом Соглашения, в рамках которого Стороны будут принимать решения о его осуществлении. На своем первом совещании CoP должна определить порядок работы органов Соглашения, опираясь на подготовительную работу трех сессий PrepCom.</p>
-    <!-- Hub 4:3, bodies on an ellipse (rx 37.5%, ry 36.5%). glance.js only listens to
-         clicks on .gl-cop-node, so the paper links inside .gl-cop-info work as they are. -->
     <div class="gl-cop gl-reveal">
       <div class="gl-cop-hub">
         <svg class="gl-cop-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse class="gl-cop-orbit" cx="50" cy="50" rx="37.5" ry="36.5"/><line class="gl-cop-spoke" data-k="stb" x1="50" y1="50" x2="50.0" y2="13.5"/><line class="gl-cop-spoke" data-k="abs" x1="50" y1="50" x2="79.3" y2="27.2"/><line class="gl-cop-spoke" data-k="cb" x1="50" y1="50" x2="86.6" y2="58.1"/><line class="gl-cop-spoke" data-k="fin" x1="50" y1="50" x2="66.3" y2="82.9"/><line class="gl-cop-spoke" data-k="icc" x1="50" y1="50" x2="33.7" y2="82.9"/><line class="gl-cop-spoke" data-k="sec" x1="50" y1="50" x2="13.4" y2="58.1"/><line class="gl-cop-spoke" data-k="chm" x1="50" y1="50" x2="20.7" y2="27.2"/></svg>
@@ -362,16 +332,11 @@
     </div>
   </div></section>
 
-  <!-- The secretariat: DOALOS as interim secretariat, the bids to host the permanent
-       one, decision at CoP-1. Facts only, no assessment of the bids. -->
+  <!-- The secretariat and the bids to host it -->
   <section class="gl-screen gl-sec" id="gl-secretariat"><div class="gl-wide">
     <p class="gl-big gl-reveal gl-sec-txt">До настоящего времени функции временного секретариата Соглашения БРПНЮ выполнял Отдел по вопросам океана и морскому праву ООН (ДОАЛОС).</p>
     <p class="gl-lead gl-reveal gl-sec-txt">Выбор места пребывания постоянного секретариата – одно из первых и важнейших решений CoP. Секретариат играет центральную роль: он поддерживает работу CoP и ее вспомогательных органов, организует официальные совещания, координирует деятельность с другими международными органами и управляет информационно-координационным механизмом.</p>
-    <!-- Timeline, equal spacing (not to scale). Sources: Chile and Belgium announced
-         their candidacies right after the text was agreed on 4 March 2023 (Chilean and
-         Belgian foreign ministries); PrepCom-2: Co-Chairs' closing statement; China,
-         16 January 2026: letter to the UN Secretary-General (Chinese foreign ministry);
-         joint bid, 6 November 2026: joint statement. -->
+    <!-- Timeline sources: Chilean and Belgian foreign ministries (March 2023), PrepCom-2 Co-Chairs' closing statement, Chinese foreign ministry (16 January 2026), joint statement (6 November 2026) -->
     <ol class="gl-sec-tl gl-reveal gl-full" style="--n: 6">
       <li style="--i: 0"><span class="gl-sec-mk gl-sec-mk-dot" aria-hidden="true"></span><span class="gl-sec-when"><b>Чили и Бельгия</b>Март 2023 года</span><span class="gl-sec-what">Чили и Бельгия по отдельности выдвигают свои кандидатуры: Вальпараисо и Брюссель</span></li>
       <li style="--i: 1"><span class="gl-sec-mk gl-sec-mk-prepcom" aria-hidden="true"></span><span class="gl-sec-when"><b>PrepCom-2</b>Август 2025 года</span><span class="gl-sec-what">PrepCom официально предлагает подавать заявки</span></li>
@@ -381,9 +346,7 @@
       <li style="--i: 5"><span class="gl-sec-mk gl-sec-mk-cop" aria-hidden="true"></span><span class="gl-sec-when"><b>CoP-1</b>Январь 2027 года</span><span class="gl-sec-what">CoP-1 принимает решение о месте пребывания</span></li>
     </ol>
     <p class="gl-lead gl-reveal gl-sec-txt">Сейчас рассматриваются две заявки: совместная заявка Бельгии и Чили, согласно которой секретариат разместится в Вальпараисо, а информационно-координационный механизм в Брюсселе, и заявка Китая, согласно которой и то, и другое будет находиться в Сямыне.</p>
-    <!-- Map of the three candidate cities (img/bids_map.svg: land from geo/land-low.js,
-         equirectangular, 72N to 56S). Pins in % of the map: x = (lon + 180) / 360,
-         y = (72 - lat) / 128. The dashed line joins the two cities of the joint bid. -->
+    <!-- Map of the candidate cities. Pins in % of the map: x = (lon + 180) / 360, y = (72 - lat) / 128 -->
     <figure class="gl-map gl-reveal gl-full" aria-label="Карта мира с тремя городами-кандидатами: Вальпараисо (Чили) и Брюссель (Бельгия), соединенные пунктирной линией совместной заявки, и Сямынь (Китай)">
       <img class="gl-map-bg" src="img/bids_map.svg" alt="">
       <svg class="gl-map-arc" viewBox="0 0 560 199" preserveAspectRatio="none" aria-hidden="true"><path d="M168.6,163.4 C175,90 220,40 286.8,32.9"/></svg>
@@ -395,7 +358,7 @@
     <p class="gl-small gl-map-hint gl-reveal">Нажмите на город, чтобы открыть исходную заявку, или на пунктирную линию, чтобы открыть совместное заявление Бельгии и Чили.</p>
   </div></section>
 
-  <!-- The Agreement and other organisations (IFBs): IO network (js/io_network.js, data/io_data.js) -->
+  <!-- The Agreement and other IFBs (js/io_network.js) -->
   <section class="gl-screen gl-tint gl-ifb" id="gl-ifb"><div class="gl-wide">
     <p class="gl-big gl-reveal gl-sec-txt">Соглашение БРПНЮ не единственный документ, действующий в открытом море. Еще одним ключевым вопросом станет соотношение Соглашения с существующими режимами, мандаты которых распространяются на районы за пределами действия национальной юрисдикции, то есть с так называемыми соответствующими правовыми актами и рамочными документами и профильными органами глобального, регионального, субрегионального и секторального уровней (IFB, англ. сокр.).</p>
     <p class="gl-lead gl-reveal">В статье <a href="https://doi.org/10.1016/j.marpol.2022.105372" target="_blank" rel="noopener">«Not ‘undermining’ who? Unpacking the emerging BBNJ regime complex»</a> Langlet и Vadrot (2023) выявляют соответствующие IFB и связывают их с элементами пакета на основе выступлений государств на переговорах. Представленная ниже сеть построена по их методике и охватывает все пять IGC и три сессии PrepCom:</p>
@@ -412,20 +375,18 @@
     <p class="gl-lead gl-reveal">CoP предстоит решить, как сотрудничать с этими IFB по таким вопросам, как морские охраняемые районы, оценки воздействия на окружающую среду, морские генетические ресурсы, наращивание потенциала и обмен данными через информационно-координационный механизм. И все это так, чтобы «не подрывать» их существующие мандаты, как предусмотрено пунктом 2 статьи 5 Соглашения.</p>
   </div></section>
 
-  <!-- CoP-1: closing line for all upcoming decisions, own section (white) -->
+  <!-- CoP-1 -->
   <section class="gl-screen gl-cop1" id="gl-cop1"><div class="gl-wide">
     <p class="gl-big gl-reveal">Эти и многие другие вопросы будут рассматриваться на CoP-1 в январе 2027 года. Мы будем на месте в Нью-Йорке, чтобы <a href="https://twinpolitics.eu/category/blog/" target="_blank" rel="noopener">рассказывать о ходе CoP</a> и продолжать сбор данных.</p>
   </div></section>
 
-  <!-- Literature: our publications and the literature collection -->
+  <!-- Literature -->
   <section class="gl-screen gl-tint gl-lit-sec" id="gl-literature"><div class="gl-wide">
     <h2 class="gl-head gl-reveal">Публикации</h2>
     <p class="gl-lead gl-reveal">А пока вы можете ознакомиться со всеми нашими публикациями по БРПНЮ или изучить нашу подборку исследований о Соглашении БРПНЮ и переговорах по нему:</p>
-    <!-- publications left, literature collection card right; one column below 900px -->
     <div class="gl-lit-two">
       <div class="gl-lit-col gl-reveal">
-      <!-- BBNJ papers from the MARIPOLDATA and TwinPolitics publication pages, newest
-           first. The first six show; the rest open with the button (glance.js, pubsMore). -->
+      <!-- Our BBNJ papers, newest first (first six shown, rest behind the button) -->
       <div class="gl-pubs">
         <a class="gl-pub" href="https://doi.org/10.1093/ia/iiag120" target="_blank" rel="noopener"><span class="gl-pub-yr">2026</span><span class="gl-pub-t">Negotiating marine biodiversity science advice: a new epistemic order for areas beyond national jurisdiction?</span><span class="gl-pub-a">Fellinger &amp; Vadrot, <i>International Affairs</i></span></a>
         <a class="gl-pub" href="https://doi.org/10.1016/j.marpol.2026.107079" target="_blank" rel="noopener"><span class="gl-pub-yr">2026</span><span class="gl-pub-t">From data rationales to data infrastructure: Implications for the BBNJ clearing-house mechanism</span><span class="gl-pub-a">Lyu, Langlet-Uran&uuml;s &amp; Vadrot, <i>Marine Policy</i></span></a>
@@ -451,8 +412,7 @@
       </div>
       </div>
       <div class="gl-lit-col">
-      <!-- Literature card: a screenshot of literature.html (img/literature.jpg; retake it
-           if that page changes a lot) -->
+      <!-- Screenshot of literature.html (img/literature.jpg) -->
       <a class="gl-lit-card gl-reveal" href="literature.ru.html">
         <span class="gl-lit-shot"><img src="img/literature.jpg" alt="Предварительный просмотр подборки литературы по БРПНЮ" loading="lazy"></span>
         <span class="gl-lit-info">
@@ -558,10 +518,7 @@
     </details>
     <details class="gl-sources gl-cite">
       <summary>Как цитировать</summary>
-      <!-- APA 7th; the page changes over time, so APA asks for a retrieval date. [URL] to fill in once the page is live.
-           For now TwinPolitics as group author (Emil, 2026-11-27). Options kept for later:
-           (a) Hildebrand, E. W., &amp; Vadrot, A. B. M. (2026). <i>The BBNJ negotiations at a glance</i> [Interactive web page]. TwinPolitics, University of Vienna. Retrieved [Month Day, Year], from [URL]
-           (b) TwinPolitics, University of Vienna. (2026). <i>The BBNJ negotiations at a glance</i> [Interactive web page]. Retrieved [Month Day, Year], from [URL] -->
+      <!-- APA 7th. Fill in [URL] once the page is live -->
       <p lang="en-GB" dir="ltr">TwinPolitics. (2026). <i>The BBNJ negotiations at a glance</i> [Interactive web page]. University of Vienna. Retrieved [Month Day, Year], from [URL]</p>
     </details>
     <p class="gl-contact">С вопросами обращайтесь по адресам <a href="mailto:alice.vadrot@univie.ac.at">alice.vadrot@univie.ac.at</a> или <a href="mailto:env.powi@univie.ac.at">env.powi@univie.ac.at</a>.</p>
@@ -572,8 +529,7 @@
 
 </main>
 
-<!-- Order matters: libraries, maps and data first, then build.js (builds the
-     data parts of the page), then glance.js (globes and animations). -->
+<!-- Order matters: libraries, maps and data, then build.js, then glance.js -->
 <script src="vendor/d3-array.min.js"></script>
 <script src="vendor/d3-geo.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
@@ -593,7 +549,7 @@
 <script src="js/io_network.js"></script>
 <script src="js/glance.js"></script>
 <script src="js/langmenu.js"></script>
-<!-- Visit counts (GoatCounter, no cookies). Dashboard: https://bbnj.goatcounter.com -->
+<!-- Visit counts (GoatCounter, no cookies) -->
 <script data-goatcounter="https://bbnj.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>

@@ -1,18 +1,10 @@
-// glance.js: globes, scroll animations and clicks for the BBNJ page.
-// Map files come from geo/*.js (window.GL_GEO) so the page also works from
-// file://; the country card is drawn by build.js (window.GLANCE.renderCard).
-// Separate blocks, so one failing leaves the others working: the title globe,
-// the actors globe, clicks and scroll animations, the menu, in-page links and
-// the COP diagram.
+// glance.js: globes, scroll animations and clicks.
+// Each part is its own block, so one failing leaves the others working.
 // Check with `node --check js/glance.js` after edits.
 
-// ---- QUALITY: slow computers ---------------------------------------------------
-// Each globe times its own frames. When drawing one frame takes longer than
-// SLOW_MS a few times in a row, that globe switches to low quality for good:
-// pixel ratio 1 (fewer pixels to fill), no grid lines, and WHILE IT TURNS it
-// draws the coarse map files (geo/*-low.js, about a third of the points);
-// as soon as it stops, it is drawn once more in full detail. Fast computers
-// never notice; weak ones stay smooth instead of lagging.
+// ---- Quality on slow computers ------------------------------------------------
+// When frames keep taking longer than SLOW_MS, a globe switches to low quality:
+// pixel ratio 1, no grid, and the coarse map files (geo/*-low.js) while it turns.
 var GL_QUALITY = { SLOW_MS: 22, STRIKES: 3, DPR_MAX: 1.5 };
 function glQuality() {
   var q = { low: false, strikes: 0 };
@@ -26,18 +18,10 @@ function glQuality() {
   return q;
 }
 
-// ---- Hero globe ("rising planet") -------------------------------------------
-// Own block: if d3 or the map files are missing, or anything here fails, only
-// the globe is missing; the scroll animations below still run.
-// Drawn on a canvas with d3-geo (vendor/): sphere in the national waters
-// colour, the high seas (geo/highseas-mid.js, Marine Regions) and land
-// (geo/land-mid.js) on top. Both are simplified copies (see geo/README.txt)
-// so a frame draws quickly.
-// Drag to turn it, like the actors globe: the surface follows the pointer and
-// glides on a little after letting go. No zoom (no wheel, pinch or buttons).
-// On touch screens vertical swipes still scroll the page (touch-action: pan-y),
-// so a sideways swipe turns it. It does NOT spin by itself; drawn at most once
-// per animation frame, nothing runs while it is still.
+// ---- Hero globe ----------------------------------------------------------------
+// Canvas with d3-geo: national waters as the sphere, high seas and land on top.
+// Drag to turn (glides on after letting go); no zoom, no auto-spin. On touch
+// screens vertical swipes still scroll the page.
 (function () {
   'use strict';
   var d3 = window.d3, topo = window.topojson;
@@ -57,7 +41,7 @@ function glQuality() {
     canvas.__glGlobe = true;
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
-    // precision 0: no adaptive resampling (the shapes are dense enough), much faster
+    // precision 0: no resampling, much faster
     var proj = d3.geoOrthographic().clipAngle(90).precision(0).rotate([BASE[0], BASE[1], 0]);
     var path = d3.geoPath(proj, ctx);
     var grat = d3.geoGraticule10();
@@ -88,22 +72,16 @@ function glQuality() {
       var h = coarse ? hsLow : hs, l = coarse ? landLow : land;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, size, size);
-      // national waters as the base, the high seas on top; without the map
-      // file the whole sphere is high seas blue
+      // national waters as the base, high seas on top
       ctx.beginPath(); path(sphere); ctx.fillStyle = h ? COL.nat : COL.abnj; ctx.fill();
       if (h) {
-        // 'evenodd': the island EEZs are holes in the high seas shapes. With the
-        // default 'nonzero' rule a hole was now and then filled in when the
-        // outer shape was cut at the rim of the globe (a ring turned the
-        // wrong way), so the island EEZs flickered while the globe turned
+        // 'evenodd': island EEZs are holes; 'nonzero' sometimes filled them at the rim
         ctx.beginPath(); path(h);
         ctx.fillStyle = COL.abnj; ctx.fill('evenodd');
-        // a thin outline in the same colour keeps narrow strips of high seas
-        // at least a pixel wide, so they do not flicker while the globe turns
+        // a thin outline keeps narrow strips of high seas from flickering
         ctx.strokeStyle = COL.abnj; ctx.lineWidth = 0.8; ctx.lineJoin = 'round'; ctx.stroke();
       }
-      // The grid has few points, so it needs resampling to curve near the rim
-      // (without it the lines are drawn as straight chords at the edges)
+      // the grid needs resampling to curve near the rim
       if (!q.low) {
         proj.precision(0.3);
         ctx.beginPath(); path(grat); ctx.strokeStyle = COL.grat; ctx.lineWidth = 0.6; ctx.stroke();
@@ -114,7 +92,7 @@ function glQuality() {
         ctx.fillStyle = COL.land; ctx.fill('evenodd');      // same for lakes
         ctx.strokeStyle = COL.landLine; ctx.lineWidth = 0.5; ctx.stroke();
       }
-      // soft light from the upper left, darker towards the rim (made once per size)
+      // soft light from the upper left (made once per size)
       if (!shade) {
         shade = ctx.createRadialGradient(size * 0.36, size * 0.3, size * 0.05, size / 2, size / 2, size / 2);
         shade.addColorStop(0, 'rgba(255,255,255,0.20)');
@@ -127,7 +105,7 @@ function glQuality() {
       if (land && !coarse && q.time(performance.now() - t0)) resize();
     }
 
-    // One frame: glide on after a drag (slowing down), draw, stop when still
+    // One frame: glide, draw, stop when still
     function frame() {
       raf = 0;
       var more = false;
@@ -142,7 +120,7 @@ function glQuality() {
     }
     function kick() { if (!raf) raf = window.requestAnimationFrame(frame); }
 
-    // ---- pointer: drag and glide (one pointer only; no zoom)
+    // ---- pointer: drag and glide
     var drag = null, last = null;
     canvas.style.cursor = 'grab';
     canvas.addEventListener('pointerdown', function (e) {
@@ -178,7 +156,7 @@ function glQuality() {
     window.addEventListener('resize', refresh);
     if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(canvas);
 
-    // map files (geo/*.js); without them the globe is a plain blue sphere
+    // without the map files the globe is a plain blue sphere
     var G = window.GL_GEO || {};
     try {
       if (G.highseas) hs = topo.feature(G.highseas, G.highseas.objects.highseas);
@@ -197,24 +175,11 @@ function glQuality() {
   else scanGlobe();
 })();
 
-// ---- Actors globe ----------------------------------------------------------
-// Own block, like the hero globe. d3-geo on a canvas; country shapes from
-// geo/countries-mid.js (world-atlas countries-50m, simplified), data per
-// country from data/glance_data.js (web_countries() in data_cleaning.R). Countries too small
-// for the map get a dot (point from the lookup table, or the centre of their
-// largest island when the shape is under a few pixels).
-//   - drag to turn; it glides on a little after letting go;
-//   - zoom with the mouse wheel, the +/- buttons or a trackpad pinch (ctrl +
-//     wheel); the wheel always zooms (never scrolls the page) over the globe.
-//     Every zoom eases towards a target (kT), smooth like the glide after a drag;
-//   - click a country: the globe flies there and zooms in and the card beside
-//     it shows the country (build.js: GLANCE.renderCard); clicking the same
-//     country again deselects it and zooms back out;
-//   - double click: zooms back out (the selection stays as it was before the
-//     double click);
-//   - colour, toggle 'Colour by': 'pkg' flat colour of the main package element,
-//     'n' total statements on one light to dark ramp (GLANCE.statCol in build.js,
-//     so the legend matches).
+// ---- Actors globe --------------------------------------------------------------
+// Country shapes from geo/countries-mid.js, data from data/glance_data.js. Small
+// states get a dot. Drag to turn, zoom with wheel, pinch or +/-, click a country
+// to fly there and show its card (build.js: GLANCE.renderCard), click again or
+// double click to zoom out.
 (function () {
   'use strict';
   var d3 = window.d3, topo = window.topojson;
@@ -227,13 +192,9 @@ function glQuality() {
 
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function wrap(a) { return ((a + 180) % 360 + 360) % 360 - 180; }
-  // Simplifying the map files collapsed some small outlines to a line or a
-  // point (in the coarse file: Andorra, Netherlands, Timor-Leste, Oman). d3's
-  // clipping at the rim of the globe can read such a zero-area ring as 'the
-  // whole world', so at some angles it flooded the globe for a frame (the dark
-  // flash while turning). Rings with fewer than three distinct points or no
-  // area are dropped here; a polygon that has become inside out (more than half
-  // the sphere) is turned the right way round.
+  // Simplifying the maps collapsed some outlines to a line or point, which d3's
+  // clipping can read as the whole world (a dark flash while turning). Drop such
+  // rings and turn inside-out polygons round.
   function fixRings(fs) {
     function ok(ring) {
       var seen = {}, n = 0;
@@ -272,9 +233,7 @@ function glQuality() {
       maxLog.nat = Math.max(maxLog.nat, Math.log((r.n || 0) + 1));
       maxLog.grp = Math.max(maxLog.grp, Math.log((r.ng || r.n || 0) + 1));
     });
-    // "Count": 'nat' national capacity only, 'grp' including group statements.
-    // A country with no statements in the current count is drawn grey but can
-    // still be hovered and clicked (name and card).
+    // scope: 'nat' national capacity only, 'grp' including blocs
     var scope = 'grp';                                  // country blocs on by default
     var on = root.querySelector('.gl-g-scope .is-active');
     if (on && on.getAttribute('data-scope') === 'nat') scope = 'nat';
@@ -286,8 +245,7 @@ function glQuality() {
     if (onV) view = onV.getAttribute('data-view') || 'pkg';
     var ratCols = GL.ratCols || { rat: '#1d3f6e', sig: '#e2c48f' };
     function ratOf(r) { return !r ? null : (r.rat ? 'rat' : (r.sig ? 'sig' : null)); }
-    // drawn at all (and as a dot when tiny): in the ratification view every signatory,
-    // otherwise every country with statements in the current count
+    // drawn: every signatory in the ratification view, otherwise every country with statements
     function shown(r) { return view === 'rat' ? !!ratOf(r) : !!val(r); }
 
     var proj = d3.geoOrthographic().clipAngle(90).precision(0);
@@ -366,10 +324,9 @@ function glQuality() {
         ctx.strokeStyle = d === sel ? '#002F62' : (d === hover ? '#006AB4' : '#ffffff');
         ctx.stroke();
       });
-      // watermark: the maker's name on Bouvet Island (not in the 50m map, so a
-      // small speck is drawn there too); faint, not hoverable or clickable
+      // watermark on Bouvet Island (not in the 50m map, so a speck is drawn too)
       if (visible(BOUVET)) {
-        // size and opacity grow with zoom: almost invisible at k = 1
+        // grows with zoom: almost invisible at k = 1
         var bxy = proj(BOUVET), zt = Math.min(1, (k - 1) / 4);
         var fs = 5.5 + zt * 4, al = 0.07 + zt * 0.13;
         ctx.beginPath(); ctx.arc(bxy[0], bxy[1], 0.8 + zt * 0.8, 0, 2 * Math.PI);
@@ -383,7 +340,7 @@ function glQuality() {
       if (feats.length && !coarse && q.time(performance.now() - t0)) resize();
     }
 
-    // one loop for glide, fly and zoom animations; idle when nothing moves
+    // one loop for glide, fly and zoom; idle when nothing moves
     var lastTs = null;
     function loop(ts) {
       raf = 0;
@@ -423,7 +380,7 @@ function glQuality() {
     }
     function zoomTo(k1) { anim = null; kT = Math.max(KMIN, Math.min(KMAX, k1)); kick(); }
 
-    // what is under the pointer: a dot first (they are small), then a shape
+    // under the pointer: dots first, then shapes
     function pick(x, y) {
       var best = null, bd = 9;
       dots.forEach(function (d) {
@@ -551,8 +508,7 @@ function glQuality() {
     canvas.addEventListener('pointerup', up);
     canvas.addEventListener('pointercancel', up);
     canvas.addEventListener('pointerleave', function () { if (hover) { hover = null; kick(); } showTip(null); });
-    // mouse wheel and trackpad pinch (ctrl + wheel) always zoom the globe; the
-    // page does not scroll while the pointer is over it
+    // wheel and pinch zoom the globe; the page does not scroll over it
     canvas.addEventListener('wheel', function (e) {
       var dy = e.deltaY;
       if (e.deltaMode === 1) dy *= 33;                       // lines (Firefox) to pixels
@@ -560,7 +516,7 @@ function glQuality() {
       e.preventDefault();
       if (!dy) return;
       if (anim) { kT = k; anim = null; }
-      // pinch deltas are small, so they get a stronger factor; one wheel notch is about x1.2
+      // pinch deltas are small: stronger factor; one wheel notch is about x1.2
       var f = e.ctrlKey ? 0.01 : 0.0018;
       kT = Math.max(KMIN, Math.min(KMAX, kT * Math.exp(-dy * f)));
       kick();
@@ -599,9 +555,8 @@ function glQuality() {
     var t = (window.GL_GEO || {}).countries;
     if (!t) { canvas.classList.add('is-ready'); return; }
     try {
-      // Antarctica (id 010) is broken in the simplified country files (only a
-      // sliver is left), so it is dropped there and drawn from the land layer
-      // instead (polygons wholly south of 55S), in the no-data grey.
+      // Antarctica is broken in the simplified country files: drawn from the land
+      // layer instead (polygons south of 55S), in the no-data grey.
       var noAnt = function (f) { return f.id !== '010'; };
       feats = fixRings(topo.feature(t, t.objects.countries).features.filter(noAnt));
       var land = (window.GL_GEO || {}).land;
@@ -647,26 +602,19 @@ function glQuality() {
   else scan();
 })();
 
-
-// ---- Clicks, reveal animations and the meeting overview --------------------
-// Content is only hidden once this block has added `gl-anim` to <html>. With
-// "reduce motion" switched on, or without IntersectionObserver, nothing is
-// hidden and the meeting overview shows its final state.
+// ---- Clicks, reveal animations and the meeting overview ----------------------
+// Content is only hidden once `gl-anim` is on <html>; with reduced motion nothing is.
 (function () {
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var anim = !reduce && ('IntersectionObserver' in window);
   if (anim) document.documentElement.classList.add('gl-anim');
 
-  function c01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function fmt(n) { return window.GLT ? window.GLT.fmt(n) : Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
-  // ---- Package cards ----------------------------------------------------------
-  // Start: the intro text left, the four cards right. Click a card: the cards move
-  // under the intro text on the left and the clicked package's text appears on the
-  // right where the cards were. Click another card to switch; click the open one
-  // again to go back. The move is animated (FLIP: measure, move, slide from the old
-  // place); with reduce motion it just jumps.
+  // ---- Package cards ------------------------------------------------------------
+  // Click a card: the cards move under the intro and its text shows on the right.
+  // Click it again to go back. Animated with FLIP; reduced motion just jumps.
   function flipMove(cards, change) {
     var first = cards.map(function (c) { return c.getBoundingClientRect(); });
     change();
@@ -718,7 +666,7 @@ function glQuality() {
     }
   });
 
-  // ---- Click pop-ups: one open at a time; a click outside or Esc closes ----------
+  // ---- Click pop-ups: one open at a time; click outside or Esc closes -----------
   function closePops(except) {
     document.querySelectorAll('.gl-shell .gl-pop.is-open').forEach(function (p) {
       if (p === except) return;
@@ -745,9 +693,7 @@ function glQuality() {
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePops(null); });
 
   // ---- Reveal and count up ------------------------------------------------------
-  // Runs both ways: an element that leaves the bottom of the screen (scrolling
-  // back up) is hidden again and its counters reset; one that leaves the top
-  // stays shown.
+  // Leaving the bottom of the screen resets an element; leaving the top keeps it.
   function counts(root) { return root.querySelectorAll('.gl-count[data-to]'); }
   function countUp(root) {
     counts(root).forEach(function (el) {
@@ -784,10 +730,8 @@ function glQuality() {
     });
   }
   if (anim) {
-    // Reveal by section: when a section comes into view, all its
-    // .gl-reveal elements fade in one after the other (STEP apart), so nothing in it
-    // stays hidden because the reader has not scrolled far enough. Leaving below
-    // resets the section so it plays again; leaving above shows everything.
+    // A section's .gl-reveal elements fade in one after the other when it comes
+    // into view.
     var STEP = 0.12, MAX_DELAY = 0.8;
     var revealsOf = function (sec) { return Array.prototype.slice.call(sec.querySelectorAll('.gl-reveal')); };
     var showSection = function (sec) {
@@ -824,7 +768,7 @@ function glQuality() {
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scanReveal);
     else scanReveal();
-    // safety net: anything in view still hidden 3 s after loading is shown
+    // safety net: anything still hidden in view after 3 s is shown
     window.addEventListener('load', function () {
       window.setTimeout(function () {
         document.querySelectorAll('.gl-shell .gl-reveal:not(.is-in)').forEach(function (el) {
@@ -835,12 +779,9 @@ function glQuality() {
     });
   }
 
-  // ---- The Agreement and the official meetings ------------------------------------
-  // Part one shows the Agreement big in its slot. A short scroll on (MO_GO px past
-  // the middle of the screen) sends it gliding down into its place in the row of
-  // meetings in part two (0.8 s, on its own). From 0.3 s into the glide, once the row
-  // is on screen, the IGCs (left) and PrepComs and COP-1 (right) pop in one after the
-  // other; scrolling back up past the slot hides them and it glides back up.
+  // ---- The Agreement and the official meetings ----------------------------------
+  // A short scroll past the slot sends the Agreement gliding into the row of
+  // meetings, which then pop in around it. Scrolling back up reverses it.
   var SLOT = 80, GAP = 26;                            // px per meeting at full size
   var AG_ROW = 0.62;                                  // Agreement size in the row, as a share of its full size
   var SQ_MID = 26;                                    // half the square: its centre within the .gl-meet box
@@ -873,8 +814,7 @@ function glQuality() {
     var n = P.sq.length, rowY = H / 2, ys = [], agY, u, sB, xs = [], agX = null;
 
     if (W < 640) {
-      // phones: no single row (it would be tiny). Rows of at most four meetings, with
-      // the Agreement on its own row between the IGCs and the PrepComs
+      // phones: rows of four, the Agreement on its own row between IGCs and PrepComs
       var PER = 4, RH = 122;   // room for the square, its label and year
       u = Math.min(1, (W - 8) / (PER * SLOT));
       sB = Math.min(AG_ROW, (W * 0.48) / AW);
@@ -912,15 +852,14 @@ function glQuality() {
       agY = rowY;
     }
 
-    // start (slot in part one) and end (row in part two), in the section's coordinates
+    // start and end positions, in the section's coordinates
     var rs = glRect(sec), ra = glRect(P.slot), rt = glRect(stage), z = rs.z;
     var ax = ra.left - rs.left + ra.width / 2, ay = ra.top - rs.top + ra.height / 2;
     var sA = Math.min(1.6, ra.height / AH, (ra.width || W) / AW);
     var ghost = P.slot.querySelector('.gl-mo-ghost');
     if (ghost) { ghost.style.width = Math.round(AW * sA) + 'px'; ghost.style.height = Math.round(AH * sA) + 'px'; }
     var bx = rt.left - rs.left + agX, by = rt.top - rs.top + agY;
-    // a short scroll past the slot sends it down: it glides to the row on its own
-    // (CSS transition, 0.8 s) rather than following the scroll; back up, it returns
+    // past the slot it glides down on its own (CSS transition) rather than following the scroll
     var yA = (ra.top + ra.height / 2) * z, mid = window.innerHeight / 2, past = mid - yA;   // screen pixels
     if (!anim) P.down = true;
     else if (!P.down && past > MO_GO) { P.down = true; P.tDown = Date.now(); setTimeout(update, MO_POP + 20); }
@@ -929,7 +868,7 @@ function glQuality() {
     P.agr.style.transform = 'translate(' + (cx - AW / 2).toFixed(1) + 'px,' + (cy - AH / 2).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
     sec.classList.toggle('is-down', !!P.down);
 
-    // the meetings start coming in while it is still gliding (MO_POP), once the row is on screen
+    // the meetings come in during the glide, once the row is on screen
     var rowOn = (rt.top + rowY) * z < window.innerHeight * 0.95;
     var shown = !anim || !!(P.down && Date.now() - P.tDown >= MO_POP && rowOn);
     if (P.down && !rowOn) setTimeout(update, 200);   // may land off screen: look again shortly
@@ -979,12 +918,8 @@ function glQuality() {
     document.addEventListener('scroll', function () { tip.style.display = 'none'; }, { passive: true, capture: true });
   }
 
-  // ---- Negotiation room: dots pop in on one canvas -------------------------------
-  // When the room comes into view the dots pop in left to right, the states first,
-  // the other actors from 0.5 s (each dot a short springy grow). Scrolled back out
-  // below the screen, it resets and plays again next time. One canvas, drawn frame
-  // by frame: smooth with ~200 dots and does not hold up scrolling. Reduced motion:
-  // drawn at once.
+  // ---- Negotiation room: dots pop in on one canvas ------------------------------
+  // States first, the other actors from 0.5 s. Resets when scrolled out below.
   function roomAnim(box) {
     var R = box.__room, cv = box.querySelector('.gl-room-canvas');
     if (!R || !cv) return;
@@ -1062,11 +997,8 @@ function glQuality() {
   else init();
 })();
 
-
-// ---- Menu -----------------------------------------------------------------------
-// The button opens and closes the panel; a click on a link, outside the panel or
-// Escape closes it. While scrolling, the section in the middle of the screen is
-// marked in the list (is-current).
+// ---- Menu ----------------------------------------------------------------------
+// Opens and closes the panel and marks the current section.
 (function () {
   'use strict';
   function init() {
@@ -1098,9 +1030,7 @@ function glQuality() {
     window.addEventListener('scroll', function () {
       if (!tick && !panel.hidden) { tick = true; window.requestAnimationFrame(mark); }
     }, { passive: true });
-    // phones: the button tucks away while scrolling down (it covered text at the right
-    // edge) and comes back on any scroll up
-    // (the whole top bar, language button included, tucks away together)
+    // phones: the top bar tucks away while scrolling down, back on scroll up
     var bar = nav.closest('.gl-topbar') || nav;
     var lpanel = bar.querySelector('.gl-langmenu-panel');
     var lastY = window.pageYOffset || 0;
@@ -1116,12 +1046,8 @@ function glQuality() {
   else init();
 })();
 
-
-// ---- In-page links glide ------------------------------------------------------------
-// Links to #ids on the page (menu, "at the bottom of this page") scroll smoothly. The
-// browser's own smooth scrolling covers a long page in a blink, so it read as a jump:
-// here the time grows with the distance (0.6 to 1.8 s), easing in and out. With
-// "reduce motion" switched on it jumps straight there.
+// ---- In-page links glide ------------------------------------------------------
+// Duration grows with distance (0.6 to 1.8 s); reduced motion jumps.
 (function () {
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1147,20 +1073,18 @@ function glQuality() {
     var id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
     if (!el) return;
     e.preventDefault();
-    if (el.tagName === 'DETAILS') el.open = true;      // a footer toggle (e.g. Sources) opens on arrival
+    if (el.tagName === 'DETAILS') el.open = true;   // a footer toggle opens on arrival
     glide(el.getBoundingClientRect().top + window.pageYOffset);
     if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + id);
   });
-  // a wheel or touch stops the glide, so the reader is never fought
+  // a wheel or touch stops the glide
   ['wheel', 'touchstart'].forEach(function (ev) {
     window.addEventListener(ev, function () { if (raf) { window.cancelAnimationFrame(raf); raf = 0; } }, { passive: true });
   });
 })();
 
-
-// ---- COP and the Agreement's bodies ------------------------------------------------
-// Click a body in the hub to show its text in the panel and mark its spoke. Clicking the
-// open body again, or anywhere outside the bodies and the text, goes back to the COP. Texts live in index.html (.gl-cop-info).
+// ---- CoP and the Agreement's bodies ------------------------------------------
+// Click a body to show its text; click it again or outside to go back.
 (function () {
   'use strict';
   try {
@@ -1181,8 +1105,7 @@ function glQuality() {
       Array.prototype.forEach.call(spokes, function (l) { l.classList.toggle('is-on', l.getAttribute('data-k') === k); });
       place();
     }
-    // phones: the bodies are a list and the text opens right under the tapped one
-    // (accordion); wider screens: the text stays in the side column
+    // phones: the text opens under the tapped body; wider screens: in the side column
     var panel = box.querySelector('.gl-cop-panel'), side = box.querySelector('.gl-cop-side');
     function place() {
       if (!panel || !side) return;
@@ -1198,7 +1121,7 @@ function glQuality() {
         show(k === cur && k !== 'cop' ? 'cop' : k);
       });
     });
-    // a click anywhere outside the bodies and the text goes back to the COP
+    // a click outside the bodies and the text goes back to the CoP
     document.addEventListener('click', function (ev) {
       if (cur === 'cop' || !ev.target.closest) return;
       if (ev.target.closest('.gl-cop-node, .gl-cop-panel')) return;
@@ -1208,71 +1131,8 @@ function glQuality() {
   } catch (err) { if (window.console) console.error('COP block', err); }
 })();
 
-// ---- Who chaired: cards that widen on hover ----------------------------------------
-// The open card is set here (class is-open), not by CSS :hover, so it does not jitter:
-// it opens at once, but only on a real pointer move (not when the cards move under a
-// still pointer while they widen).
-// The gap between cards keeps the open one open; leaving the row closes it. Keyboard
-// focus and taps open a card too.
-(function () {
-  'use strict';
-  try {
-    var rows = document.querySelectorAll('.gl-ch-row');
-    if (!rows.length) return;
-    // The topic text gets one fixed width: that of a card at its narrowest (another card
-    // open), so the words never re-wrap while the cards change width. Same numbers as the
-    // CSS: gap 14px, flex-grow 0.8 (others) and 1.9 (open), padding 18px, border 1px.
-    function textWidth() {
-      Array.prototype.forEach.call(rows, function (row) {
-        var n = row.children.length, w = row.clientWidth - 14 * (n - 1);
-        var narrow = w * 0.8 / (0.8 * (n - 1) + 1.9);
-        row.style.setProperty('--tw', Math.max(80, Math.floor(narrow - 2 * 18 - 2)) + 'px');
-      });
-    }
-    textWidth();
-    window.addEventListener('resize', textWidth);
-    Array.prototype.forEach.call(rows, function (row) {
-      var items = row.querySelectorAll('.gl-ch-item'), open = null, last = 0, px = -1, py = -1;
-      function set(it) {
-        if (it === open) return;
-        if (open) open.classList.remove('is-open');
-        open = it;
-        if (it) it.classList.add('is-open');
-        row.classList.toggle('has-open', !!it);
-        last = Date.now();
-      }
-      row.addEventListener('mousemove', function (e) {
-        // only a real move counts: while the cards widen the browser can send moves with
-        // the same position, and following those made the cards flick back and forth
-        if (e.clientX === px && e.clientY === py) return;
-        px = e.clientX; py = e.clientY;
-        var it = e.target && e.target.closest ? e.target.closest('.gl-ch-item') : null;
-        if (it && it.parentNode === row) set(it);        // over a gap: keep the open card
-      });
-      row.addEventListener('mouseleave', function () {
-        px = py = -1;
-        set(null);
-      });
-      Array.prototype.forEach.call(items, function (it) {
-        it.addEventListener('focus', function () { set(it); });
-        it.addEventListener('blur', function () { if (open === it && !row.matches(':hover')) set(null); });
-        // taps (no hover): open, or close when tapped again (a tap also focuses the card,
-        // which opens it just before this, so only close a card opened earlier)
-        it.addEventListener('pointerup', function (e) {
-          if (e.pointerType === 'mouse') return;
-          if (open === it && Date.now() - last > 350) set(null);
-          else set(it);
-        });
-      });
-    });
-  } catch (err) { if (window.console) console.error('chairs block', err); }
-})();
-
-
-// ---- Hero: room for the drag hint ------------------------------------------------
-// On wide screens the drag hint and key sit at the bottom of the hero, out of the flow
-// (absolute). A longer text (translations, taller Arabic lines) could run into them, so
-// the text keeps at least the hint's height plus a gap free below it.
+// ---- Hero: room for the drag hint ---------------------------------------------
+// Keeps the text clear of the hint and key at the bottom of the hero.
 (function () {
   'use strict';
   function fit() {

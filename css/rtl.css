@@ -1,11 +1,6 @@
-/* Right-to-left layout for the Arabic pages (index.ar.html, literature.ar.html;
-   linked by i18n/build_i18n.py, never by the English page).
-
-   html[dir="rtl"] already flips the text, the grids and the flex rows. This file
-   mirrors what glance.css places by hand (text alignment, left borders and
-   paddings, the hero globe, the hover boxes) and keeps the charts, globes and the
-   meeting row left to right: their axes and time run left to right in Arabic
-   publications too. Text inside them (labels, hover boxes) is still Arabic. */
+/* Right-to-left layout for the Arabic pages. dir="rtl" flips text, grids and flex
+   rows; this file mirrors what glance.css places by hand and keeps charts, globes
+   and the meeting row left to right. */
 
 /* ---- text alignment ---------------------------------------------------------- */
 [dir="rtl"] .gl-shell .gl-hero-text,
@@ -88,8 +83,6 @@
 @media (max-width: 900px) { [dir="rtl"] .gl-shell .gl-lit-shot { border-left: 0; } }
 [dir="rtl"] .gl-shell .gl-lit-two .gl-lit-shot { border-left: 0; }
 [dir="rtl"] .gl-shell .gl-sources ul { padding-left: 0; padding-right: 18px; }
-[dir="rtl"] .gl-shell .gl-prep-list { padding-left: 0; padding-right: 1.6em; }
-[dir="rtl"] .gl-shell .gl-prep-list li { padding-left: 0; padding-right: 0.3em; }
 [dir="rtl"] .gl-shell .gl-photo-credit::before { margin-right: 0; margin-left: 6px; }
 [dir="rtl"] .gl-shell .gl-g-lens-lbl { margin-right: 0; margin-left: 10px; }
 [dir="rtl"] .gl-shell .gl-pop-box { left: auto; right: 0; }

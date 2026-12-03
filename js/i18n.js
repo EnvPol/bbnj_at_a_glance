@@ -1,15 +1,7 @@
-// i18n.js: words, numbers, dates and names for the language versions of the page.
-//
-// The English page has no language file: every helper below then returns the
-// English it was given. A translated page (index.fr.html etc., written by
-// i18n/build_i18n.py) loads js/lang/<code>.js first, which sets
-// window.GL_I18N from i18n/<code>.json:
-//   t:         sentences the scripts write, keyed by their English text
-//   p:         the same for sentences with a count (plural forms by Intl.PluralRules)
-//   names:     names from the data (agenda items, organisations, blocs), keyed by English
-//   countries: country names by ISO 3166 alpha-2 code (UN short names)
-//   date:      month names and date patterns
-// Plain ES5. Check with `node --check js/i18n.js`.
+// i18n.js: words, numbers, dates and names for the language versions.
+// On the English page every helper returns the English it was given. Translated
+// pages load js/lang/<code>.js first, which sets window.GL_I18N (from i18n/<code>.json).
+// Check with `node --check js/i18n.js`.
 (function () {
   'use strict';
   var L = window.GL_I18N || {};

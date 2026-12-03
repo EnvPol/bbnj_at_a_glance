@@ -1,19 +1,9 @@
-// io_network.js: the IO network in the IFB section. Which international
-// organisations states mentioned, linked to the package elements (IGCs) or the
-// agenda items (PrepComs) they mentioned them under. Data: window.IO_DATA
-// (data/io_data.js, written by data_cleaning.R from ../io_network/output).
+// io_network.js: which IFBs states mentioned, linked to the package elements
+// (IGCs) or agenda items (PrepComs) they mentioned them under. Data: data/io_data.js.
 //
-// Layout: ForceAtlas2 in LinLog mode (vendor/graphology-fa2.min.js, window.IOGraph),
-// settled with a fixed seed, so the picture is the same on every load.
-// Live (always on): a d3-force simulation (vendor/d3-force.min.js,
-// window.IOForce) starts from the ForceAtlas2 layout; dots can be dragged, the
-// network flexes and settles again in (nearly) the same shape: each dot is pulled
-// back to its static place and links keep their static length.
-// Readability: only the topN most mentioned IOs, the topItems most linked PrepCom
-// items (all their links are drawn; minLink can raise the bar); light, curved lines. Colours: IOs one colour in both views, packages in their
-// colours (cross-cutting grey), PrepCom items in the PrepCom colour.
-//
-// Plain ES5. Check with `node --check js/io_network.js`.
+// Layout: ForceAtlas2 (LinLog) with a fixed seed, so it is the same on every load.
+// A d3-force simulation then keeps it live: dots can be dragged and settle back.
+// Check with `node --check js/io_network.js`.
 (function () {
   'use strict';
 
@@ -22,24 +12,21 @@
   if (!box) return;
   if (!D || !LIB) { box.parentNode.parentNode.hidden = true; return; }
 
-  // ---- Settings (tweak here) ----------------------------------------------------
+  // ---- Settings ------------------------------------------------------------------
   var IO_CFG = {
     minN: { igc: 3, prepcom: 2 },      // IOs with fewer statements are never drawn
     topN: { igc: 20, prepcom: 20 },    // only the N most mentioned IOs
     topItems: { igc: 5, prepcom: 8 },  // only the N most linked items (PrepComs: agenda items)
-    minLink: 1,                        // links with fewer statements are not drawn (1: all links; Emil 2026-11-20)
+    minLink: 1,   // links with fewer statements are not drawn
     curve: 0.18,                       // bend of the lines (0: straight)
-    selMax: 30, selPow: 0.7,           // sizes when something is selected; 0.5 = area in proportion to mentions, 0.7 exaggerates a little (Emil)
-    // 'direct': one scale for every selection (the strongest link in the view gets the
-    // maximum), so 1 mention always looks small; 'relative': each selection's own
-    // strongest link gets the maximum
+    selMax: 30, selPow: 0.7,   // sizes when something is selected (selPow 0.5 = area in proportion; higher exaggerates)
+    // 'direct': one scale for every selection; 'relative': each selection's own maximum
     selScale: 'direct',
     sizeMs: 650,                       // how long the dots take to change size
     iterations: 1500,                  // ForceAtlas2 rounds before the first drawing
     seed: 7,
     fa2: { linLogMode: true, gravity: 0.6, scalingRatio: 4 },
-    // live: every dot is pulled back towards its place in the static layout (home),
-    // and links keep their static length, so live settles in the same shape
+    // live: dots are pulled back to their static place and links keep their length
     live: { home: 0.12, link: 0.3, charge: -25 },
     W: 1000, H: 600, pad: 50
   };
@@ -60,19 +47,9 @@
   };
   var NS = 'http://www.w3.org/2000/svg';
   var tip = document.getElementById('gl-io-tip');
-  var state = { mode: 'igc', live: true, sel: { igc: null, prepcom: null } };   // always live; sel: shown package/item
-  // shorter button labels for the PrepCom agenda items (display only)
-  var ITEM_SHORT = {
-    'Cooperation with relevant legal instruments, frameworks and bodies': 'Cooperation with IFBs',
-    'Capacity-building and transfer of marine technology committee': 'CB&TMT committee',
-    'Implementation and compliance committee': 'Compliance committee',
-    'Access and benefit-sharing committee': 'ABS committee',
-    'Rules of procedure of the CoP': 'CoP rules of procedure',
-    'Scientific and technical body': 'Scientific and technical body'
-  };
+  var state = { mode: 'igc', live: true, sel: { igc: null, prepcom: null } };   // sel: the selected package/item per view
   var cache = {}, sim = null, K = 1;
-  // drawing size: the wide layout, or on phones the width it is shown at (taller), so
-  // labels keep a readable size; K scales the dots with it
+  // drawing size: wide layout, or on phones the shown width (K scales the dots)
   function geom() {
     var bw = box.clientWidth || 1000;
     // padX leaves room for the labels beside the outermost dots
@@ -80,7 +57,7 @@
     return { W: 1000, H: 600, k: 1, pad: 50, padX: 50 };
   }
 
-  // a package circle too small for its name (name then drawn below it, in navy)
+  // a package circle too small for its name (name drawn below it)
   function pkgOut(n) { return n.size < 20 || (n.ptw > 0 && n.ptw > 2 * n.size - 8); }
   function svgEl(tag, attrs, parent) {
     var e = document.createElementNS(NS, tag);
@@ -231,8 +208,7 @@
       }, gl);
       return { el: e, l: l };
     });
-    // wide invisible strip along each line; only the lines of the selected node take
-    // the pointer, and hovering one shows the same pair card as hovering its node
+    // invisible strip along each line; only the selected node's lines take the pointer
     lines.forEach(function (x) {
       var e = x.hit = svgEl('path', { d: edgePath(x.l), fill: 'none', stroke: 'transparent',
         'stroke-width': 12, 'class': 'gl-io-hit' }, gl);
@@ -250,10 +226,8 @@
     });
 
     var groups = [], dragging = null;
-    // touch: the mouse events a browser fakes after a tap (mouseenter, mouseleave) and
-    // touch pointerenter on the line strips are ignored, so the 'X statements link A to B'
-    // card no longer flashes up while a tap changes the selection; the tap itself
-    // (endDrag) shows the box (2026-11-27)
+    // touch: ignore the mouse events a browser fakes after a tap, so the link card
+    // does not flash up while a tap changes the selection
     var lastTouch = 0;
     svg.addEventListener('pointerdown', function (ev) { if (ev.pointerType !== 'mouse') lastTouch = Date.now(); }, true);
     function fromTouch() { return Date.now() - lastTouch < 1000; }
@@ -266,8 +240,7 @@
           var t = n.ptxt = svgEl('text', { 'class': 'gl-io-pkg' + (n.key === 'cci' ? ' is-cci' : ''), 'text-anchor': 'middle', 'dominant-baseline': 'central' }, el);
           t.textContent = PKG_SHORT[n.key] || n.label;
           if ((PKG_SHORT[n.key] || '').length > 8) t.setAttribute('font-size', '13');
-          // translations: names longer than the English acronyms go below the circle when
-          // they do not fit inside it (measured once; the English page is unchanged)
+          // translations: names that do not fit inside the circle go below it
           if (LT.lang !== 'en') {
             try { n.ptw = t.getComputedTextLength(); } catch (e) { n.ptw = 0; }
             if (pkgOut(n)) { t.setAttribute('y', (n.size + 12).toFixed(1)); t.classList.add('is-out'); }
@@ -288,9 +261,8 @@
       }
       n.el = el;
       groups.push({ el: el, n: n });
-      // nothing selected: hovering previews that node (its links and sizes);
-      // something selected: the picture stays, the card shows only the link
-      // between the hovered node and the selected one (Emil, 2026-11-24)
+      // nothing selected: hovering previews that node; something selected: the card
+      // shows only the link between the hovered node and the selected one
       el.addEventListener('mouseenter', function () {
         if (dragging || fromTouch()) return;
         var sn = selNode();
@@ -354,8 +326,7 @@
       if (y + th > r.height - 4) y = r.height - 4 - th;
       tip.style.left = Math.max(4, x) + 'px'; tip.style.top = Math.max(4, y) + 'px'; tip.style.right = 'auto';
     }
-    // card for a hovered node while another is selected: how many statements link
-    // the two (an IO and a package/item); two packages/items have no link
+    // card for a hovered node while another is selected: statements linking the two
     var pairLine = null;
     function nm(n) { return n.item && igc ? (PKG_SHORT[n.key] || n.label) : n.label; }
     function pairTip(n, sn, ev) {
@@ -382,29 +353,22 @@
       tip.style.left = Math.max(4, x) + 'px'; tip.style.top = Math.max(4, y) + 'px'; tip.style.right = 'auto';
     }
     function pairOff() { if (pairLine) { pairLine.el.style.strokeOpacity = 0.5; pairLine = null; } }
-    function unfocus() {
-      lines.forEach(function (x) { x.el.style.opacity = ''; });
-      groups.forEach(function (x) { x.el.style.opacity = ''; if (x.n.lel) x.n.lel.style.opacity = ''; });
-      if (tip) tip.hidden = true;
-    }
-    // ---- Package/item buttons: show one element; IO dots sized by their mentions under it
+    // ---- Selection: sizes follow the mentions under the selected node
     function selNode() {
       var k = state.sel[mode];
       return k ? V.nodes.filter(function (n) { return n.id === k; })[0] || null : null;
     }
-    // sizes glide to their new values (easeInOut over IO_CFG.sizeMs); the live
-    // simulation follows so the dots make room as they grow
+    // sizes glide to their new values; the live simulation makes room
     var anim = null;
     function animateSizes() {
       var t0 = null, dur = IO_CFG.sizeMs, same = true;
       V.nodes.forEach(function (n) { if (n.to === undefined) n.to = n.size; if (n.to !== n.animTo) same = false; });
-      // already gliding to the same sizes (e.g. a click right after the hover preview): carry on
+      // already gliding to the same sizes: carry on
       if (anim && same) return;
       var moving = !!anim;
       V.nodes.forEach(function (n) { n.from = n.size; n.animTo = n.to; });
       if (anim) cancelAnimationFrame(anim);
-      // from rest: ease in and out; when changing course mid-way: ease out only, so it
-      // never slows down to a stop before setting off again
+      // from rest: ease in and out; changing course mid-way: ease out only
       function ease(t) {
         if (moving) return 1 - Math.pow(1 - t, 3);
         return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -429,10 +393,8 @@
       }
       anim = requestAnimationFrame(frame);
     }
-    // show one node (the clicked one, or `preview` while hovering). A package/item:
-    // the IOs are sized by their mentions under it. An IO: the packages/items are
-    // sized by its mentions under each. Exaggerated within the selection: the biggest
-    // gets the maximum size, the rest scale with selPow (closer to 1 = bigger differences).
+    // show one node (clicked, or `preview` while hovering): the nodes it links to are
+    // sized by their mentions, the biggest at the maximum
     function applySel(preview) {
       var sn = preview || selNode(), m = {}, maxM = 1, maxAll = 1;
       V.links.forEach(function (l) {
@@ -481,8 +443,7 @@
       var p = pt.matrixTransform(svg.getScreenCTM().inverse());
       return [Math.max(10, Math.min(IO_CFG.W - 10, p.x)), Math.max(10, Math.min(IO_CFG.H - 10, p.y))];
     }
-    // a press only becomes a drag after the pointer moves a few pixels, and the dot
-    // keeps its offset to the pointer (no jump); a press without moving is a click
+    // a press becomes a drag after a few pixels; without moving it is a click
     var press = null;
     function startDrag(ev, n) {
       ev.preventDefault();

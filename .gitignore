@@ -7,3 +7,6 @@ CLAUDE.md
 .Rproj.user/
 .Rhistory
 .RData
+
+# Python cache
+__pycache__/

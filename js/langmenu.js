@@ -1,8 +1,5 @@
-// ---- Language menu ---------------------------------------------------------------
-// The globe button beside the page menu (and top right on the literature page) opens
-// the list of language versions. A click anywhere else or Escape closes it. The click
-// listener runs in the capture phase, so opening the page menu (which stops its own
-// clicks from bubbling) also closes this one. Plain ES5, no dependencies.
+// ---- Language menu -------------------------------------------------------------
+// The globe button opens the list of languages; a click elsewhere or Escape closes it.
 (function () {
   'use strict';
   function init() {

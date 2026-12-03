@@ -1,6 +1,5 @@
-/* BBNJ negotiations at a glance. Everything is scoped under .gl-shell.
-   Animations only apply once glance.js has added `gl-anim` to <html>;
-   without it everything is visible. Not yet tuned for phones. */
+/* The BBNJ negotiations at a glance. Everything is scoped under .gl-shell.
+   Animations only apply once glance.js has added `gl-anim` to <html>. */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -49,8 +48,7 @@ a { color: #006AB4; }
   max-width: 820px;
   color: #002F62;
 }
-/* Body text: one size for every paragraph (the size of the intro numbers
-   sentence). Only explainer text (.gl-small, .gl-note) is smaller. */
+/* Body text: one size for every paragraph; explainers (.gl-small, .gl-note) are smaller */
 .gl-shell .gl-lead {
   margin: 0;
   font-size: clamp(17px, 1.35vw, 20px);
@@ -93,15 +91,9 @@ a { color: #006AB4; }
 .gl-shell .gl-small strong { color: #002F62; font-weight: 600; }
 .gl-shell .gl-note { font-size: 13px; color: #8a929a; }
 
-/* ---- Hero: "rising planet" ---------------------------------------------------
-   Slim banner: text on the left, the globe (canvas drawn by glance.js) cut off
-   at the right edge and slightly at the bottom. On narrow screens the globe
-   sits behind the text, lower and fainter. */
+/* ---- Hero: text on the left, the globe cut off at the right edge -------------- */
 .gl-shell .gl-hero {
-  /* text first (its own column, same left edge as the sections below), the globe a
-     fixed distance to its right. The globe has one size (set by the screen height),
-     so on laptops the window cuts off its right part and on big screens more of it
-     shows; it never crowds the text. */
+  /* text column first, the globe a fixed distance to its right (sized by screen height) */
   position: relative;
   overflow: hidden;
   min-height: min(92vh, 900px);
@@ -159,9 +151,7 @@ a { color: #006AB4; }
   .gl-shell .gl-hero .gl-cue { display: none; }
 }
 
-/* Credit line with small logos: a thin bar at the page's top left
-   corner, on the same row as the fixed Menu button; it scrolls away with the page
-   and pushes the title section down instead of overlapping it. */
+/* Credit line with logos at the top left; scrolls away with the page */
 .gl-shell .gl-credit-top {
   display: flex; align-items: center; gap: 16px;
   padding: 18px 150px 0 32px;   /* right: room for the Menu button */
@@ -189,8 +179,7 @@ a { color: #006AB4; }
   font-size: 14px; font-weight: 500; color: #2f6fae;
 }
 .gl-shell .gl-globe-arrow { flex-shrink: 0; }
-/* the arrow nudges towards the globe (right; down on phones, where the globe is
-   under the text). Only with animations on (gl-anim respects reduced motion) */
+/* the arrow nudges towards the globe (only with animations on) */
 .gl-anim .gl-shell .gl-globe-arrow { animation: gl-nudge 1.6s ease-in-out infinite; }
 @keyframes gl-nudge {
   0%, 100% { transform: translateX(0); }
@@ -204,8 +193,7 @@ a { color: #006AB4; }
   .gl-shell .gl-globe-arrow { transform: rotate(90deg); }
   .gl-anim .gl-shell .gl-globe-arrow { animation-name: gl-nudge-down; }
 }
-/* First sentence of the title text as a standfirst: navy, medium weight, a step
-   up in size, with more room above (from the title) and below (from the body) */
+/* standfirst: the first sentence of the title text */
 .gl-shell .gl-hero .gl-sub.gl-stand {
   color: #002F62; font-weight: 500; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.4;
   margin: 14px 0 8px; max-width: 560px;
@@ -215,8 +203,7 @@ a { color: #006AB4; }
 .gl-shell .gl-hs-n { color: #2f6fae; font-weight: 600; }
 /* The line with the 95% under the bar */
 .gl-shell .gl-vol { margin-top: 20px; }
-/* Earth's surface bar: same colours as the globe (land a shade darker than on the
-   globe so it shows on the grey background) */
+/* Earth's surface bar in the globe's colours (land a shade darker) */
 .gl-shell .gl-surf { width: 100%; max-width: 900px; }
 .gl-shell .gl-surf-bar { display: flex; height: 28px; border-radius: 3px; overflow: hidden; background: #e6ebf0; }
 .gl-shell .gl-surf-seg { display: block; height: 100%; width: var(--w); }
@@ -289,9 +276,7 @@ a { color: #006AB4; }
 .gl-shell .gl-key-dialogue { width: 14px; height: 4px; opacity: 0.9; background: #9486c8; }
 .gl-shell .gl-key-intersess { width: 14px; height: 4px; opacity: 0.9; background: #5ba4ae; }
 
-/* ---- Split layout: text left (left-aligned), visual right ----------------------
-   The text column keeps the same left edge in every split section; below 900px
-   the two columns stack, text first. */
+/* ---- Split layout: text left, visual right (stacked below 900px) ------------ */
 .gl-shell .gl-split {
   max-width: 1100px; margin: 0 auto;
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 64px; align-items: center;
@@ -376,8 +361,7 @@ a { color: #006AB4; }
 .gl-shell .gl-pkg-slot-l:empty { display: none; }
 .gl-shell .gl-pkg-slot-l { width: 100%; max-width: 520px; }
 .gl-shell .gl-pkg-sec.is-open .gl-pkg-hint { display: none; }
-/* "Read more" (Pew issue brief): an outlined button under the hint, or under the
-   cards once they have moved left; always there */
+/* "Read more" button under the hint, or under the cards once they have moved */
 .gl-shell .gl-pkg-more {
   display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
   padding: 10px 18px; border: 1px solid #b8c4d0; border-radius: 3px; background: #ffffff;
@@ -404,8 +388,7 @@ a { color: #006AB4; }
   
 }
 
-/* ---- Actors: globe left (legend under it), sentence, controls and card right ----
-   Sized so the globe and the whole country card fit on one laptop screen. */
+/* ---- Actors: globe left, sentence, controls and card right ------------------- */
 .gl-shell .gl-act.gl-globe { display: block; width: 100%; max-width: 1320px; margin: 0 auto; }   /* wider than the other sections so the globe can grow */
 .gl-shell .gl-act-left { align-items: center; }
 .gl-shell .gl-act .gl-g-wrap { width: 100%; max-width: min(800px, calc(100vh - 150px)); margin: 0 auto; }
@@ -444,7 +427,7 @@ a { color: #006AB4; }
   gap: 12px;
   text-align: left;
 }
-/* each card in its package colour, as on the globe (--pk set by build.js) */
+/* each card in its package colour (--pk set by build.js) */
 .gl-shell .gl-pkg { border-left: 4px solid var(--pk, #5cc79a); }
 .gl-shell .gl-pkg:hover { border-color: var(--pk, #5cc79a); }
 .gl-shell .gl-pkg.is-active { border-color: var(--pk, #5cc79a); background: #ffffff; background: color-mix(in srgb, var(--pk, #5cc79a) 14%, #ffffff); }
@@ -479,9 +462,6 @@ a { color: #006AB4; }
 
 /* ---- PrepCom bars ------------------------------------------------------------ */
 /* PrepComs: most discussed items as a numbered list (no counts) */
-.gl-shell .gl-prep-list { margin: 0; padding-left: 1.6em; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; color: #002F62; }
-.gl-shell .gl-prep-list li { padding-left: 0.3em; margin: 0 0 6px; }
-.gl-shell .gl-prep-list li::marker { color: #d98b4a; font-weight: 600; }
 .gl-shell .gl-bars { width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 12px; }
 .gl-shell .gl-bar-row {
   display: grid;
@@ -496,8 +476,7 @@ a { color: #006AB4; }
 .gl-shell .gl-bar-fill { height: 16px; background: #f0b27f; border-radius: 2px; transform-origin: left; }
 .gl-shell .gl-bar-n   { font-size: 13px; color: #8a929a; text-align: right; }
 
-/* ---- Actors globe and country card ----------------------------------------------
-   The globe is capped by the screen height, so globe and card fit on one screen. */
+/* ---- Actors globe and country card (globe capped by the screen height) ------- */
 .gl-shell .gl-actors { padding: 64px 24px; }
 
 .gl-shell .gl-globe { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -548,9 +527,7 @@ a { color: #006AB4; }
 .gl-shell .gl-g-ramp-wide { width: 160px; }
 .gl-shell .gl-g-ramp-lbl { color: #4a5560; }
 .gl-shell .gl-g-leg { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-/* all three legends sit in the same grid cell and only the shown one is visible, so
-   the legend always takes the height of the tallest and the globe never moves when
-   switching views */
+/* the legends share one grid cell, so the globe never moves when switching views */
 .gl-shell .gl-g-legend { display: grid; justify-items: center; align-items: start; }
 .gl-shell .gl-g-legend .gl-g-leg { grid-area: 1 / 1; visibility: hidden; }
 .gl-shell .gl-g-legend[data-view="rat"] .gl-g-leg-rat,
@@ -634,9 +611,7 @@ a { color: #006AB4; }
 .gl-shell .gl-logos img { height: 56px; width: auto; mix-blend-mode: multiply; }
 .gl-shell .gl-logos .gl-logo-erc { height: 72px; }
 
-/* ---- The Agreement and the official meetings ------------------------------------
-   glance.js places the Agreement and every meeting in .gl-mo-stage by absolute
-   coordinates; the moves are these transitions. */
+/* ---- The Agreement and the official meetings (placed by glance.js) ---------- */
 .gl-shell .gl-mo { position: relative; background: #f4f6f8; }
 .gl-shell .gl-mo-a { background: #ffffff; }   /* white then grey, in the page's alternation */
 .gl-shell .gl-mo-b { background: #f4f6f8; }
@@ -656,7 +631,7 @@ a { color: #006AB4; }
 .gl-shell .gl-mo .gl-row-legend { align-self: center; }
 .gl-anim .gl-shell .gl-mo-a .gl-mo-note { transition: opacity 0.3s ease; }
 .gl-anim .gl-shell .gl-mo.is-down .gl-mo-a .gl-mo-note { opacity: 0; }   /* goes as the Agreement leaves */
-/* part two's sentence and hint come in with the meetings, so the floating Agreement never covers text */
+/* part two's text comes in with the meetings, so the Agreement never covers it */
 .gl-anim .gl-shell .gl-mo-b .gl-mo-t,
 .gl-anim .gl-shell .gl-mo-b .gl-mo-sub,
 .gl-anim .gl-shell .gl-mo-b .gl-mo-note { opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease, transform 0.5s ease; }
@@ -784,9 +759,8 @@ a { color: #006AB4; }
 .gl-shell .gl-sources .gl-ack-names { margin-top: 6px; gap: 3px; }   /* field note takers, a short list inside the acknowledgements */   /* acknowledgements and citation: running text in a toggle like Sources */
 html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the Agreement starts in the row */
 
-/* ---- Menu ---------------------------------------------------------------
-   Fixed button top right; a small panel with the sections and the literature link. */
-/* in-page links glide with js (glance.js, last block); no CSS scroll-behavior, it fights the js */
+/* ---- Menu: fixed button top right, panel with the sections ------------------ */
+/* in-page links glide with JS (no CSS scroll-behavior, it fights the JS) */
 /* top bar: language button and menu button side by side, fixed top right */
 .gl-shell .gl-topbar { position: fixed; top: 16px; right: 16px; z-index: 60; display: flex; align-items: flex-start; gap: 8px; }
 .gl-shell .gl-menu { position: relative; }
@@ -821,9 +795,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
   font-size: 14px; font-weight: 500; color: #002F62; text-decoration: none;
 }
 .gl-shell .gl-menu-lit:hover { color: #006AB4; }
-/* language menu: a globe button with no text (findable without reading), left of the
-   menu button; the panel lists every language in its own script
-   (the same block on every language version, i18n/build_i18n.py; js/langmenu.js) */
+/* language menu: a globe button left of the menu button */
 .gl-shell .gl-langmenu { position: relative; }
 .gl-shell .gl-langmenu-btn {
   display: inline-flex; align-items: center; justify-content: center; padding: 9px;
@@ -894,7 +866,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 .gl-shell .gl-lit-two .gl-pubs-foot { justify-content: flex-start; }
 .gl-shell .gl-lit-two .gl-lit-card { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: none; margin-top: 0; }   /* flush with the top of the publications */
 .gl-shell .gl-lit-two .gl-lit-shot { height: 280px; border-right: 0; border-bottom: 1px solid #b8c4d0; }
-.gl-shell .gl-lit-two .gl-lit-shot img { width: 150%; max-width: none; height: auto; }   /* zoomed into the top left (filters and first entries) so it stays readable in the narrow column */
+.gl-shell .gl-lit-two .gl-lit-shot img { width: 150%; max-width: none; height: auto; }   /* zoomed into the top left so it stays readable in the narrow column */
 @media (max-width: 900px) {
   .gl-shell .gl-lit-two { grid-template-columns: minmax(0, 1fr); }
 }
@@ -914,9 +886,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 .gl-shell .gl-lit-two .gl-lit-shot { border-bottom: 0; border-top: 1px solid #b8c4d0; }
 .gl-shell .gl-lit-two .gl-lit-shot::after { display: none; }
 
-/* The credit bar lies over the top of the title section: the section
-   is pulled up under the bar, so the globe runs up to the top of the page behind it and
-   the Menu button, as before; the text gets the bar's height as extra top padding. */
+/* the hero is pulled up under the credit bar; its text gets the bar's height as padding */
 .gl-shell { --credit-h: 64px; }
 .gl-shell .gl-credit-top { position: relative; z-index: 3; height: var(--credit-h); box-sizing: border-box; padding-top: 0; background: transparent; pointer-events: none; }
 .gl-shell .gl-credit-top a { pointer-events: auto; }
@@ -928,10 +898,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
   .gl-shell .gl-hero-text { padding-top: 32px; }
 }
 
-/* ---- COP and the Agreement's bodies ------------------------------------
-   Hub and spokes in a square box: the COP in the middle, seven bodies around it, each
-   placed by left/top in % (centre of the node). Spokes are an SVG under the nodes.
-   Clicking a node shows its text in the panel on the right (glance.js, COP block). */
+/* ---- CoP and the Agreement's bodies: the CoP in the middle, bodies around it --- */
 .gl-shell .gl-cop {
   display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(32px, 4vw, 56px);
   align-items: center; width: 100%; margin: 0;   /* diagram gets three fifths, panel centred on it (wider oval diagram) */
@@ -943,8 +910,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 /* a faint orbit through all bodies; a spoke only shows for the selected body, in its colour */
 .gl-shell .gl-cop-orbit { fill: none; stroke: #a3b1c0; stroke-width: 1.2; stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; }
 .gl-shell .gl-cop-spoke { stroke: transparent; stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: stroke 0.25s ease; }
-/* Bodies: quiet white cards with a hairline border and a stripe in their colour on the
-   left (like the package cards); selected = a pale tint of the colour */
+/* bodies: white cards with a stripe in their colour; selected = a pale tint */
 .gl-shell .gl-cop-node {
   --c: #5b7a99;
   position: absolute; transform: translate(-50%, -50%);
@@ -968,7 +934,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 .gl-shell .gl-cop-node:hover { transform: translate(-50%, calc(-50% - 2px)); box-shadow: 0 6px 16px rgba(0, 47, 98, 0.10); }
 .gl-shell .gl-cop-node:focus-visible { outline: 2px solid #006AB4; outline-offset: 3px; }
 .gl-shell .gl-cop-node.is-active { background: #ffffff; background: color-mix(in srgb, var(--c) 12%, #ffffff); border-color: var(--c); }
-/* COP: a solid navy disc with a soft halo; the halo deepens when it is selected */
+/* CoP: a navy disc with a soft halo, deeper when selected */
 .gl-shell .gl-cop-centre {
   --c: #002F62; width: 17%; min-height: 0; aspect-ratio: 1 / 1; border-radius: 50%; padding: 0;
   justify-content: center; text-align: center; border: 0;
@@ -977,12 +943,10 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 }
 .gl-shell .gl-cop-centre:hover { transform: translate(-50%, -50%); box-shadow: 0 0 0 10px rgba(0, 47, 98, 0.10), 0 0 0 22px rgba(0, 47, 98, 0.05); }
 .gl-shell .gl-cop-centre.is-active { background: #002F62; box-shadow: 0 0 0 10px rgba(0, 47, 98, 0.10), 0 0 0 22px rgba(0, 47, 98, 0.05); }
-/* COP not selected (a body is open): white disc with a navy ring, so selected and not
-   selected read clearly apart (Emil, 2026-11-24) */
+/* CoP not selected: white disc with a navy ring */
 .gl-shell .gl-cop-centre:not(.is-active) { background: #ffffff; color: #002F62; box-shadow: inset 0 0 0 2px #002F62; }
 .gl-shell .gl-cop-centre:not(.is-active):hover { background: #eef2f7; box-shadow: inset 0 0 0 2px #002F62, 0 0 0 10px rgba(0, 47, 98, 0.06); }
-/* Wide screens: the diagram reaches 120px past the left text edge and grows, the boxes keep
-   their size: boxes and COP circle get smaller percentages of the bigger hub */
+/* wide screens: the diagram grows, the boxes keep their size */
 @media (min-width: 1400px) {
   .gl-shell .gl-cop-hub { width: calc(100% + 120px); max-width: 800px; margin-left: -120px; }
   .gl-shell .gl-cop-node { width: 19%; }
@@ -1009,58 +973,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
   .gl-shell .gl-cop-panel { min-height: 0; }
 }
 
-/* Placeholder block for a visual still to come */
-/* Who chaired: two rows of cards (package elements, cross-cutting issues). Each shows its
-   topic; on hover, focus or tap it widens, the others in the row shrink, and the names slide
-   in. Top edge in the package colour (--pk inline, as PKG_COLS in build.js), grey otherwise. */
-.gl-shell .gl-ch-rows { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 1100px; margin-top: 24px; }
-.gl-shell .gl-ch-row { display: flex; gap: 14px; }
-.gl-shell .gl-ch-item { --pk: #a3adb7; flex: 1 1 0; min-width: 0; box-sizing: border-box;
-  padding: 16px 18px; border-radius: 8px; background: #ffffff; border: 1px solid #e3e8ed; border-top: 4px solid var(--pk);
-  cursor: default; outline: none;
-  transition: flex-grow 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s, background-color 0.3s; }
-.gl-shell .gl-ch-item > b { display: block; font-size: 15.5px; font-weight: 600; line-height: 1.3; color: #002F62; }
-/* the count and the names share one spot: the count shows when closed, the names when open */
-.gl-shell .gl-ch-body { display: grid; margin-top: 8px; }
-.gl-shell .gl-ch-body > * { grid-area: 1 / 1; }
-.gl-shell .gl-ch-n { font-size: 13px; color: #8a929a; transition: opacity 0.2s; }
-.gl-shell .gl-ch-names { opacity: 0; transform: translateY(6px); transition: opacity 0.25s, transform 0.35s; }
-.gl-shell .gl-ch-names span { display: block; font-size: 15px; line-height: 1.4; color: #1f2a36; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.gl-shell .gl-ch-names span + span { margin-top: 4px; }
-.gl-shell .gl-ch-names em { font-style: normal; font-size: 13px; color: #8a929a; margin-left: 4px; }
-/* open: this card grows, the others shrink */
-/* open (class set by glance.js, not :hover, so it does not jitter) */
-.gl-shell .gl-ch-row.has-open .gl-ch-item { flex-grow: 0.8; }
-.gl-shell .gl-ch-row .gl-ch-item.is-open { flex-grow: 1.9; box-shadow: 0 6px 18px rgba(0, 47, 98, 0.10);
-  background: color-mix(in srgb, var(--pk) 8%, #ffffff); }
-.gl-shell .gl-ch-item.is-open .gl-ch-n { opacity: 0; }
-.gl-shell .gl-ch-item.is-open .gl-ch-names { opacity: 1; transform: none; transition-delay: 0.12s; }
-/* fixed height on wider screens, enough for a three-line topic and three names, so the
-   rows never change height and nothing below moves */
-@media (min-width: 761px) {
-  .gl-shell .gl-ch-item { height: 178px; overflow: hidden; }
-  /* the topic and the count keep one width (--tw, set by glance.js: a card at its
-     narrowest), so they do not re-wrap while the cards widen and narrow */
-  .gl-shell .gl-ch-item > b, .gl-shell .gl-ch-n { width: var(--tw, auto); }
-  .gl-shell .gl-ch-n { white-space: nowrap; }
-}
-@media (prefers-reduced-motion: reduce) { .gl-shell .gl-ch-item, .gl-shell .gl-ch-names, .gl-shell .gl-ch-n { transition: none; } }
-/* narrow screens: one card per line, tap to open (no widening) */
-@media (max-width: 760px) {
-  .gl-shell .gl-ch-row { flex-direction: column; }
-  .gl-shell .gl-ch-row.has-open .gl-ch-item, .gl-shell .gl-ch-row .gl-ch-item.is-open { flex-grow: 1; }
-  .gl-shell .gl-ch-names span { white-space: normal; }
-  .gl-shell .gl-ch-names { display: none; }
-  .gl-shell .gl-ch-item.is-open .gl-ch-names { display: block; }
-}
-.gl-shell .gl-chairs-hint { margin-top: 16px; }
 .gl-shell .gl-chairs-pc { margin-top: 24px; }
-@media (max-width: 1000px) { .gl-shell .gl-chairs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .gl-shell .gl-chairs-list { grid-template-columns: 1fr; } }
-.gl-shell .gl-placeholder {
-  display: flex; align-items: center; justify-content: center; min-height: 320px; margin: 8px 0 32px;
-  border: 2px dashed #b8c4d0; border-radius: 6px; color: #8a929a; font-size: 15px; text-align: center; padding: 24px;
-}
 /* note on the EU next to the key of the most active chart */
 .gl-shell .gl-active-eu { font-size: 13px; color: #6b737b; }
 
@@ -1077,10 +990,16 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 .gl-shell .gl-photo-credit { color: #8a929a; text-decoration: none; white-space: nowrap; }
 .gl-shell a.gl-photo-credit:hover { text-decoration: underline; }   /* only the credits that are links (ENB photos) */
 .gl-shell .gl-photo-credit::before { content: "\00b7"; margin-right: 6px; }
+/* phones: caption and credit on their own lines */
+@media (max-width: 560px) {
+  .gl-shell .gl-photo-cap { display: block; }
+  .gl-shell .gl-photo-cap > span, .gl-shell .gl-photo-credit { display: block; white-space: normal; }
+  .gl-shell .gl-photo-credit { margin-top: 2px; }
+  .gl-shell .gl-photo-credit::before { content: none; }
+}
 
 /* ---- The secretariat: timeline and map of the bids --------------------------- */
-/* secretariat timeline: announcements and the joint bid as small grey dots,
-   PrepComs as apricot dots, COP-1 as a dashed circle; equal spacing (--n points) */
+/* secretariat timeline: equal spacing (--n points) */
 .gl-shell .gl-sec-tl { position: relative; list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); width: 100%; }
 .gl-shell .gl-sec-tl::before { content: ""; position: absolute; left: 12px; right: calc(100% / var(--n, 4) - 12px); top: 11px; height: 2px; background: #d5dbe1; transform-origin: left center; }   /* ends at the last marker */
 .gl-shell .gl-sec-tl li { position: relative; display: flex; flex-direction: column; gap: 6px; padding-right: 16px; }
@@ -1092,8 +1011,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 .gl-shell .gl-sec-when { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: #8a929a; }
 .gl-shell .gl-sec-when b { font-size: 13px; font-weight: 600; color: #4a5560; }
 .gl-shell .gl-sec-what { font-size: 15px; font-weight: 600; color: #002F62; line-height: 1.35; }
-/* animation: the line draws left to right (1.6 s), the points pop in as it reaches them;
-   runs again when the timeline comes back into view (gl-reveal, glance.js) */
+/* the line draws left to right, the points pop in as it reaches them */
 .gl-anim .gl-shell .gl-sec-tl.gl-reveal { opacity: 1; transform: none; }
 .gl-anim .gl-shell .gl-sec-tl::before { transform: scaleX(0); transition: transform 0.3s ease; }
 .gl-anim .gl-shell .gl-sec-tl.is-in::before { transform: scaleX(1); transition: transform 1.6s cubic-bezier(0.45, 0, 0.2, 1); }
@@ -1155,8 +1073,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 .gl-shell .gl-room-top .gl-head { max-width: none; white-space: nowrap; }
 @media (max-width: 700px) { .gl-shell .gl-room-top .gl-head { white-space: normal; } }
 
-/* photos sit at text width in their own band, a tone apart from the white and grey
-   sections */
+/* photos at text width, in their own band */
 .gl-shell .gl-photo-inset { padding: 64px 24px 56px; background: #e9eef3; }
 .gl-shell .gl-photo-inset .gl-photo-cap, .gl-shell .gl-photo-inset .gl-photo-credit { color: #5f6872; }   /* darker caption on the band, for contrast */
 .gl-shell .gl-photo-inset .gl-photo-img { max-width: 1100px; height: clamp(240px, 40vw, 440px); margin: 0 auto; border-radius: 3px; }
@@ -1169,10 +1086,6 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 .gl-shell .gl-io-node.is-item { cursor: pointer; }
 .gl-shell .gl-io-node.is-sel circle { stroke: #002F62; stroke-width: 2; }
 .gl-shell .gl-io .gl-g-scope { position: static; }
-.gl-shell .gl-io-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: #4a5560; }
-.gl-shell .gl-io-legend[hidden] { display: none; }
-.gl-shell .gl-io-key { display: inline-flex; align-items: center; gap: 6px; }
-.gl-shell .gl-io-key i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .gl-shell .gl-io-wrap { position: relative; background: transparent; }   /* lives on the section background */
 .gl-shell .gl-io-svg { display: block; width: 100%; height: auto; overflow: visible; }   /* labels of the outermost dots may run into the page margin */
 .gl-shell .gl-io-node circle { transition: opacity .15s; }
@@ -1196,9 +1109,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 .gl-shell .gl-io-tip strong { font-weight: 500; color: #002F62; }
 .gl-shell .gl-io-tip-n { color: #8a929a; margin-bottom: 4px; }
 .gl-shell .gl-io-tip-more { color: #8a929a; }
-/* phones (the network is drawn at its shown width under 700 px): the box sits under the
-   graph instead of over it, so it never covers the dots (2026-11-27); the inline left/top
-   that io_network.js sets are overridden */
+/* phones: the hover box sits under the graph, not over the dots */
 @media (max-width: 699px) {
   .gl-shell .gl-io-tip { position: static; left: auto !important; top: auto !important; max-width: none;
     margin-top: 8px; background: #ffffff; }
@@ -1207,10 +1118,10 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 .gl-shell .gl-io-svg.is-live .gl-io-node { cursor: grab; }
 .gl-shell .gl-io-svg.is-live { touch-action: none; }
 
-/* ---- COP-1 band: closing line for all upcoming decisions (white, own section) ---- */
+/* ---- CoP-1 ---------------------------------------------------------------------- */
 .gl-shell .gl-screen.gl-cop1 { background: #ffffff; padding: 110px 24px; }
 
-/* ---- Phones (mobile pass 2026-11-20) ------------------------------------------ */
+/* ---- Phones ------------------------------------------------------------------- */
 .gl-shell { overflow-x: clip; }   /* the cropped hero globe made the page a few px wider than the screen */
 /* instructions: 'Hover ...' on mouse screens, 'Tap ...' on touch screens */
 .gl-shell .gl-tap { display: none; }
@@ -1228,16 +1139,16 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
   .gl-shell .gl-io-pkg { font-size: 12px; }
   .gl-shell .gl-io-item { font-size: 10.5px; }
 }
-/* growth chart: the staggered meeting labels collide on phones; the colour key explains the bands */
+/* growth chart: meeting labels collide on phones (the colour key explains the bands) */
 @media (max-width: 560px) {
   .gl-shell .gl-gr .gl-gr-mlbl, .gl-shell .gl-gr .gl-gr-conn { display: none; }
 }
-/* globe toggles on narrow phones: the label goes on its own line so all buttons fit */
+/* globe toggles on narrow phones: label on its own line */
 @media (max-width: 420px) {
   .gl-shell .gl-g-bar .gl-g-view, .gl-shell .gl-g-bar .gl-g-scope { flex-wrap: wrap; row-gap: 4px; }
   .gl-shell .gl-g-bar .gl-g-lens-lbl { flex-basis: 100%; width: auto; margin: 0 0 2px; }
 }
-/* COP diagram on phones: a tappable list; the text opens under the tapped body (glance.js) */
+/* CoP diagram on phones: a list, the text opens under the tapped body */
 @media (max-width: 560px) {
   .gl-shell .gl-cop { display: flex; flex-direction: column; gap: 14px; }
   .gl-shell .gl-cop-side { order: -1; gap: 0; }
@@ -1261,16 +1172,13 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
   .gl-shell .gl-cop-hint { margin-bottom: 4px; }
 }
 
-/* Laptop screens (Emil, 2026-11-26): the whole page at 90%, like browser zoom 90%.
-   Screens from 901 to 1600 px wide only, so phones and big monitors stay as they
-   are. Scripts divide pointer positions by the zoom (glZoom and glRect in build.js). */
+/* Laptop screens (901 to 1600 px): the whole page at 90%. Scripts divide pointer
+   positions by the zoom (glZoom and glRect in build.js). */
 @media (min-width: 901px) and (max-width: 1600px) {
   body { zoom: 0.9; }
 }
 
-/* Chairs and facilitators, static list (2026-11-27): two columns (package elements,
-   cross-cutting issues), each working group a thin stripe in its package colour with
-   the facilitators and their IGCs written out; no interaction */
+/* Chairs and facilitators: two columns, each working group a stripe in its package colour */
 .gl-shell .gl-cl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px;
   width: 100%; max-width: 1040px; margin-top: 28px; text-align: left; }
 .gl-shell .gl-cl-head { margin: 0 0 6px; font-size: 13px; font-weight: 500; letter-spacing: 0.02em;
@@ -1286,11 +1194,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
   .gl-shell .gl-cl-col + .gl-cl-col { margin-top: 22px; }
 }
 
-/* ---- Long words -----------------------------------------------------------------
-   Translations bring long words (German compounds, Russian terms) into narrow boxes:
-   cards, the CoP diagram, keys and captions. On the language versions they break with
-   a hyphen where the browser knows the language and, as a last resort, anywhere, so
-   no word runs out of its box. The English page only gets the last-resort break. */
+/* ---- Long words: translations hyphenate in narrow boxes, never overflow ------- */
 .gl-shell { overflow-wrap: break-word; }
 :root:not(:lang(en)) .gl-shell { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
 /* headings and running text keep whole words (only the last-resort break) */

@@ -1,9 +1,6 @@
-// literature.js: the list on literature.html, from window.LIT_DATA
-// (data/literature_data.js). Search (every word must match, accents ignored),
-// filters (package or theme, region, type, years), sort and
-// 25 entries per page, all in the browser. Abstracts open on click; they open
-// by themselves when the search words are found in them. Plain ES5. Check with
-// `node --check js/literature.js` after edits.
+// literature.js: the list on literature.html (data/literature_data.js).
+// Search (accents ignored), filters, sort and paging, all in the browser.
+// Check with `node --check js/literature.js`.
 (function () {
   'use strict';
   var L = window.LIT_DATA;
@@ -17,8 +14,7 @@
     if (m) m.hidden = false;
     return;
   }
-  // under the explainer: when the Scopus search was last run (LIT_DATA.search_date,
-  // LIT_SEARCH_DATE in data_cleaning.R)
+  // when the Scopus search was last run
   var upd = document.getElementById('lit-updated');
   if (upd && L && L.search_date) { upd.textContent = LT.t('Last run {date}', { date: LT.enDate(L.search_date) }); upd.hidden = false; }
   // Copy button for the search string under the explainer
@@ -60,8 +56,7 @@
   });
 
   // ---- filter options from the data (sorted; counts in brackets)
-  // multiselect: one checkbox per value; none ticked = All. Within a filter any ticked
-  // value matches (or), across filters all must match (and).
+  // multiselect: none ticked = all; any value within a filter, all filters together
   function fill(box, vals, order) {
     var c = {};
     vals.forEach(function (v) { if (v) c[v] = (c[v] || 0) + 1; });
