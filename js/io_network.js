@@ -34,7 +34,7 @@
   var PKG_COLS = {};
   var src = G.pkgCols || { mgr: '#3f6f9f', abmt: '#b9a3d6', eia: '#8cc7ad', cb: '#d8a865' };
   for (var pk in src) PKG_COLS[pk] = src[pk];
-  PKG_COLS.cci = '#b4b9bf';                       // cross-cutting: greyed out
+  PKG_COLS.cci = '#b98b82';                       // cross-cutting: muted clay
   // words and names in the page language (js/i18n.js)
   var LT = window.GLT || { t: function (s, v) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return v && v[k] !== undefined ? v[k] : m; }); },
     p: null, name: function (s) { return s; }, lang: 'en' };
@@ -59,6 +59,8 @@
 
   // a package circle too small for its name (name drawn below it)
   function pkgOut(n) { return n.size < 20 || (n.ptw > 0 && n.ptw > 2 * n.size - 8); }
+  // y of a name drawn below its circle (a two-line name moves down by half a line)
+  function pkgOutY(n) { return (n.size + 12 + (n.ptwo ? 7 : 0)).toFixed(1); }
   function svgEl(tag, attrs, parent) {
     var e = document.createElementNS(NS, tag);
     for (var k in attrs) e.setAttribute(k, attrs[k]);
@@ -209,6 +211,8 @@
       return { el: e, l: l };
     });
     // invisible strip along each line; only the selected node's lines take the pointer
+    // (touch screens: lines never take taps, only the nodes do)
+    var NO_HOVER = !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
     lines.forEach(function (x) {
       var e = x.hit = svgEl('path', { d: edgePath(x.l), fill: 'none', stroke: 'transparent',
         'stroke-width': 12, 'class': 'gl-io-hit' }, gl);
@@ -238,13 +242,27 @@
         n.circ = svgEl('circle', { r: n.size, fill: igc ? PKG_COLS[n.key] : COL.prepcom }, el);
         if (igc) {
           var t = n.ptxt = svgEl('text', { 'class': 'gl-io-pkg' + (n.key === 'cci' ? ' is-cci' : ''), 'text-anchor': 'middle', 'dominant-baseline': 'central' }, el);
-          t.textContent = PKG_SHORT[n.key] || n.label;
-          if ((PKG_SHORT[n.key] || '').length > 8) t.setAttribute('font-size', '13');
-          // translations: names that do not fit inside the circle go below it
-          if (LT.lang !== 'en') {
-            try { n.ptw = t.getComputedTextLength(); } catch (e) { n.ptw = 0; }
-            if (pkgOut(n)) { t.setAttribute('y', (n.size + 12).toFixed(1)); t.classList.add('is-out'); }
+          var pname = PKG_SHORT[n.key] || n.label;
+          var hy = pname.indexOf('-');
+          if (pname.length > 8 && hy > 0) {
+            // a long hyphenated name (Cross-cutting): two lines, broken after the hyphen
+            [pname.slice(0, hy + 1), pname.slice(hy + 1)].forEach(function (line, i) {
+              svgEl('tspan', { x: 0, dy: i ? '1.1em' : '-0.55em' }, t).textContent = line;
+            });
+            n.ptwo = true;
+          } else {
+            t.textContent = pname;
+            if (pname.length > 8) t.classList.add('is-long');
           }
+          // names that do not fit inside the circle go below it (in English only the
+          // two-line name is measured, so the short package names stay as they were)
+          if (LT.lang !== 'en' || n.ptwo) try {
+            n.ptw = 0;
+            var parts = t.querySelectorAll('tspan');
+            if (parts.length) for (var pi = 0; pi < parts.length; pi++) n.ptw = Math.max(n.ptw, parts[pi].getComputedTextLength());
+            else n.ptw = t.getComputedTextLength();
+          } catch (e) { n.ptw = 0; }
+          if (pkgOut(n)) { t.setAttribute('y', pkgOutY(n)); t.classList.add('is-out'); }
         } else {
           var tl = n.ltxt = svgEl('text', { 'class': 'gl-io-item', 'text-anchor': 'middle', y: n.size + 16 }, el);
           wrap(n.label, 22).forEach(function (line, i) {
@@ -383,7 +401,7 @@
           // a package circle too small for its name: name below it, in navy
           if (n.ptxt) {
             var small = pkgOut(n);
-            n.ptxt.setAttribute('y', small ? (n.size + 12).toFixed(1) : 0);
+            n.ptxt.setAttribute('y', small ? pkgOutY(n) : 0);
             n.ptxt.classList.toggle('is-out', small);
           }
         });
@@ -416,7 +434,7 @@
         x.el.style.opacity = sn ? (on ? 1 : 0.04) : '';
         x.el.style.strokeOpacity = on ? 0.5 : '';
         var cs = !preview && selNode();
-        x.hit.style.pointerEvents = cs && (x.l.t === cs || x.l.s === cs) ? 'stroke' : 'none';
+        x.hit.style.pointerEvents = cs && !NO_HOVER && (x.l.t === cs || x.l.s === cs) ? 'stroke' : 'none';
       });
       groups.forEach(function (x) {
         x.el.classList.toggle('is-sel', x.n === selNode());

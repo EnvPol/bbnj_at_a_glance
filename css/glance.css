@@ -1095,7 +1095,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
   paint-order: stroke; stroke: #f4f6f8; stroke-width: 3px; stroke-linejoin: round; }   /* halo in the section grey, readable on circles and lines */
 .gl-shell .gl-io-lblg { transition: opacity .15s; }
 .gl-shell .gl-io-pkg { font: 500 15px "Inter", sans-serif; fill: #ffffff; pointer-events: none; }
-.gl-shell .gl-io-pkg.is-cci { fill: #4a4f55; }
+.gl-shell .gl-io-pkg.is-long { font-size: 13px; }
 .gl-shell .gl-io-pkg.is-out { fill: #002F62; font-size: 12px; paint-order: stroke; stroke: #f4f6f8; stroke-width: 3px; }
 .gl-shell .gl-io-item { font: 500 12px "Inter", sans-serif; fill: #002F62; pointer-events: none; }
 .gl-shell .gl-io-node { cursor: default; }
@@ -1137,6 +1137,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
   .gl-shell .gl-act .gl-card { min-height: 0; }                  /* no tall empty card before a country is picked */
   .gl-shell .gl-io-lbl { font-size: 10.5px; }
   .gl-shell .gl-io-pkg { font-size: 12px; }
+  .gl-shell .gl-io-pkg.is-long { font-size: 11px; }
   .gl-shell .gl-io-item { font-size: 10.5px; }
 }
 /* growth chart: meeting labels collide on phones (the colour key explains the bands) */
@@ -1201,3 +1202,12 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 :root:not(:lang(en)) .gl-shell :is(h1, h2, h3, p, .gl-head, .gl-lead, .gl-sub, .gl-big, .gl-cop-panel) { -webkit-hyphens: manual; hyphens: manual; }
 /* the upcoming CoP's date is a month and year: longer in some languages, so there it may take two lines */
 :root:not(:lang(en)) .gl-shell .gl-meet-next .gl-meet-yr { white-space: normal; max-width: 76px; text-align: center; line-height: 1.3; }
+
+/* ---- Globes on phones: whole globe, swiped in every direction; the page scrolls from the margins beside it */
+@media (pointer: coarse) {
+  .gl-shell .gl-hero-canvas, .gl-shell .gl-g-canvas { touch-action: none; }
+}
+@media (max-width: 760px) {
+  .gl-shell .gl-hero-globe { left: auto; width: min(80vw, 440px); margin: 0 auto 40px; }
+  .gl-shell .gl-act .gl-g-wrap { max-width: min(80vw, 800px, calc(100vh - 150px)); }
+}

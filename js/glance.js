@@ -21,7 +21,7 @@ function glQuality() {
 // ---- Hero globe ----------------------------------------------------------------
 // Canvas with d3-geo: national waters as the sphere, high seas and land on top.
 // Drag to turn (glides on after letting go); no zoom, no auto-spin. On touch
-// screens vertical swipes still scroll the page.
+// screens the globe takes swipes in every direction (touch-action none in glance.css).
 (function () {
   'use strict';
   var d3 = window.d3, topo = window.topojson;
