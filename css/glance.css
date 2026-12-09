@@ -3,7 +3,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #ffffff; color: #002F62; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { margin: 0; background: #ffffff; color: #002F62; font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
 img, svg, canvas { max-width: 100%; }
 button, select { font: inherit; }
 a { color: #006AB4; }
@@ -13,7 +13,7 @@ a { color: #006AB4; }
 .gl-banner code { font-size: 13px; }
 
 .gl-shell {
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: #002F62;
   background: #ffffff;
   width: 100%;
@@ -40,7 +40,7 @@ a { color: #006AB4; }
 
 .gl-shell .gl-head {
   margin: 0;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: clamp(26px, 2.5vw, 34px);
   font-weight: 500;
   line-height: 1.08;
@@ -59,7 +59,7 @@ a { color: #006AB4; }
 }
 .gl-shell .gl-title {
   margin: 0;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: clamp(34px, 5vw, 54px);
   font-weight: 500;
   line-height: 1.05;
@@ -82,7 +82,7 @@ a { color: #006AB4; }
 }
 .gl-shell .gl-small {
   margin: 0;
-  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 15px;
   line-height: 1.6;
   color: #6b737b;
@@ -134,7 +134,7 @@ a { color: #006AB4; }
 .gl-shell .gl-hero-canvas.is-ready { opacity: 1; }
 .gl-shell .gl-hero-canvas.is-drag { cursor: grabbing; }
 .gl-shell .gl-hero-key { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #6b737b; margin-top: 18px; }   /* set apart from the text above */
-.gl-shell .gl-hero-sw { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+.gl-shell .gl-hero-sw { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex-shrink: 0; }   /* round (Emil, 2026-12-09) */
 .gl-shell .gl-hero-sw-abnj { background: #2f6fae; }
 .gl-shell .gl-hero-sw-nat  { background: #cfe1f2; }
 .gl-shell .gl-hero .gl-note { margin-top: -10px; }
@@ -263,7 +263,7 @@ a { color: #006AB4; }
 }
 .gl-shell .gl-gr .gl-gr-tip {
   position: absolute; pointer-events: none; display: none; z-index: 20;
-  background: #002F62; color: #ffffff; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #002F62; color: #ffffff; font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 12px; line-height: 1.4; padding: 4px 9px; border-radius: 3px; white-space: nowrap;
 }
 .gl-shell .gl-gr .gl-gr-tip b { font-weight: 600; }
@@ -307,7 +307,7 @@ a { color: #006AB4; }
   display: none; position: absolute; left: 0; top: calc(100% + 10px); z-index: 30;
   width: min(420px, 80vw); padding: 14px 16px; text-align: left;
   background: #ffffff; color: #363c42; border: 1px solid #dfe4ea; border-radius: 3px;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 15px; font-weight: 400; line-height: 1.5; letter-spacing: 0;
 }
 .gl-shell .gl-pop.is-open .gl-pop-box,
@@ -428,8 +428,8 @@ a { color: #006AB4; }
   text-align: left;
 }
 /* each card in its package colour (--pk set by build.js) */
-.gl-shell .gl-pkg { border-left: 4px solid var(--pk, #5cc79a); }
-.gl-shell .gl-pkg:hover { border-color: var(--pk, #5cc79a); }
+.gl-shell .gl-pkg { border: 1px solid var(--pk, #5cc79a); border-top-width: 4px; }   /* thin outline in its colour, edge on top (Emil, 2026-12-09) */
+.gl-shell .gl-pkg:hover { box-shadow: 0 0 0 1px var(--pk, #5cc79a); }   /* outline doubles on hover, no layout shift */
 .gl-shell .gl-pkg.is-active { border-color: var(--pk, #5cc79a); background: #ffffff; background: color-mix(in srgb, var(--pk, #5cc79a) 14%, #ffffff); }
 .gl-shell .gl-pkg-name { font-size: 16px; font-weight: 500; line-height: 1.3; }
 .gl-shell .gl-pkg-texts { min-height: 60px; }
@@ -499,7 +499,7 @@ a { color: #006AB4; }
 .gl-shell .gl-g-zoom { position: absolute; right: 4px; bottom: 4px; display: flex; flex-direction: column; gap: 4px; }
 .gl-shell .gl-g-zoom button {
   width: 32px; height: 32px; padding: 0; border: 1px solid #dfe4ea; border-radius: 3px;
-  background: #ffffff; color: #002F62; font: 500 18px/1 "Inter", sans-serif; cursor: pointer;
+  background: #ffffff; color: #002F62; font: 500 18px/1 "IBM Plex Sans", sans-serif; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
 }
 .gl-shell .gl-g-zoom button:hover { border-color: #002F62; }
@@ -915,10 +915,10 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 .gl-shell .gl-cop-node {
   --c: #5b7a99;
   position: absolute; transform: translate(-50%, -50%);
-  width: 23%; min-height: 13%; padding: 9px 12px 9px 14px; box-sizing: border-box;
+  width: 23%; min-height: 13%; padding: 9px 13px; box-sizing: border-box;
   display: flex; align-items: center; justify-content: flex-start; text-align: left;
-  font: 500 13.5px/1.3 Inter, system-ui, sans-serif; color: #1f2f44;
-  background: #ffffff; border: 1px solid #e1e6ec; border-left: 3px solid var(--c); border-radius: 4px; cursor: pointer;
+  font: 500 13.5px/1.3 "IBM Plex Sans", system-ui, sans-serif; color: #1f2f44;
+  background: #ffffff; border: 1px solid var(--c); border-top-width: 3px; border-radius: 4px; cursor: pointer;
   box-shadow: 0 1px 2px rgba(0, 47, 98, 0.04);
   transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
@@ -932,7 +932,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 .gl-shell .gl-cop [data-k="chm"] { --c: #3f9a9a; }
 .gl-shell .gl-cop-info[data-k="cop"] { --c: #002F62; }
 .gl-shell .gl-cop-spoke.is-on { stroke: var(--c); }
-.gl-shell .gl-cop-node:hover { transform: translate(-50%, calc(-50% - 2px)); box-shadow: 0 6px 16px rgba(0, 47, 98, 0.10); }
+.gl-shell .gl-cop-node:not(.gl-cop-centre):hover { box-shadow: 0 0 0 1px var(--c); }   /* outline doubles on hover, like the package cards (no lift since 2026-12-09) */
 .gl-shell .gl-cop-node:focus-visible { outline: 2px solid #006AB4; outline-offset: 3px; }
 .gl-shell .gl-cop-node.is-active { background: #ffffff; background: color-mix(in srgb, var(--c) 12%, #ffffff); border-color: var(--c); }
 /* CoP: a navy disc with a soft halo, deeper when selected */
@@ -968,7 +968,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
   .gl-shell .gl-cop-hub { max-width: 640px; }
 }
 @media (max-width: 560px) {
-  .gl-shell .gl-cop-node { font-size: 10.5px; padding: 4px 5px 4px 7px; width: 25%; }
+  .gl-shell .gl-cop-node { font-size: 10.5px; padding: 4px 6px; width: 25%; }
   .gl-shell .gl-cop-node.gl-cop-centre { width: 17%; padding: 0; border-radius: 50%; font-size: 15px; box-shadow: 0 0 0 6px rgba(0, 47, 98, 0.06); }
   .gl-shell .gl-cop-node.gl-cop-centre:not(.is-active) { box-shadow: inset 0 0 0 2px #002F62; }
   .gl-shell .gl-cop-panel { min-height: 0; }
@@ -1092,13 +1092,13 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 .gl-shell .gl-io-node circle { transition: opacity .15s; }
 .gl-shell .gl-io-node, .gl-shell .gl-io-link { transition: opacity .15s; }
 .gl-shell .gl-io-dot { stroke: #ffffff; stroke-width: 1; }
-.gl-shell .gl-io-lbl { font: 400 12px "Inter", sans-serif; fill: #4a5560; pointer-events: none;
+.gl-shell .gl-io-lbl { font: 400 12px "IBM Plex Sans", sans-serif; fill: #4a5560; pointer-events: none;
   paint-order: stroke; stroke: #f4f6f8; stroke-width: 3px; stroke-linejoin: round; }   /* halo in the section grey, readable on circles and lines */
 .gl-shell .gl-io-lblg { transition: opacity .15s; }
-.gl-shell .gl-io-pkg { font: 500 15px "Inter", sans-serif; fill: #ffffff; pointer-events: none; }
+.gl-shell .gl-io-pkg { font: 500 15px "IBM Plex Sans", sans-serif; fill: #ffffff; pointer-events: none; }
 .gl-shell .gl-io-pkg.is-long { font-size: 13px; }
 .gl-shell .gl-io-pkg.is-out { fill: #002F62; font-size: 12px; paint-order: stroke; stroke: #f4f6f8; stroke-width: 3px; }
-.gl-shell .gl-io-item { font: 500 12px "Inter", sans-serif; fill: #002F62; pointer-events: none; }
+.gl-shell .gl-io-item { font: 500 12px "IBM Plex Sans", sans-serif; fill: #002F62; pointer-events: none; }
 .gl-shell .gl-io-node { cursor: default; }
 .gl-shell .gl-io-tip {
   position: absolute; z-index: 3; pointer-events: none; max-width: 270px;
@@ -1185,12 +1185,11 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
   width: 100%; max-width: 1040px; margin-top: 28px; text-align: left; }
 .gl-shell .gl-cl-head { margin: 0 0 6px; font-size: 13px; font-weight: 500; letter-spacing: 0.02em;
   color: #8a929a; text-transform: none; }
-.gl-shell .gl-cl-item { --pk: #a3adb7; padding: 12px 0 12px 14px; border-left: 3px solid var(--pk); }
-.gl-shell .gl-cl-item + .gl-cl-item { margin-top: 6px; }
-.gl-shell .gl-cl-item h3 { margin: 0 0 4px; font-size: 15.5px; font-weight: 600; line-height: 1.3; color: #002F62; }
+.gl-shell .gl-cl-item { --pk: #a3adb7; padding: 0; }   /* no colour edge: the heading carries the package colour (Emil, 2026-12-09) */
+.gl-shell .gl-cl-item + .gl-cl-item { margin-top: 12px; padding-top: 12px; border-top: 1px solid #d5dce3; }   /* thin neutral divider */
+.gl-shell .gl-cl-item h3 { margin: 0 0 4px; font-size: 15.5px; font-weight: 600; line-height: 1.3; color: var(--pkt, #002F62); }   /* --pkt: a darker shade of the package colour, readable on grey (about 6.3:1) */
 .gl-shell .gl-cl-item ul { list-style: none; margin: 0; padding: 0; }
 .gl-shell .gl-cl-item li { font-size: 15px; line-height: 1.45; color: #1f2a36; }
-.gl-shell .gl-cl-item li span { margin-left: 6px; font-size: 13px; color: #8a929a; white-space: nowrap; }
 @media (max-width: 760px) {
   .gl-shell .gl-cl { grid-template-columns: 1fr; }
   .gl-shell .gl-cl-col + .gl-cl-col { margin-top: 22px; }
@@ -1212,3 +1211,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
   .gl-shell .gl-hero-globe { left: auto; width: min(80vw, 440px); margin: 0 auto 40px; }
   .gl-shell .gl-act .gl-g-wrap { max-width: min(80vw, 800px, calc(100vh - 150px)); }
 }
+
+/* Font (Emil, 2026-12-09): IBM Plex Sans everywhere (was Inter, and Open Sans for .gl-small;
+   Noto Serif and Noto Sans were tried the same day and dropped). Faces in fonts.css and
+   fonts-intl.css, files in fonts/. */

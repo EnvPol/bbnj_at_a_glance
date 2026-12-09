@@ -28,7 +28,7 @@ function glQuality() {
   if (!d3 || !d3.geoOrthographic || !topo) return;
 
   var COL = {
-    abnj: '#2f6fae',                     // high seas (also the key swatch in glance.css)
+    abnj: '#2f6fae',                     // high seas
     nat:  '#cfe1f2',                     // within 200 nautical miles
     land: '#f4f6f8', landLine: '#b9c6d3',
     grat: 'rgba(255,255,255,0.22)', edge: '#c9d6e3'
@@ -331,7 +331,7 @@ function glQuality() {
         var fs = 5.5 + zt * 4, al = 0.07 + zt * 0.13;
         ctx.beginPath(); ctx.arc(bxy[0], bxy[1], 0.8 + zt * 0.8, 0, 2 * Math.PI);
         ctx.fillStyle = 'rgba(160,174,190,' + (0.35 + zt * 0.35) + ')'; ctx.fill();
-        ctx.font = 'italic 400 ' + fs.toFixed(1) + 'px Inter, sans-serif';
+        ctx.font = 'italic 400 ' + fs.toFixed(1) + 'px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'top';
         ctx.fillStyle = 'rgba(0,47,98,' + al.toFixed(3) + ')';
         ctx.fillText(WATERMARK, bxy[0], bxy[1] + 3);

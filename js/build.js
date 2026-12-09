@@ -373,7 +373,7 @@ window.glRect = function (el) {
       if (G.lang === 'en') return s.length * 7.6;
       if (!mctx) { try { mctx = document.createElement('canvas').getContext('2d'); } catch (e) { mctx = null; } }
       if (!mctx) return s.length * 7.6;
-      mctx.font = '500 13px Inter, "Noto Sans Arabic", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
+      mctx.font = '500 13px "IBM Plex Sans", "Noto Sans Arabic", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
       return mctx.measureText(s).width * 1.06 + 2;
     }
     function S(tag, at, par) {
@@ -800,7 +800,7 @@ window.glRect = function (el) {
   function renderCard(r) {
     var box = $('#gl-card');
     if (!box) return;
-    if (!r) { box.innerHTML = '<div class="gl-card-empty">' + esc(G.t('Click a country on the globe to see its ratification status, how many statements it made during the negotiations, and on which topics it was most active. Toggle country blocs off to see only statements made in a national capacity.')) + '</div>'; return; }
+    if (!r) { box.innerHTML = '<div class="gl-card-empty">' + esc(G.t('Click a country on the globe for more information. Toggle country blocs off to see only statements made in a national capacity.')) + '</div>'; return; }
     var head = '<div class="gl-card-head">' +
       (r.flag && r.iso2 ? '<img class="gl-card-flag" src="flags/' + esc(r.iso2) + '.svg" alt="">' : '') +
       '<div class="gl-card-name">' + esc(cname(r)) + '</div></div>' +
