@@ -33,7 +33,7 @@ window.glRect = function (el) {
     { isonum: '008', iso2: 'al', name: 'Albania', sig: '2025-02-20', rat: '2025-06-09' },
     { isonum: '020', iso2: 'ad', name: 'Andorra', sig: '2025-06-09', rat: null },
     { isonum: '070', iso2: 'ba', name: 'Bosnia and Herzegovina', sig: null, rat: null },
-    { isonum: '268', iso2: 'ge', name: 'Georgia', sig: null, rat: null },
+    { isonum: '268', iso2: 'ge', name: 'Georgia', sig: null, rat: '2026-12-02' },
     { isonum: '499', iso2: 'me', name: 'Montenegro', sig: '2025-06-10', rat: null },
     { isonum: '688', iso2: 'rs', name: 'Serbia', sig: '2025-06-09', rat: '2026-07-29' },
     { isonum: '804', iso2: 'ua', name: 'Ukraine', sig: '2025-08-29', rat: null }
