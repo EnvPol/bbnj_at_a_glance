@@ -610,6 +610,7 @@ a { color: #006AB4; }
 .gl-shell .gl-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 40px; margin-top: 16px; }
 .gl-shell .gl-logos img { height: 56px; width: auto; mix-blend-mode: multiply; }
 .gl-shell .gl-logos .gl-logo-erc { height: 72px; }
+.gl-shell .gl-logos .gl-logo-maripoldata { height: 68px; } /* round logo with white margin: a bit taller to match */
 
 /* ---- The Agreement and the official meetings (placed by glance.js) ---------- */
 .gl-shell .gl-mo { position: relative; background: #f4f6f8; }
