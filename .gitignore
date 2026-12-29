@@ -13,3 +13,6 @@ __pycache__/
 
 # Working files from Claude (local only)
 Claude outputs/
+
+# Draft page for after CoP-1 (local only until it replaces index.html)
+index.cop1.html
