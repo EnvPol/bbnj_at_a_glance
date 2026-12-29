@@ -133,7 +133,7 @@
     });
     Object.keys(keepIo).forEach(function (id) {
       var o = keepIo[id];
-      var n = { id: 'o:' + id, item: false, label: LT.name(o.label), full: LT.name(o.full), n: o.n, size: K * (3 + Math.sqrt(o.n) * 1.2) };
+      var n = { id: 'o:' + id, item: false, label: LT.name(o.label), full: LT.full(o.full), n: o.n, size: K * (3 + Math.sqrt(o.n) * 1.2) };
       n.base = n.size;
       nodes.push(n); byId[n.id] = n;
       g.addNode(n.id, { x: R() * 100, y: R() * 100, size: n.size + 14 * K });

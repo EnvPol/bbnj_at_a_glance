@@ -80,6 +80,8 @@
     return sub(s, vv);
   }
   function name(en) { return (en && N[en]) || en; }
+  // full name on hover; a 'full:' entry in names is for names whose label stays in English
+  function full(en) { return (en && N['full:' + en]) || name(en); }
   function country(iso2, en) { return (iso2 && C[String(iso2).toLowerCase()]) || name(en); }
 
   // ---- dates
@@ -130,12 +132,12 @@
     if (i < 0) return s;
     var rest = s.slice(i + 2), out = enRange(rest);
     if (out === rest) { var iso = enIso(rest); if (iso) out = date(iso); }
-    return s.slice(0, i) + sub(D.colon || ': ', {}) + out;
+    return name(s.slice(0, i)) + sub(D.colon || ': ', {}) + out;
   }
 
   window.GLT = {
     lang: lang, locale: locale, rtl: !!L.rtl,
-    t: t, p: p, fmt: fmt, dec: dec, name: name, country: country,
+    t: t, p: p, fmt: fmt, dec: dec, name: name, full: full, country: country,
     date: date, monthYear: monthYear, shortDate: shortDate, range: range,
     enDate: enDate, enRange: enRange, enTip: enTip, enIso: enIso,
     months: D.months

@@ -72,6 +72,7 @@
 /* ---- borders and paddings on the start side -------------------------------- */
 [dir="rtl"] .gl-shell .gl-pkg:hover, [dir="rtl"] .gl-shell .gl-pkg.is-active { border-color: var(--pk, #5cc79a); }
 [dir="rtl"] .gl-shell .gl-cop-node { justify-content: flex-start; }
+@media (min-width: 561px) { [dir="rtl"] .gl-shell .gl-cop-centre { justify-content: center; text-align: center; } }   /* the label in the disc */
 [dir="rtl"] .gl-shell .gl-mo-doc { text-align: right; }
 [dir="rtl"] .gl-shell .gl-cl-item li span { margin-left: 0; margin-right: 6px; }
 [dir="rtl"] .gl-shell .gl-who-n + .gl-who-n { border-left: 0; border-right: 1px solid #e1e6eb; }

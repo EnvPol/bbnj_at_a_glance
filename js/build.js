@@ -189,7 +189,7 @@ window.glRect = function (el) {
       var sq = el('div', 'gl-meet-sq');
       if (!outline) sq.style.background = PAL[m.cls] || PAL.cop;
       box.appendChild(sq);
-      box.appendChild(el('div', 'gl-meet-lbl', esc(m.label)));
+      box.appendChild(el('div', 'gl-meet-lbl', esc(G.name(m.label))));
       box.appendChild(el('div', 'gl-meet-yr', esc(m.years)));
       stage.appendChild(box);
     }
@@ -203,7 +203,7 @@ window.glRect = function (el) {
       // the dates are the first sentence of the text
       var when = G.enRange(m.tip.split(': ')[1] || '');
       when = when.charAt(0).toUpperCase() + when.slice(1) + (G.lang === 'zh' ? '\u3002' : '. ');
-      p.innerHTML = '<h3>' + esc(m.label) + '</h3><p>' + esc(when + G.t(d.text)) + '</p><ul>' + d.docs.map(function (x) {
+      p.innerHTML = '<h3>' + esc(G.name(m.label)) + '</h3><p>' + esc(when + G.t(d.text)) + '</p><ul>' + d.docs.map(function (x) {
         var url = x.url || 'https://docs.un.org/' + lang + '/' + x.symbol;
         var code = x.symbol ? '<bdi dir="ltr">' + esc(x.symbol) + '</bdi>' : x.note ? esc(G.t(x.note)) : '';
         return '<li><a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(G.t(x.title)) + (code ? ' (' + code + ')' : '') + '</a></li>';
@@ -213,7 +213,7 @@ window.glRect = function (el) {
     off.forEach(function (m) { square(m, m.ord); });
     // COP-1 as an outline, last, until it is in the data
     if (!mt.has_cop) {
-      square({ cls: 'cop', label: 'CoP-1', years: G.monthYear('2027-01-01') },
+      square({ key: 'cop1', cls: 'cop', label: 'CoP-1', years: G.monthYear('2027-01-01'), tip: 'CoP-1: 11 to 22 January 2027' },
              off.length, true);
     }
 
@@ -370,7 +370,7 @@ window.glRect = function (el) {
       return G.name(t.name);
     }
     // full name for hover and screen readers
-    function full(t) { return t.full ? G.name(t.full) : (ISO[t.name] ? G.country(ISO[t.name], t.name) : name(t)); }
+    function full(t) { return t.full ? G.full(t.full) : (ISO[t.name] ? G.country(ISO[t.name], t.name) : name(t)); }
     // label width: measured for translations; the English page keeps its estimate
     var mctx = null;
     function textW(s) {
@@ -609,10 +609,10 @@ window.glRect = function (el) {
       var h = '<div class="gl-pkg-igc" data-k="' + it.key + '" style="--pk:' + (PKG_COLS[it.key] || '') + '">' +
         '<div class="gl-pkg-igc-t">' + esc(G.t('Statements at each IGC')) + '</div><div class="gl-pkg-igc-cols">';
       it.n.forEach(function (v, j) {
-        h += '<div class="gl-pkg-igc-col' + (j === top ? ' is-top' : '') + '" aria-label="' + esc(P.igcs[j]) + ': ' + esc(G.p('statements', v)) + '">' +
+        h += '<div class="gl-pkg-igc-col' + (j === top ? ' is-top' : '') + '" aria-label="' + esc(G.name(P.igcs[j])) + ': ' + esc(G.p('statements', v)) + '">' +
           '<span class="gl-pkg-igc-v">' + fmt(v) + '</span>' +
           '<span class="gl-pkg-igc-bar" style="height:' + Math.round(v / mx * 96) + 'px"></span>' +
-          '<span class="gl-pkg-igc-lbl">' + esc(P.igcs[j]) + '</span></div>';
+          '<span class="gl-pkg-igc-lbl">' + esc(G.name(P.igcs[j])) + '</span></div>';
       });
       box.insertAdjacentHTML('beforeend', h + '</div></div>');
     });
@@ -684,7 +684,7 @@ window.glRect = function (el) {
       }
       h.push('<div class="gl-gr-band gl-gr-band-' + m.cls + '" style="left:' + l.toFixed(3) + '%;width:' + w.toFixed(3) + '%;"></div>');
       if (m.formal) {
-        h.push('<div class="gl-gr-mlbl" style="left:' + cx.toFixed(3) + '%;top:' + top + 'px;">' + esc(m.label) + '</div>');
+        h.push('<div class="gl-gr-mlbl" style="left:' + cx.toFixed(3) + '%;top:' + top + 'px;">' + esc(G.name(m.label)) + '</div>');
       }
     });
     // year axis

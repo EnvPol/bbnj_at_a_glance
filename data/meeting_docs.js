@@ -81,5 +81,14 @@ window.MEETING_DOCS = {
       { title: 'Report of the Preparatory Commission', symbol: 'A/AC.296/2026/9' },
       { title: 'ENB summary report', url: 'https://enb.iisd.org/marine-biodiversity-beyond-national-jurisdiction-bbnj-cop-prepcom3-summary' }
     ]
+  },
+  // not in glance_data.js yet: its dates are in build.js (part 'meetings')
+  cop1: {
+    text: 'The first CoP will meet at UN Headquarters in New York to consider the recommendations of the Preparatory Commission.',
+    docs: [
+      { title: 'Provisional agenda', symbol: 'BBNJ/COP/1/2027/L.1' },
+      { title: 'Annotated provisional agenda', symbol: 'BBNJ/COP/1/2027/3' },
+      { title: 'Provisional organisation of work', symbol: 'BBNJ/COP/1/2027/L.2' }
+    ]
   }
 };

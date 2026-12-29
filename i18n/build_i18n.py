@@ -192,6 +192,9 @@ def page_setup(out, page, code, meta, tr):
             return tag
         return tag.replace('href="literature.html"', 'href="literature.%s.html"' % code).replace('href="index.html"', 'href="index.%s.html"' % code)
     out = re.sub(r'<a\b[^>]*>', link, out)
+    # UN documents open in the page language (German is not a UN language: English)
+    if code != 'de':
+        out = out.replace('href="https://docs.un.org/en/', 'href="https://docs.un.org/%s/' % code)
     # language switch with this language marked
     out = re.sub(r'<div class="gl-lang">.*?</div>', lambda m: switch(page, code), out, flags=re.S)
     # language files and styles
