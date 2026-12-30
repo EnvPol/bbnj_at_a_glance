@@ -8,10 +8,21 @@ window.glZoom = function () {
   var z = parseFloat(window.getComputedStyle(document.body).zoom);
   return z > 0 ? z : 1;
 };
-// getBoundingClientRect in page pixels, plus the zoom (z) to divide clientX/Y by
+// getBoundingClientRect in page pixels, plus the zoom (z) to divide clientX/Y by.
+// Older Safari versions already give the rect in page pixels, others in screen pixels:
+// the width of the body, once with and once without the zoom, shows which.
 window.glRect = function (el) {
-  var r = el.getBoundingClientRect(), z = window.glZoom();
-  return { left: r.left / z, top: r.top / z, width: r.width / z, height: r.height / z, z: z };
+  var r = el.getBoundingClientRect(), z = window.glZoom(), q = z, b = document.body;
+  if (z !== 1 && b.offsetWidth) {
+    var m = b.getBoundingClientRect().width / b.offsetWidth;
+    if (Math.abs(m - 1) < Math.abs(m - z)) q = 1;
+  }
+  return { left: r.left / q, top: r.top / q, width: r.width / q, height: r.height / q, z: z };
+};
+// top and bottom edge in screen pixels, to compare with the window height or the scroll position
+window.glEdge = function (el) {
+  var r = window.glRect(el);
+  return { top: r.top * r.z, bottom: (r.top + r.height) * r.z };
 };
 
 (function () {
@@ -825,10 +836,11 @@ window.glRect = function (el) {
     }).join(G.t(', '));
     box.innerHTML = head +
       '<div class="gl-card-stats"><div class="gl-card-stat"><span class="gl-card-num">' + fmt(r.n || 0) + '</span>' +
-        '<span class="gl-card-lbl">' + esc(G.t('in national capacity')) + '</span></div>' +
+        '<span class="gl-card-lbl">' + esc(G.pt('country_national', r.n || 0, 'in national capacity')) + '</span></div>' +
       (grp
         ? '<div class="gl-card-stat"><span class="gl-card-num">' + fmt(nVia) + '</span>' +
-          '<span class="gl-card-lbl">' + (gs.length ? esc(G.t(gs.length === 1 ? 'by a bloc it belongs to: {list}' : 'by blocs it belongs to: {list}', { list: '\u0001' })).replace('\u0001', via) : esc(G.t('by blocs it belongs to'))) + '</span></div>'
+          '<span class="gl-card-lbl">' + (gs.length ? esc(gs.length === 1 ? G.pt('country_bloc', nVia, 'by a bloc it belongs to: {list}', { list: '\u0001' })
+              : G.pt('country_blocs', nVia, 'by blocs it belongs to: {list}', { list: '\u0001' })).replace('\u0001', via) : esc(G.pt('country_blocs_none', nVia, 'by blocs it belongs to'))) + '</span></div>'
         : '') + '</div>' +
       '<div class="gl-card-tops">' + topList(grp ? r.top_igc_g : r.top_igc, 'Most discussed at the IGCs') +
       topList(grp ? r.top_prepcom_g : r.top_prepcom, 'Most discussed at the PrepComs') + '</div>';

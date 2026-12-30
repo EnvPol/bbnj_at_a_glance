@@ -616,12 +616,12 @@ function glQuality() {
   // Click a card: the cards move under the intro and its text shows on the right.
   // Click it again to go back. Animated with FLIP; reduced motion just jumps.
   function flipMove(cards, change) {
-    var first = cards.map(function (c) { return c.getBoundingClientRect(); });
+    var first = cards.map(function (c) { return glRect(c); });
     change();
     if (reduce) return;
     cards.forEach(function (c, i) {
-      var last = c.getBoundingClientRect();
-      var dx = (first[i].left - last.left) / glZoom(), dy = (first[i].top - last.top) / glZoom();
+      var last = glRect(c);
+      var dx = first[i].left - last.left, dy = first[i].top - last.top;
       var sx = first[i].width / Math.max(1, last.width), sy = first[i].height / Math.max(1, last.height);
       c.style.transition = 'none';
       c.style.transformOrigin = '0 0';
@@ -772,7 +772,7 @@ function glQuality() {
     window.addEventListener('load', function () {
       window.setTimeout(function () {
         document.querySelectorAll('.gl-shell .gl-reveal:not(.is-in)').forEach(function (el) {
-          var r = el.getBoundingClientRect();
+          var r = glEdge(el);
           if (r.top < window.innerHeight && r.bottom > 0) { el.classList.add('is-in'); countUp(el); }
         });
       }, 3000);
@@ -915,7 +915,7 @@ function glQuality() {
         });
         Array.prototype.forEach.call(ps, function (p) { p.hidden = p.getAttribute('data-k') !== cur; });
         // low on the screen: scroll just enough to show the whole panel
-        if (cur && box.getBoundingClientRect().bottom > window.innerHeight) {
+        if (cur && glEdge(box).bottom > window.innerHeight) {
           box.scrollIntoView({ block: 'end', behavior: anim ? 'smooth' : 'auto' });
         }
       });
@@ -1029,7 +1029,7 @@ function glQuality() {
     function mark() {
       tick = false;
       var mid = window.innerHeight / 2, cur = -1;
-      secs.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top <= mid) cur = i; });
+      secs.forEach(function (sec, i) { if (sec && glEdge(sec).top <= mid) cur = i; });
       links.forEach(function (a, i) { a.classList.toggle('is-current', i === Math.max(0, cur)); });
     }
     window.addEventListener('scroll', function () {
@@ -1079,7 +1079,7 @@ function glQuality() {
     if (!el) return;
     e.preventDefault();
     if (el.tagName === 'DETAILS') el.open = true;   // a footer toggle opens on arrival
-    glide(el.getBoundingClientRect().top + window.pageYOffset);
+    glide(glEdge(el).top + window.pageYOffset);
     if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + id);
   });
   // a wheel or touch stops the glide

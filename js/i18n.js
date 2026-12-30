@@ -79,6 +79,8 @@
     for (var q in v) vv[q] = v[q];
     return sub(s, vv);
   }
+  // a label after a number: by count where the language has forms for it (Russian), else the plain text
+  function pt(key, n, en, v) { return P[key] ? p(key, n, v) : t(en, v); }
   function name(en) { return (en && N[en]) || en; }
   // full name on hover; a 'full:' entry in names is for names whose label stays in English
   function full(en) { return (en && N['full:' + en]) || name(en); }
@@ -137,7 +139,7 @@
 
   window.GLT = {
     lang: lang, locale: locale, rtl: !!L.rtl,
-    t: t, p: p, fmt: fmt, dec: dec, name: name, full: full, country: country,
+    t: t, p: p, pt: pt, fmt: fmt, dec: dec, name: name, full: full, country: country,
     date: date, monthYear: monthYear, shortDate: shortDate, range: range,
     enDate: enDate, enRange: enRange, enTip: enTip, enIso: enIso,
     months: D.months

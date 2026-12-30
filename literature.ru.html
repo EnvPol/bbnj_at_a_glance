@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="ru" href="literature.ru.html">
 <link rel="alternate" hreflang="es" href="literature.es.html">
 <link rel="alternate" hreflang="de" href="literature.de.html">
-<meta name="description" content="Подборка исследований о Соглашении БРПНЮ и переговорах по нему.">
+<meta name="description" content="Подборка научных работ, посвящённых Соглашению БРПНЮ и переговорам по нему.">
 <!-- BBNJ literature collection. The list comes from data/literature_data.js; search, filters and paging in js/literature.js. -->
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/glance.css">
@@ -40,7 +40,7 @@
   <section class="lit-head">
     <h1 class="gl-head">Подборка литературы по БРПНЮ</h1>
     <p class="gl-lead">Добро пожаловать в нашу подборку литературы о Соглашении БРПНЮ.</p>
-    <p class="gl-lead">Записи отобраны в Scopus по специально составленному поисковому запросу. Каждая из них проверена нашими исследователями и вручную отнесена к соответствующим элементам пакета и темам Соглашения БРПНЮ.</p>
+    <p class="gl-lead">Записи отобраны в Scopus по специально составленному поисковому запросу. Каждая из них проверена нашими исследователями и вручную отнесена к соответствующим темам пакета и другим темам Соглашения БРПНЮ.</p>
     <details class="lit-query">
       <summary><span class="lit-query-l">Показать поисковый запрос</span><span class="lit-updated" id="lit-updated" hidden></span></summary>
       <div class="lit-query-box">
@@ -59,7 +59,7 @@
         <input type="search" id="lit-q" placeholder="Название, автор, аннотация, ключевое слово" autocomplete="off">
       </label>
       <div class="lit-selects">
-        <div class="lit-ms" id="lit-theme"><span class="lit-lbl" id="lit-theme-l">Элемент пакета или тема</span><button type="button" class="lit-ms-btn" aria-expanded="false" aria-controls="lit-theme-pop" aria-labelledby="lit-theme-l lit-theme-v"><span class="lit-ms-v" id="lit-theme-v">Все</span></button><div class="lit-ms-pop" id="lit-theme-pop" role="group" aria-labelledby="lit-theme-l" hidden></div></div>
+        <div class="lit-ms" id="lit-theme"><span class="lit-lbl" id="lit-theme-l">Тема пакета или другая тема</span><button type="button" class="lit-ms-btn" aria-expanded="false" aria-controls="lit-theme-pop" aria-labelledby="lit-theme-l lit-theme-v"><span class="lit-ms-v" id="lit-theme-v">Все</span></button><div class="lit-ms-pop" id="lit-theme-pop" role="group" aria-labelledby="lit-theme-l" hidden></div></div>
         <div class="lit-ms" id="lit-region"><span class="lit-lbl" id="lit-region-l">Регион первого автора</span><button type="button" class="lit-ms-btn" aria-expanded="false" aria-controls="lit-region-pop" aria-labelledby="lit-region-l lit-region-v"><span class="lit-ms-v" id="lit-region-v">Все</span></button><div class="lit-ms-pop" id="lit-region-pop" role="group" aria-labelledby="lit-region-l" hidden></div></div>
         <div class="lit-ms" id="lit-type"><span class="lit-lbl" id="lit-type-l">Тип</span><button type="button" class="lit-ms-btn" aria-expanded="false" aria-controls="lit-type-pop" aria-labelledby="lit-type-l lit-type-v"><span class="lit-ms-v" id="lit-type-v">Все</span></button><div class="lit-ms-pop" id="lit-type-pop" role="group" aria-labelledby="lit-type-l" hidden></div></div>
         <label><span class="lit-lbl">С</span><select id="lit-from"></select></label>

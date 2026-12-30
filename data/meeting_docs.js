@@ -72,7 +72,7 @@ window.MEETING_DOCS = {
     text: 'Work continued on draft texts for the first CoP. States interested in hosting the secretariat were invited to send information on their offers.',
     docs: [
       { title: 'Statement by the Co-Chairs at the closing of the second session', symbol: 'A/AC.296/2025/19' },
-      { title: 'ENB briefing note', url: 'https://enb.iisd.org/marine-biodiversity-beyond-national-jurisdiction-bbnj-cop-prepcom2-briefing-note' }
+      { title: 'ENB summary report', url: 'https://enb.iisd.org/marine-biodiversity-beyond-national-jurisdiction-bbnj-cop-prepcom2-briefing-note' }
     ]
   },
   prepcom3: {
