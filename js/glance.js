@@ -422,7 +422,7 @@ function glQuality() {
       var t = '<b>' + escH(LT ? LT.country(r.iso2, r.name) : r.name) + '</b><br>' +
         (r.none ? (LT ? LT.t('No statements') : 'No statements') : (LT ? LT.p('statements', val(r)) : val(r).toLocaleString('en-GB') + ' statements'));
       if (view === 'rat') {
-        var rs = ratOf(r), rl = rs === 'rat' ? 'Ratified' : rs === 'sig' ? 'Signed, not yet ratified' : 'Not signed';
+        var rs = ratOf(r), rl = rs === 'rat' ? 'Ratified' : rs === 'sig' ? 'Signed' : 'Not signed';
         t += '<br>' + (LT ? LT.t(rl) : rl);
       }
       if (!r.none && view === 'pkg' && val(r)) {               // name the colour, never colour alone

@@ -761,7 +761,7 @@ window.glEdge = function (el) {
     // view 'rat': ratification status (UN Treaty Collection)
     var rv = el('div', 'gl-g-leg gl-g-leg-rat');
     var rk = el('div', 'gl-g-keys');
-    [[RAT_COLS.rat, 'Ratified'], [RAT_COLS.sig, 'Signed, not yet ratified'], ['#eef1f4', 'Not signed']].forEach(function (x) {
+    [[RAT_COLS.rat, 'Ratified'], [RAT_COLS.sig, 'Signed'], ['#eef1f4', 'Not signed']].forEach(function (x) {
       rk.appendChild(el('span', 'gl-chart-key', '<span class="gl-g-sw' + (x[1] === 'Not signed' ? ' gl-g-sw-line' : '') + '" style="background:' + x[0] + '"></span>' + esc(G.t(x[1]))));
     });
     rv.appendChild(rk);
@@ -787,7 +787,7 @@ window.glEdge = function (el) {
     var stops = [0, 0.33, 0.67, 1].map(function (t) { return statCol(t); }).join(',');
     nv.appendChild(el('div', 'gl-g-keys', '<span class="gl-g-ramp-lbl">' + esc(G.t('Fewer')) + '</span><span class="gl-g-ramp gl-g-ramp-wide" style="background:linear-gradient(90deg,' +
       stops + ')"></span><span class="gl-g-ramp-lbl">' + esc(G.t('More')) + '</span>'));
-    nv.appendChild(el('div', 'gl-g-legend-note', esc(G.t('Total statements, on all topics. Darker: more statements.'))));
+    nv.appendChild(el('div', 'gl-g-legend-note', esc(G.t('Total topics'))));
     leg.appendChild(nv);
   });
 
@@ -806,7 +806,7 @@ window.glEdge = function (el) {
   function ratLine(r) {
     if (r.rat) return '<span class="gl-card-rat">' + esc(G.t('Ratified {date}', { date: longDate(r.rat) })) + '</span>' +
       (r.sig ? '<span class="gl-card-sig">' + esc(G.t('Signed {date}', { date: longDate(r.sig) })) + '</span>' : '');
-    if (r.sig) return '<span class="gl-card-rat">' + esc(G.t('Signed {date}', { date: longDate(r.sig) })) + '</span><span class="gl-card-sig">' + esc(G.t('Not ratified yet')) + '</span>';
+    if (r.sig) return '<span class="gl-card-rat">' + esc(G.t('Signed {date}', { date: longDate(r.sig) })) + '</span><span class="gl-card-sig">' + esc(G.t('Not ratified')) + '</span>';
     return '<span class="gl-card-rat">' + esc(G.t('Not signed')) + '</span>';
   }
 
